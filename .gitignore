@@ -83,3 +83,8 @@ antigravity_resume_task.json
 !.gitmap/release/
 .gitmap/release/*
 !.gitmap/release/latest.json
+
+# Antigravity Manager Workspace Files
+AGM_INSTANCE_STATUS.md
+.antigravity_goal_heartbeat.json
+.antigravity_goal_prompt.log
