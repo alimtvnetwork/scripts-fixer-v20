@@ -1,27 +1,29 @@
 ---
 name: gitmap-fleet-sync
 description: >-
-  Autonomously synchronize canonical prompts, skills, and coding-guideline.json
-  across all fleet repositories using native GitMap commands without external
-  Python scripts.
+  Autonomously synchronize canonical prompts, shared specs, skills, and
+  identity-only coding-guideline.json from gitmap (Root SSOT) across all fleet
+  repositories using native GitMap commands without external Python scripts.
 ---
 
 # Native GitMap Fleet Synchronization Skill
 
 > **Invocation:** `@[gitmap-fleet-sync](directory;.agents/skills/gitmap-fleet-sync)`
 
-Execute comprehensive multi-repository synchronization across the fleet using native `gitmap` CLI commands (`gitmap pull`, `gitmap cg sync --all`, `gitmap cg status --all`, `gitmap cg conflicts`, `gitmap cg resolve`, `gitmap cpc`, `gitmap cpr`, `gitmap push`). This eliminates all reliance on external Python automation scripts.
+Execute comprehensive multi-repository synchronization across the fleet from **`gitmap` (`alimtvnetwork/gitmap-v28`) as Root-of-All SSOT** using native `gitmap` CLI commands (`gitmap pull`, `gitmap cg sync --all`, `gitmap cg status --all`, `gitmap cg conflicts`, `gitmap cg resolve`, `gitmap cpc`, `gitmap cpr`, `gitmap push`).
 
 ---
 
 ## 1. Core Operating Principles
 
-1. **Native GitMap Commands Only**: All operations MUST use `gitmap` CLI binaries. TOTAL BAN on invoking ad-hoc Python sync scripts or shell loops.
-2. **SSOT Dual-File Separation**:
-   - `version.json`: Strictly compact repository versioning metadata (`version`, `name`, `releaseDate`, `description`). Must remain under 2 KB.
-   - `coding-guideline.json`: Single Source of Truth for coding guidelines version, status, and synchronization telemetry (`syncManifest`).
-3. **Mandatory Pre-Flight Pull**: Always execute `gitmap pull` across all targets before synchronizing.
-4. **Three-Way Merge Parity**: GitMap native sync automatically computes Merkle section hashes and protects human edits.
+1. **GitMap Root-of-All SSOT (`alimtvnetwork/gitmap-v28`)**: Canonical prompts (`01-prompts/`), shared engineering specs (`02-spec/01-*`..`20-*`), `.ai-memory/avoid/` (`00`–`06`), `.ai-memory/templates/` (`<!-- gitmap-local -->` shared headers), and 1:1 mirrored skills (`.agents/skills/` + `.cursor/skills/`) originate from `gitmap` and propagate outward.
+2. **Native GitMap Commands First**: Fleet operations MUST use `gitmap` CLI binaries.
+3. **SSOT Dual-File Separation (Zero `syncManifest` Bloat)**:
+   - `version.json`: Compact repository release metadata (`version`, `name`, `releaseDate`, `description`), strictly `<= 2 KB`.
+   - `coding-guideline.json`: Identity-only manifest (`name`, `source: "gitmap"`, `repoUrl: "https://github.com/alimtvnetwork/gitmap-v28"`, `status`, `version`, `installedAt`). File-level sync state lives in Split-DB (`CgSyncSplitDB`) — NEVER bloat `coding-guideline.json` or `version.json` with `syncManifest` hash dictionaries.
+4. **Screenshot `.gitkeep` Sample Isolation**: `gitmap`'s repository-specific screenshot images (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.svg`, `.mp4` under `.ai-memory/screenshots/` or `assets/screenshots/`) are strictly excluded from outbound sync (`IsScreenshotImageFile`). Target repositories receive empty tracked sample directories (`.ai-memory/screenshots/.gitkeep` and `assets/screenshots/.gitkeep` via `EnsureSampleScreenshotDirs`) while preserving any target-owned images untouched.
+5. **Protected Target State**: Never touch `02-spec/21-*`..`25-*`, `.ai-memory/plans/`, `.ai-memory/learned/`, `.ai-memory/rca/`, `.ai-memory/ambiguity/`, or live `.ai-memory/temp-agents/` swarm ledgers.
+6. **Mandatory Pre-Flight Pull & Three-Way Merge Parity**: Always execute `gitmap pull` before syncing; GitMap native three-way evaluation protects local edits and preserves `<!-- gitmap-local -->` tails.
 
 ---
 
@@ -58,10 +60,7 @@ gitmap cg sync --all --yes
 ### Step 5: Conflict Inspection & Resolution (If Any)
 If sync conflicts arise:
 ```bash
-# Inspect conflicts
 gitmap cg conflicts
-
-# Auto-resolve using merged strategy or sidecar clean
 gitmap cg resolve --strategy merged
 gitmap cg resolve --auto-clean
 ```
@@ -69,7 +68,6 @@ gitmap cg resolve --auto-clean
 ### Step 6: Atomic Commit & Upstream Push
 Commit sync updates using GitMap semantic commit verbs:
 ```bash
-# In each updated repository:
 gitmap cpc "sync - propagate canonical prompts, skills, and coding-guideline.json"
 gitmap push
 ```

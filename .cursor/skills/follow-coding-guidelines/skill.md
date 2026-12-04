@@ -58,10 +58,10 @@ Autonomous agents MUST maintain high cognitive awareness and learn from every ta
 - **No Mixed Polarity:** NEVER combine a positive check and a negative check in the same condition (e.g. ❌ `if isA && !isB`). Split into discrete sequential guard clauses.
 
 ### Rule 5: Structured Error Management & Monadic Results
-- **Standard Error Return Type:** All Go packages returning structured failure metadata MUST return `*appfault.AppError`.
-- **Package Naming:** Use package `appfault` (`04-code/golang/pkg/appfault`) with struct `AppError` to eliminate redundant package stutter (`appfault.AppError`).
-- **Monadic Result Containers:** Prefer single-return Result wrappers (`result.Result[T]`, `ResultSlice[T]`, `ResultMap[K, V]`) over awkward multi-value return tuples `(T, error)`.
-- **Leaf Error Sovereignty:** Catch and handle errors at the point of origin; never swallow errors or convert them into ambiguous strings without context.
+- **Standard Error Return Type:** All Go packages returning structured failure metadata MUST return `*apperror.AppError` / `*appfault.AppError`.
+- **Package Naming:** Use `cli/apperror` (`apperror.AppError`) in GitMap or `04-code/golang/pkg/appfault` (`appfault.AppError`) to keep error contracts uniform and non-stuttering.
+- **Monadic Result Containers:** Prefer single-return Result wrappers (`result.Wrap[T]`, `result.Result[T]`, `ResultSlice[T]`, `ResultMap[K, V]`) over raw error swallowing.
+- **Leaf Error Sovereignty:** Catch and handle errors at the point of origin; never swallow errors or exit inside leaf functions.
 
 ### Rule 6: Parameter Structs / DTOs (Total Ban on Loose >2-3 Arguments)
 - **Max Arguments:** Functions must not accept more than 2 to 3 loose parameters.
@@ -124,7 +124,7 @@ Before finalizing any task or declaring success, every agent MUST verify:
 | 6 | No mixed polarity in conditional statements. | [ ] |
 | 7 | Functions with >2-3 parameters use dedicated parameter structs. | [ ] |
 | 8 | Mandatory vertical line gaps (before `if`, after `}`, before `return`). | [ ] |
-| 9 | Go functions return `*appfault.AppError` or monadic `Result[T]`. | [ ] |
+| 9 | Go functions return `*apperror.AppError` / `*appfault.AppError` or monadic `Result[T]` / `result.Wrap[T]`. | [ ] |
 | 10 | GitMap commit messages format as `<Module> - <summary>` with Title Case or lowercase module. | [ ] |
 | 11 | Changes committed and pushed upstream (`gitmap cpf` / `cpc` / `cbf` / `cpr`). | [ ] |
-| 12 | CI/CD pipelines remain enabled and green. | [ ] |
+| 12 | CI/CD pipelines remain enabled and green; `.ai-memory/coding-guidelines.md` == `.cursorrules` == `34-compiled-simple-coding-guidelines.md`. | [ ] |

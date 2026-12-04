@@ -20,6 +20,7 @@
 10. **Side-chat naming:** repo-based chats are named exactly `<repo> repo` and nothing else.
 11. **App names:** the user's phone app is **Literally**; the repo's template family is **Letterly** — same format. Never relabel repo files without the user's explicit word.
 12. **Foolproof rule.** Every phase below has a check and a fallback. If a step fails, record the blocker in plain language, continue with everything that doesn't depend on it, and report all blockers at the end. Never halt the whole bootstrap on one failure. Never invent credentials, URLs, or identifiers — copy them from tool output or the lists below.
+13. **Testing and verification.** Build and test LOCALLY. Do NOT rely on CI/CD checking. Check CI/CD ONLY when BOTH conditions hold: (1) CI/CD is working, AND (2) CI/CD is public. If either condition fails, verify locally and treat CI/CD as unavailable.
 
 ---
 

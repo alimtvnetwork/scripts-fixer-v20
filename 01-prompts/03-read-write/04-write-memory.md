@@ -1,205 +1,181 @@
-# Memory Persistence & Issue Logging — Workflow (must follow)
+# Memory Persistence, Session Chat History & Issue Logging — Workflow (must follow)
 
-> **Prompt Version:** 2.2.0
+> **Prompt Version:** 2.3.0
 > **Synchronization:** Main Meta-Repo & Connected Workspaces
 
-[/goal](slashCommand;goal) Persist what happened this turn so the next AI knows everything without guessing. Every decision, plan change, unresolved ambiguity, newly discovered pattern, and fixed bug must be written to `.ai-memory/` before this turn ends.
+[/goal](slashCommand;goal) Persist what happened this session so the next AI knows everything without guessing: **all chat histories** (user prompts given, short discussion & key AI responses, exact files read per task, exact files modified/created/deleted per task), decisions, plan transitions, ambiguities, RCAs, and skill/guideline updates MUST be written into `.ai-memory/` before this turn ends.
 
-[/learn](slashCommand;learn) Persist all user corrections, resolved setups, directives, learned architectural decisions, and mistakes avoided into `.ai-memory/learned/01-<slug>.md` and `.ai-memory/strictly-avoid.md` so Antigravity learns permanently and never repeats past errors.
+[/learn](slashCommand;learn) Persist all user corrections, resolved setups, directives, learned architectural decisions, mistakes avoided, and chronological session chat histories into `.ai-memory/learned/<NN>-<slug>.md` (registered in `.ai-memory/learned/readme.md`) and `.ai-memory/strictly-avoid.md` so Antigravity/Cursor agents learn permanently and never repeat past errors.
 
-Memory in chat is lost the moment the turn finishes. Memory in `.ai-memory/` is permanent. If you did not write it down, it did not happen.
+Memory in chat is lost the moment the turn finishes. Memory in `.ai-memory/` is permanent. If you did not write it down with file-level task provenance, it did not happen.
 
 ## Hard Rules (Non-Negotiable, Auto-Reject on Violation)
 
-1. Folder is `.ai-memory/learned/`, NEVER `.ai-memory/learned/` or `memories/`. A single file written to `memories/` is an immediate failure.
-
-2. Every new memory file under `.ai-memory/learned/` MUST be registered in `.ai-memory/learned/readme.md` in the same operation.
-
-3. Every plan added, moved, or completed MUST update `.ai-memory/plans/readme.md` in the same operation.
-
-4. Ambiguity files are NEVER duplicated. Open questions go to `.ai-memory/ambiguity/new/01-<slug>.md`. When answered, the file is MOVED (`mv`) to `.ai-memory/ambiguity/resolved/01-<slug>.md` with a `## Resolution` block appended. Never copy. Never leave a resolved question in `ambiguity/new/`.
-
-5. Never overwrite `.ai-memory/strictly-avoid.md`. Append only. If a rule was already there, do not duplicate it.
-
-6. When updating existing files (especially indexes, `strictly-avoid.md`, `suggestions.md`), preserve all unrelated content. No silent truncation.
-
-7. Output the completion block with real, audited numbers. Placeholders like `[X]` or `[N]` in the final response are auto-reject.
-
-8. Ambiguity moves, never copies. Answered file goes from `ambiguity/new/` to `ambiguity/resolved/` with a `## Resolution` block appended and `Status: resolved` flipped in the same move.
-
-9. Root `readme.md` and `.ai-memory/what-to-read.md` stay in sync. Same file list, same order, no drift. Every write-memory run updates both.
-
-10. Root `readme.md` lowercase enforcement: Ensure the root readme is strictly named lowercase `readme.md`. If an uppercase `README.md` exists or casing is incorrect, fix it immediately to `readme.md`, delete the uppercase file, commit, and push to git without asking.
-
-11. Nothing executes this turn beyond writing to the `.ai-memory` folder, root `readme.md` lowercase fixing, and `mv`. No application source code changes, no refactoring, no installs, no migrations.
-
-12. Recent conversation and directive capture: All recent conversations, instructions, user directives, decisions, and session progress MUST be recorded as a spec or conversation summary inside `.ai-memory/learned/01-<slug>.md` or `.ai-memory/learned/01-<slug>.md` and added to `.ai-memory/learned/readme.md`.
-
-13. Pending tasks single source of truth: All active plans and pending tasks are consolidated strictly under `.ai-memory/plans/pending/01-<slug>.md` (with two-digit sequence prefixes `01-`, `02-`, etc.) and `.ai-memory/plans/subtasks/01-<slug>/01-<subslug>.md`.
-
-14. Consolidation policy:
-    - Simple tasks consolidation: Routine, ephemeral, or minor simple tasks that do not warrant individual files may be consolidated into overarching session summaries or existing trackers to prevent file bloat.
-    - CRITICAL - Detailed specs must NEVER be consolidated or shrunk: Detailed specifications, architectural designs, non-negotiable rules, domain specifications (e.g. `02-spec/21-app/`), and complex requirement documents MUST NEVER be consolidated, summarized, resumed, or reduced in size. They must be preserved with 100% fidelity, exact wording, and full granularity.
-
-15. Anti-hallucination and clarifying questions: If any file, spec, or user intent is ambiguous or missing, the AI MUST NOT guess or hallucinate. It must ask clarifying questions or record an open ambiguity in `ambiguity/new/01-<slug>.md`.
-
-16. Fast Cached Exploration: When reading repository files or discovering directories for context ingestion, use `python 03-ai-scripts/17-fast-file-reader.py --list-folder <dir>` (<15ms via `tmp/cache/`) rather than slow raw recursive PowerShell commands.
-    - **If Missing (Re-creation):** If `03-ai-scripts/17-fast-file-reader.py` is not found, immediately recreate it using Python standard libraries (`os`, `sys`, `pathlib`, `re`, `argparse`, `json`). It MUST support flags: `--list-folder <path> [--ext .md,.ts]`, `--read-file <path> [--max-bytes N]`, and `--search-pattern "<regex>" [--path <dir>]`. Ensure strict UTF-8 output (`sys.stdout.reconfigure(encoding="utf-8")`) and implement local caching.
-
-17. Mandatory 30-Commit Git History Audit: Before authoring or updating memory, the AI MUST execute `git log -n 30 --oneline` (and `git log -n 30 --stat` where needed) to inspect the last 30 commits. The AI must extract what has been done recently, what directives were applied, what bugs were resolved, and what architectural decisions were made. Never write memory from assumption or chat state alone.
-
-18. Recent 20-Task Tracking & Compact Task Register: The AI MUST inspect `.ai-memory/plans/readme.md`, `.ai-memory/plans/completed/`, and `.ai-memory/plans/pending/` to maintain a compact, accurate mental and written model of completed vs pending work. The last 20 tasks/plans MUST be cataloged in the `Recent Completed Tasks Register` in `.ai-memory/plans/readme.md` and referenced in `.ai-memory/what-to-read.md`. Every newly written memory MUST refer back to this task list and `what-to-read.md` so that during loop executions, the AI maintains continuity with recent progress.
-
-19. Zero Secrets in Repositories (`repo-secrets`) & Script Caching (`repo-cache`):
-    - Never write or persist secrets, API tokens, database passwords, private keys, or `.env` files into `.ai-memory/`, documentation, code comments, or application files. All secrets MUST be archived into the dedicated companion repository `repo-secrets` using `gitmap rs put <file|text> [--repo <name>]` or `gitmap rs file <path>`.
-    - Never leave temporary diagnostic scripts, one-off PowerShell (`.ps1`) test runners, or benchmark harnesses cluttering application repositories. Store them in `repo-cache` using `gitmap rc put <file|folder> [--repo <name>]` or `gitmap rc file <path>`.
-    - Special companion repositories are organized as `XX-<repo-name>/01-<slug>.ext` with automatic commit and push via `commit-in`.
+1. Canonical institutional & chat-history folder is `.ai-memory/learned/`, NEVER `.ai-memory/memory/`, `learn-memory/`, or `memories/`. A single file written to `memories/` or `.ai-memory/memory/` is an immediate failure.
+2. Every new or updated file under `.ai-memory/learned/` MUST stay flat (`<NN>-<slug>.md`, zero nested subfolders inside `learned/`), carry `Updated: YYYY-MM-DD`, and be registered in `.ai-memory/learned/readme.md` in the same operation.
+3. Mandatory Session Chat History Persistence: Every write-memory run MUST persist a complete session chat-history ledger inside `.ai-memory/learned/<NN>-chat-history-<YYYY-MM-DD>-<slug>.md` (or inside a dedicated `## Session Chat History, File Audit & Task Mapping` section of `.ai-memory/learned/<NN>-session-summary-<YYYY-MM-DD>-<slug>.md`) capturing:
+   - Chronological **user prompts given** (exact requests, constraints, approvals, follow-ups; recover compacted earlier prompts via `gitmap intel` or transcript logs when needed — never invent quotes).
+   - **Short discussion & concise AI responses** (factual recap of clarifications, trade-offs, answers, and confirmations per turn — zero chain-of-thought fluff).
+   - **Files read per task** (every inspected file/spec/reference grouped under the specific task/subtask it informed).
+   - **Files modified, created, moved, or deleted per task** (grouped under the owning task/subtask with concise *what*, *why*, commit hash if committed, and verified test/command outcomes).
+4. Every plan added, moved (`pending/` -> `completed/` via `mv`), or updated MUST update `.ai-memory/plans/readme.md` (and keep `plans/` root free of loose files besides `readme.md`) in the same operation.
+5. Ambiguity files are NEVER duplicated. Open questions go to `.ai-memory/ambiguity/new/<NN>-<slug>.md`. When answered, the file is MOVED (`mv`) to `.ai-memory/ambiguity/resolved/<NN>-<slug>.md` with `## Resolution` appended and `Status: resolved` flipped. Never leave a resolved question in `ambiguity/new/`.
+6. Never overwrite `.ai-memory/strictly-avoid.md` or `.ai-memory/avoid/*.md`. Append only; link modular bans cleanly without duplicating existing rules.
+7. When updating existing files (indexes, `what-to-read.md`, `strictly-avoid.md`, `plans/suggestions/01-legacy-suggestions.md`), preserve all unrelated content. No silent truncation.
+8. Output the completion block with real, audited numbers. Placeholders like `[X]` or `[N]` in the final response are auto-reject.
+9. Root `readme.md` and `.ai-memory/what-to-read.md` stay in sync (same canonical read-list order; UTC ISO-8601 changelog entry prepended to `.ai-memory/what-to-read.md`).
+10. Root `readme.md` lowercase enforcement: Ensure the root readme is strictly lowercase `readme.md`. If an uppercase `README.md` exists, convert it to `readme.md`, remove uppercase `README.md`, and stage/commit/push the casing fix cleanly.
+11. Scope discipline on standalone write-memory turns: Execute memory/index persistence inside `.ai-memory/`, lowercase `readme.md` hygiene, skill/coding-guideline index updates when instructed, and git `mv` transitions. Do not inject unrequested application feature/refactor code edits during a pure memory write.
+12. Coding guideline & skill sync parity: Verify `.ai-memory/coding-guidelines.md`, `.cursorrules`, and `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` match, ensure all touched files use strictly UNIX LF (`\n`), strictly relative git paths (no `C:\`, `D:\`, or `file:///`), and strictly lowercase filenames, and validate skills with `python -B 03-ai-scripts/53-skill-frontmatter-validator.py`.
+13. Consolidation policy:
+    - Ephemeral/minor routine notes may be consolidated into session summaries inside `.ai-memory/learned/`.
+    - **CRITICAL:** Detailed architectural specifications, non-negotiable rules, and domain specs (`02-spec/21-app/`, `02-spec/02-coding-guidelines/`, `02-spec/03-error-manage/`) MUST NEVER be consolidated, shrunk, or paraphrased into vague prose.
+14. Fast Exploration Primacy: Use `gitmap find`, `gitmap aum search`, `gitmap cat`, `gitmap log -n 30 --stat`, and `gitmap intel` (fallback `python -B 03-ai-scripts/17-fast-file-reader.py`). Never run raw `rg`, `ripgrep`, `Select-String`, `git grep`, or inline Python directory loops.
+15. Mandatory 30-Commit Git History Audit & Recent 20-Task Register: Before authoring memory, run `git log -n 30 --oneline` (and `--stat` where needed) AND inspect `.ai-memory/plans/readme.md`'s Recent Completed Tasks Register (last 20 tasks) plus `plans/pending/` and `plans/completed/`.
+16. Zero Secrets in Repositories (`repo-secrets`) & Temporary Script Isolation (`repo-cache`): Never write API keys, PAT tokens, passwords, or private emails (`RCA-85`) into `.ai-memory/`. Archive secrets in `repo-secrets` (`gitmap rs put`) and scratch scripts in `repo-cache` (`gitmap rc put`).
 
 ## Working Stance
 
-The AI running this prompt has been a stupid fuck on prior runs:
+Past runs failed because agents dumped shallow chat recaps, forgot which user prompts were given, omitted which files were read vs modified per task, skipped `.ai-memory/learned/readme.md` / `plans/readme.md` / `what-to-read.md`, overwrote `strictly-avoid.md`, created invalid `memories/` / `mem://` paths, or left checkboxes half-verified.
 
-- Dumped session summaries into chat and called it "memory".
-- Left `.ai-memory/learned/` half-empty.
-- Created `.ai-memory/learned/` by accident.
-- Forgot to update `.ai-memory/plans/readme.md` and `what-to-read.md`.
-- Silently overwrote `strictly-avoid.md`.
-- Dropped user directives that were stated verbatim in the session.
-- Paraphrased specs instead of quoting them.
-- Consolidated detailed specs into vague summaries.
-- Allowed uppercase README files to exist.
-- Invented a `mem://` root file.
-- Left orphans everywhere.
+Writing durable, task-traceable memory IS the job. Audit git history, session prompts, short discussion/responses, per-task read files, per-task changed files, plans, ambiguities, RCAs, coding-guideline mirrors, and indexes thoroughly.
 
-Do not repeat any of that stupidity. Writing memory IS the work this turn. Go deep: audit the session, reconcile every folder, capture verbatim what the user said, write the files, update every index, verify consistency. Aggressive enforcement is intentional. Do not soften it.
+## Pre-Flight: Read & Discover Before Writing
 
-## Pre-Flight: Read Before You Write
+Run `git log -n 30 --oneline --stat` and inspect `.ai-memory/`, specs, prompts, and skills cleanly:
 
-Walk `.ai-memory/` recursively. Read all of these if they exist; note missing and create them per the templates in this prompt:
+1. `.ai-memory/what-to-read.md` — authoritative read order and latest UTC changelog entries.
+2. `.ai-memory/folder-structure.md` — canonical 7-domain `.ai-memory/` layout.
+3. `.ai-memory/coding-guidelines.md`, `.cursorrules`, and `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` — coding guideline SSOT & mirrors.
+4. `.ai-memory/learned/readme.md` — master sequential index of `.ai-memory/learned/`.
+5. `.ai-memory/plans/readme.md`, `.ai-memory/plans/pending/`, `.ai-memory/plans/active/`, `.ai-memory/plans/completed/`, `.ai-memory/plans/subtasks/`, and `.ai-memory/plans/suggestions/` (`01-legacy-suggestions.md` & `README.md`).
+6. `.ai-memory/strictly-avoid.md` and `.ai-memory/avoid/` (`00`–`06` & `README.md`).
+7. `.ai-memory/rca/README.md`, `.ai-memory/rca/new/`, and `.ai-memory/rca/resolved/` — active & resolved 4-part RCAs (including CI/CD RCAs).
+8. `.ai-memory/ambiguity/new/` and `.ai-memory/ambiguity/resolved/` (+ `ambiguity/README.md`).
+9. `01-prompts/readme.md` & affected categories (`01-prompts/03-read-write/`, `01-prompts/35-universal-single-file-prompts/`).
+10. `02-spec/` (`02-spec/01-spec-authoring-guide/09-memory-folder-guide.md`, `02-spec/02-coding-guidelines/`, `02-spec/03-error-manage/`, `02-spec/04-database-conventions/`, `02-spec/21-app/`).
+11. `03-ai-scripts/readme.md` — registered script catalog.
+12. `.agents/skills/` (`<slug>/skill.md`), `.cursor/skills/`, and `.agents/rules/`.
+13. Root `readme.md` — confirm strictly lowercase `readme.md` and read-list parity.
+14. Session transcript / compact context (`gitmap intel` or `.system_generated/logs/transcript.jsonl` when recovering earlier turns).
 
-0. `git log -n 30 --oneline` — inspect the last 30 commits to understand recent file changes, what code/docs were touched, recent bug fixes, and what the AI can learn from recent history before starting memory capture.
-1. `.ai-memory/learned/readme.md` — master memory index
-2. `.ai-memory/folder-structure.md` — canonical `.ai-memory/` folder map
-3. `.ai-memory/coding-guidelines.md` or `02-spec/02-coding-guidelines/` — master coding guidelines
-4. `03-ai-scripts/` — automation tools (`01-file-manipulator.py`, `05-guideline-autofixer.py`, `06-cicd-local-runner.py`, `index.md`)
-5. `.ai-memory/plans/readme.md` (specifically the Recent Completed Tasks Register for the last 20 tasks, plus `plans/pending/` and `plans/completed/`)
-6. `.ai-memory/plans/readme.md` — failure recovery record
-7. `.ai-memory/plans/suggestions/01-legacy-suggestions.md` and `.ai-memory/suggestions/readme.md`
-8. `.ai-memory/strictly-avoid.md`
-9. `.ai-memory/rca/README.md` and every file under `.ai-memory/rca/resolved/`
-10. `.ai-memory/rca/resolved/`, `.ai-memory/rca/new/`, `.ai-memory/rca/resolved/`
-11. `.ai-memory/spec/commands/` — every file
-12. `.ai-memory/ambiguity/new/` and `ambiguity/resolved/` — every file
-13. `01-prompts/README.md` + `01-prompts/` (including `cg-execute/`, `execute/`, `ci-cd/`)
-14. `.ai-memory/what-to-read.md` (and ensure `03-ai-scripts/readme.md` is linked)
-15. `.agents/skills/` (`<slug>/skill.md`) and `.agents/rules/`
-16. `02-spec/` — recursively traverse all subfolders and nested `.md` files (`02-spec/01-spec-authoring-guide/`, `02-spec/02-coding-guidelines/`, `02-spec/03-error-manage/`, `02-spec/04-database-conventions/`, `02-spec/21-app/`).
-17. Root `readme.md` — confirm strictly lowercase `readme.md`
-18. `05-changes-history/` — every task transaction log (`XX-<task-slug>/01-transaction-log.md`) and master index `readme.md`
+## Phase 1: Audit Session Chat History, Tasks & File Provenance
 
-## Phase 1: Audit the Session (Internal)
+Compile the complete factual session record before editing memory files:
 
-Answer for yourself; do not dump to chat unless asked. Cover:
+- **Git History Audit (Last 30 Commits):** `git log -n 30 --oneline --stat` — architectural trajectory, recent bug fixes, and active directives.
+- **User Prompts Given (Chronological):** List every user prompt/request given across the session with key constraints, questions, and approvals.
+- **Discussion & Key AI Responses (Short):** Summarize key clarifications, design trade-offs, options chosen, and AI answers per turn.
+- **Files Read by Task:** Map every file inspected (code, specs, prompts, skills, reference repos) to the specific task/subtask it informed.
+- **Files Modified / Created / Deleted by Task:** Map every file changed to its owning task/subtask, summarizing what changed, why, commit hash (if committed), and verified check results.
+- **Pending / Blocked / Suggested Items:** Capture unfinished work, open ambiguities, suggestions (`plans/suggestions/`), newly learned rules (`learned/`), 4-part RCAs (`rca/`), and new CLI verbs/aliases.
 
-- Git History Audit (Last 30 Commits): Analyze `git log -n 30 --oneline`, summarize the architectural trajectory, note recent bug fixes and directives, and record what was learned.
-- Recent Tasks Status (Last 20 Tasks): Compact review of the last 20 completed tasks from `.ai-memory/plans/readme.md` vs remaining pending tasks.
-- Done: features, fixes, refactors, files created / modified / deleted, decisions made and why.
-- Pending: started but unfinished, discussed but not started, blockers, dependencies.
-- Learned: patterns, conventions, gotchas, user preferences (explicit or implicit).
-- Avoid: mistakes made, dead ends hit, patterns that failed, user corrections.
-- Ambiguities: questions that came up, questions answered, questions still blocking.
-- Suggestions: ideas discussed that are not yet plans.
-- User commands: new CLI patterns or shorthand the user used or requested.
+## Phase 1B: Persist Session Chat History Ledger (`.ai-memory/learned/`)
+
+Pick the next unused two-digit prefix `<NN>` from `.ai-memory/learned/readme.md` (and check `.ai-memory/learned/` files) and write `.ai-memory/learned/<NN>-chat-history-<YYYY-MM-DD>-<slug>.md` (or update the current session's `session-summary` file) using this exact structure:
+
+```markdown
+# Session Chat History & Task Audit — <Title>
+
+- DateUtc: YYYY-MM-DDTHH:MM:SSZ
+- Updated: YYYY-MM-DD
+- Branch: <branch>
+- CommitsAudited: <latest-hashes-or-uncommitted>
+
+## 1. User Prompts Given (Chronological)
+
+1. **Prompt 1 (<topic>):** > <concise or verbatim user instruction & key constraints>
+2. **Prompt 2 (<topic>):** > <concise or verbatim user instruction & key constraints>
+
+## 2. Discussion & Key AI Responses (Short)
+
+- **Turn 1:** <clarification / architectural choice / confirmation / outcome>
+- **Turn 2:** <findings shared / root cause explained / user feedback applied>
+
+## 3. Task-to-File Matrix (Files Read vs Modified by Task)
+
+### Task A: <Task Title / ID>
+- **Status:** <completed | in-progress | blocked>
+- **Files Read:**
+  - `<relative/path/one>` — <reason / what was learned>
+- **Files Created / Modified / Deleted:**
+  - `[modified]` `<relative/path/two>` — <what changed & why>
+  - `[created]` `<relative/path/three>` — <purpose>
+- **Verification:** `<exact commands run & observed counts/status>`
+
+## 4. Decisions, Learnings, Ambiguities & Open Threads
+
+- **Decisions / Learned:** <links to learned/ or 02-spec/ files>
+- **RCAs / Avoid Rules:** <links to rca/resolved/ or strictly-avoid.md>
+- **Pending / Follow-Up:** <links to plans/pending/ or ambiguity/new/>
+```
+
+Immediately register the new file in `.ai-memory/learned/readme.md` (keeping sequence count accurate).
 
 ## Phase 2: Move Completed Plans
 
 For every plan finished this turn:
 
 ```sh
-mv .ai-memory/plans/pending/01-<slug>.md .ai-memory/plans/completed/01-<slug>.md
+mv .ai-memory/plans/pending/<NN>-<slug>.md .ai-memory/plans/completed/<NN>-<slug>.md
 ```
 
-Inside the moved file, edit:
-
-```diff
-- Status: pending
-+ Status: completed
-```
-
-Then edit `.ai-memory/plans/readme.md` so the table lists the file under `completed/` with status `completed`. Never delete a plan; the completed folder is your changelog.
+Update `Status: pending` -> `Status: completed` (plus `Updated: YYYY-MM-DD`), and update `.ai-memory/plans/readme.md` including its Recent Completed Tasks Register (last 20 tasks).
 
 ## Phase 3: Move Resolved Ambiguities
 
-For every ambiguity answered by the user this turn:
+For every ambiguity answered by the user:
 
 ```sh
-mv .ai-memory/ambiguity/new/01-<slug>.md .ai-memory/ambiguity/resolved/01-<slug>.md
+mv .ai-memory/ambiguity/new/<NN>-<slug>.md .ai-memory/ambiguity/resolved/<NN>-<slug>.md
 ```
 
-Inside the moved file, append:
+Append `## Resolution` (`Answered on`, `Decision`, `Applied solution`), flip `Status: open` -> `Status: resolved`, and update `.ai-memory/ambiguity/README.md`.
 
-```markdown
+## Phase 4: Capture Knowledge, Skills & Coding-Guideline Parity
 
-## Resolution
+1. New patterns/conventions/sessions -> `.ai-memory/learned/<NN>-<slug>.md` + `.ai-memory/learned/readme.md`.
+2. New bans/anti-patterns -> append to `.ai-memory/strictly-avoid.md` and `.ai-memory/avoid/`.
+3. Bug post-mortems -> `.ai-memory/rca/resolved/<NN>-<slug>.md` using 4-part RCA (Root Cause 1 sentence, Trace, Corrective Patch, Regression Guard).
+4. New/updated automation scripts -> register in `03-ai-scripts/readme.md`.
+5. New/updated prompts or guidelines -> update twin skills in `.agents/skills/<slug>/skill.md` and `.cursor/skills/<slug>/skill.md`, mirror coding guideline files (`34-compiled-simple-coding-guidelines.md`, `.ai-memory/coding-guidelines.md`, `.cursorrules`), and validate via `python -B 03-ai-scripts/53-skill-frontmatter-validator.py`.
 
-- Answered on: YYYY-MM-DD
-- Decision: <verbatim user answer or concise summary of the decision>
-- Applied solution: <file and line where this was implemented>
-```
+## Phase 5: Update `what-to-read.md` & Root `readme.md`
 
-Flip header metadata:
-
-```diff
-- Status: open
-+ Status: resolved
-```
-
-Resolved ambiguities are binding decisions. You will never ask about them again.
-
-Then edit `.ai-memory/ambiguity/resolved/readme.md` to reflect the move.
-
-## Phase 4: Capture New Institutional Knowledge
-
-1. If a new convention, architectural rule, or pattern was decided, create `.ai-memory/learned/01-<slug>.md` (or `.ai-memory/learned/01-<slug>.md`) and register in `.ai-memory/learned/readme.md`.
-2. If an anti-pattern or forbidden action occurred, append to `.ai-memory/strictly-avoid.md`.
-3. If an automated script was added or updated, register in `03-ai-scripts/readme.md`.
-4. If a prompt or coding guideline was added/updated, update corresponding Antigravity skill in `.agents/skills/<slug>/skill.md` or rule in `.agents/rules/<slug>.md`.
-
-## Phase 5: Verbatim Spec Capture and Consolidation Rules
-
-1. Capture user instructions verbatim without softening.
-2. Preserve detailed specs in full with 0 truncation.
-3. Update `.ai-memory/what-to-read.md` and root `readme.md`.
+1. Prepend a UTC ISO-8601 changelog entry to `.ai-memory/what-to-read.md` referencing newly written chat-history / learned files, completed plans, and verified checks.
+2. Verify root `readme.md` is lowercase and matches `.ai-memory/what-to-read.md`.
+3. Preserve all detailed specifications verbatim without shrinkage or lossy summarization.
 
 ---
 
 ## Completion Confirmation
 
-Reply with this exact markdown block, real numbers only:
+Reply with this exact markdown block, real audited numbers only:
 
 ```markdown
-
 # Memory Update Complete
 
+- Chat history files written/updated: [N]
+- User prompts captured: [N]
+- Tasks with read/modified file matrices logged: [N]
 - Plans completed this turn: [N]
 - Plans created this turn: [N]
 - Ambiguities resolved this turn: [N]
 - Ambiguities opened this turn: [N]
-- Issues logged this turn: [N]
+- Issues / RCAs logged this turn: [N]
 - CI/CD issues logged this turn: [N]
-- Memory files written: [N]
-- Skills updated: [S]
-- Rules updated: [U]
+- Learned memory files written: [N]
+- Skills updated & synced: [S]
+- Coding guideline & rules updated: [U]
 - Suggestions logged: [N]
-- Commands logged: [N]
-- Root readme lowercase verified: [Yes/No]
+- Root readme lowercase & LF verified: [Yes/No]
 
 ## Current State Summary
 
 - Total pending plans: [N]  (from .ai-memory/plans/readme.md)
-- Total open ambiguities: [N]  (from ambiguity/new/)
-- Total CI/CD issues open: [N]  (from cicd-index.md)
-- Total institutional memory files: [N]  (from .ai-memory/learned/readme.md)
+- Total open ambiguities: [N]  (from .ai-memory/ambiguity/new/)
+- Total open RCA issues: [N]  (from .ai-memory/rca/new/)
+- Total learned & chat-history memory files: [N]  (from .ai-memory/learned/readme.md)
 
 Next turn will read this state cleanly.
 ```
@@ -208,48 +184,46 @@ Next turn will read this state cleanly.
 
 ## Checklist Before Replying (Every Box)
 
-1. [ ] Inspected last 30 git commits (`git log -n 30 --oneline` and `git log -n 30 --stat`) to analyze recent changes, applied directives, and lessons learned.
-2. [ ] Audited `.ai-memory/plans/readme.md` and verified the Recent Completed Tasks Register (last 20 tasks) is accurate and in sync with `what-to-read.md`.
-3. [ ] Walked `.ai-memory/` recursively; read every pre-flight file that exists; noted the missing ones.
-4. [ ] Audited the session for Done / Pending / Learned / Wrong / Recent Directives.
-5. [ ] Every new memory file placed under a topic folder, never at the memory root.
-6. [ ] `.ai-memory/learned/readme.md` updated in the same op as every new/moved memory file.
-7. [ ] Plans lifecycle honored: `pending/` -> `completed/` via `mv`, `.ai-memory/plans/readme.md` updated.
-8. [ ] Plans suggestions updated under `.ai-memory/plans/suggestions/` with `README.md`.
-9. [ ] Issues routed correctly: `.ai-memory/rca/new/` / `.ai-memory/rca/resolved/`; no duplicates.
-10. [ ] `strictly-avoid.md` updated with links to `.ai-memory/avoid/` files.
-11. [ ] Verbatim user directives and recent conversations captured under `.ai-memory/learned/`.
-12. [ ] Confirmed that detailed/important specs were NOT consolidated or shortened.
-13. [ ] Confirmed root readme is strictly lowercase `readme.md` (auto-fixed and committed/pushed if needed).
-14. [ ] Ambiguities moved via `mv` from `.ai-memory/ambiguity/new/` to `.ai-memory/ambiguity/resolved/` with `## Resolution` block.
-15. [ ] `.ai-memory/what-to-read.md` present, changelog-prepended with UTC ISO 8601 timestamp, list in sync with Pre-flight and `readme.md`.
-16. [ ] Root `readme.md` updated: folder structure, canonical read-list pointer, in sync with `what-to-read.md`.
-17. [ ] `coding-guidelines.md` and `01-prompts/01-prompt-library-setup/01-prompt-library-setup.md` (or `prompts.md`) present.
-18. [ ] Final response block emitted verbatim with real numbers, not `[X]` placeholders.
-19. [ ] No em dashes, no softened wording, no execution beyond file writes, lowercase readme fix, and `mv`.
+### Chat History & Task Traceability Checklist
+1. [ ] Inspected last 30 git commits (`git log -n 30 --oneline --stat`) and recent commit diffs.
+2. [ ] Recorded chronological **user prompts given** in `.ai-memory/learned/` (recovered compacted turns cleanly via `gitmap intel` / transcript logs where needed; zero invented quotes).
+3. [ ] Recorded **short discussion & key AI responses** summary per turn (factual only; zero chain-of-thought dumps).
+4. [ ] Logged **files read per task** (every inspected codebase, spec, prompt, and reference file mapped to its task using relative paths).
+5. [ ] Logged **files modified, created, moved, or deleted per task** (with *what*, *why*, commit ref, and verification results).
+6. [ ] Registered the new/updated `<NN>-chat-history-...` / `session-summary` file in `.ai-memory/learned/readme.md` with `Updated: YYYY-MM-DD`.
+
+### 7-Domain Memory & Index Synchronization Checklist
+7. [ ] Walked `.ai-memory/` recursively (`ambiguity/`, `rca/`, `avoid/`, `learned/`, `plans/`, `research/`, `screenshots/`); noted/resolved gaps.
+8. [ ] Audited `.ai-memory/plans/readme.md` and verified the Recent Completed Tasks Register (last 20 tasks) matches `plans/completed/` and `plans/pending/`.
+9. [ ] Moved finished plans via `mv` from `plans/pending/` -> `plans/completed/`, flipped `Status: completed`, and ensured zero stray files sit directly in `plans/`.
+10. [ ] Moved resolved ambiguities via `mv` from `ambiguity/new/` -> `ambiguity/resolved/` with `## Resolution` block and `Status: resolved`.
+11. [ ] Logged bugs/regressions/CI issues in `.ai-memory/rca/` with full 4-part RCA contract (no duplicate files).
+12. [ ] Appended new negative constraints to `.ai-memory/strictly-avoid.md` and `.ai-memory/avoid/` without overwriting existing lines.
+13. [ ] Logged deferred/unapproved proposals in `.ai-memory/plans/suggestions/01-legacy-suggestions.md` & `README.md`.
+14. [ ] Registered any new/updated automation scripts in `03-ai-scripts/readme.md`.
+15. [ ] Prepended UTC ISO-8601 entry to `.ai-memory/what-to-read.md` and verified root lowercase `readme.md` sync.
+16. [ ] Confirmed detailed specs (`02-spec/21-app/`, `02-spec/02-coding-guidelines/`, `02-spec/03-error-manage/`) were NEVER truncated or shrunk.
+
+### Coding Guideline, Skill Parity & Hygiene Checklist
+17. [ ] Verified coding guideline mirrors match byte-for-byte (`02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md`, `.ai-memory/coding-guidelines.md`, `.cursorrules`).
+18. [ ] Verified twin skills in `.agents/skills/` and `.cursor/skills/` match (`77-mirror-skills-from-prompts.py`), YAML frontmatter passes (`python -B 03-ai-scripts/53-skill-frontmatter-validator.py`), and Gist parity checked (`gitmap gist status`) when prompts changed.
+19. [ ] Verified 100% UNIX LF (`\n`, 0 CRLF), strictly lowercase new filenames, strictly relative git paths (`0` drive letters/`file:///`), and zero secrets (`repo-secrets` / `repo-cache` separation).
+20. [ ] Emitted the Completion Confirmation block with real audited numbers (zero `[N]`/`[X]` placeholders).
 
 ---
 
-## Actionable Items & Checklist
+## Actionable Items & Delivery Checklist
 
-1. [ ] Inspect last 30 Git commits (`git log -n 30 --oneline`) and extract lessons learned.
-2. [ ] Read the overarching main task plan and verify the 20-task recent completion register.
-3. [ ] Ensure the git repository starts completely clean.
-4. [ ] Complete all work on the current branch only.
-5. [ ] Ensure `.gitignore` explicitly excludes test reports, artifacts, and compiled binaries.
-6. [ ] Group all completed work into a single logical commit.
-7. [ ] Push the commit to the remote repository.
-8. [ ] **File Change Summary:** Provide a highly detailed summary in the chat listing exactly which files were changed, what specific changes were made inside them, and why they were changed. The summary is VERY important.
+1. [ ] Ensure git repository cleanliness, `.gitignore` exclusions (`.tmp`, logs, build artifacts, binaries), and work on the current branch.
+2. [ ] Fix uppercase `README.md` -> lowercase `readme.md` immediately if found.
+3. [ ] Group approved changes into semantic GitMap commits (`gitmap cpc` / `cpf` / `cbf` / `cfr`) and push upstream when committing is part of the turn (`No Push = Not Done`).
+4. [ ] **Detailed Task-to-File Change Summary:** Provide a clear summary in chat listing which files were read, created/modified/deleted per task, why each changed, and exact check results.
 
 ## STRICT AVOIDANCE: Never Disable CI/CD
 
 > [!CAUTION]
 > **NEVER disable any CI/CD checks, GitHub Actions, or validation workflows.**
-> Strictly avoid commenting out, bypassing, or deleting CI/CD steps to force a pipeline to pass. Your job is to fix the underlying code so that the CI/CD pipeline passes legitimately. Disabling CI/CD is an auto-reject failure.
-
-## MUST FOLLOW NON-NEGOTIABLE
-
-Listen, past runs of these turns have been sloppy and stupid as fuck: wrong step counts, partial task lists dumped into chat instead of files, plans and session summaries half-filled with "[N]" placeholders, folders skimmed, open ambiguities ignored, CI/CD issues and `plans/subtasks/` forgotten, user commands dropped, coding guidelines bypassed, detailed specs chopped and summarized into useless junk, uppercase README files left uncorrected, `.ai-memory/learned/` created by accident, `strictly-avoid.md` overwritten, and explicit user instructions softened after being told not to. WTF. How on earth are you reverting to this carelessness, are you stupid?? Stop doing that, you stupid fuck. Read the whole codebase, read every folder in `02-spec/` and `.ai-memory/`, confirm root `readme.md` is strictly lowercase, find the root cause in one sentence, capture commands, issues, and pending tasks without omitting a single item, write the spec files and memory files in the right paths, update every index in the same turn, sync `readme.md` with `what-to-read.md`, preserve detailed specs verbatim with zero truncation, run builds and full unit tests, group commits with clear messages, and push everything to git before ending. Going deep IS the job. If you are not going deep, you are not doing the job. Violating this is auto-reject on the same tier as RULE 0. Avoid stupidity and being careless, you stupid fuck. Where is your attention, are you stupid? Tell me. Your stupidity is going on top of my head. Where did you learn this stupidity? If I could find you, I could slap you.
+> Strictly avoid commenting out, bypassing, or deleting CI/CD steps to force a pipeline to pass. Fix underlying issues legitimately. Disabling CI/CD is an auto-reject failure.
 
 ---
 

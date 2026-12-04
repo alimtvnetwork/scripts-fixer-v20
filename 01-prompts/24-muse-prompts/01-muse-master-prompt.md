@@ -46,6 +46,8 @@
 > COMMIT_STYLE                    = atomic-push  # one atomic commit per task, pushed immediately
 > ```
 
+> **Testing and verification:** build and test LOCALLY. Do NOT rely on CI/CD checking. Check CI/CD ONLY when BOTH conditions hold: (1) CI/CD is working, AND (2) CI/CD is public. If either condition fails, verify locally and treat CI/CD as unavailable.
+
 ---
 
 ## 0. How To Use This Prompt

@@ -22,7 +22,7 @@ description: "Autonomously construct production-grade marketing websites, blogs,
 Activate this skill when:
 - Building marketing pages, SaaS dashboards, blogs, or documentation layouts.
 - Implementing navigation headers, sticky glass surfaces, or avant-garde mega panels.
-- Constructing button component variants (`primary`, `solid`, `outline`, `glass`, `ghost`, `link`) and magnetic pill interactions.
+- Constructing button component variants (`primary`, `solid`, `outline`, `glass`, `ghost`, `link`). Hover does not move the control.
 - Designing responsive layouts, pricing tables, hero sections, and feature grids.
 - Operating within website content builder modes (`?builder=1`).
 
@@ -36,7 +36,7 @@ AI agents MUST sequentially ingest these specification files:
 2. `02-spec/07-design-system/04-typography.md` — Fluid type scale (`clamp()`), Ubuntu headings, Poppins body, JetBrains Mono eyebrows.
 3. `02-spec/07-design-system/05-spacing-layout.md` — Content max width (`1280px`), responsive gutters, vertical section rhythms.
 4. `02-spec/07-design-system/10-header-navigation.md` — 72px sticky glass header, 12px scroll threshold, safe-region pointer physics (`pad = 14px`, 220ms debounce), `SlideSwapLabel` nav links, sticky-safe mobile drawer.
-5. `02-spec/07-design-system/11-button-system.md` — 6 Button variants, 4 sizes (`sm: 36px`, `md: 44px`, `lg: 52px`, `icon: 44px`), magnetic cursor physics (`strength: 0.22`), `.shine-sweep`, capsule pills.
+5. `02-spec/07-design-system/11-button-system.md` — 6 Button variants, 4 sizes (`sm: 36px`, `md: 44px`, `lg: 52px`, `icon: 44px`). Hover is color, border, opacity, or shadow only, for 300ms. No shine sweep, no lift, no scale.
 6. `02-spec/07-design-system/16-theme-catalogue-and-palettes.md` — Multi-theme catalog, semantic color token mappings, contrast verification.
 7. `02-spec/07-design-system/21-css3-animations-and-interactions.md` — Hardware-accelerated CSS3 keyframes, marquees, accordions, neon borders.
 8. `02-spec/07-design-system/25-page-assembly.md` — Site and blog shells, copy length constraints.
@@ -45,6 +45,13 @@ AI agents MUST sequentially ingest these specification files:
 11. `02-spec/07-design-system/37-image-specifications.md` — Infographics, social banners, thumbnails, safe zones, aspect ratios.
 12. `02-spec/07-design-system/38-card-and-pricing-components.md` — 3-tier pricing table matrix, featured badges, floating editorial sections.
 13. `02-spec/07-design-system/41-homepage-and-blog-sections.md` — 15 Flagship homepage sections and complete blog editorial templates.
+14. `02-spec/07-design-system/51-neuromarketing-highlight-and-mind-map.md` — Additive. Chip `#ffda46` with ink `#181208`, three-line headline, thin-border mind map. Do not skip files 1–13 because this file exists.
+15. `02-spec/07-design-system/54-weak-ai-build-checklist.md` — Additive. One hover kind, quota bar, development-only design logger. Do not skip files 1–14 because this file exists.
+16. `02-spec/07-design-system/55-small-card-groups.md` — Additive. Peer cards are `1`, `2`, or `4`. `3` is a decision trio only. Return the completion report.
+17. `02-spec/07-design-system/56-input-hover-and-strict-avoid.md` — Additive. Form hover does not move the control. Pale green keeps dark ink.
+18. `02-spec/07-design-system/57-builder-record.md` — Additive. Content click record. File `36` stays.
+19. `02-spec/07-design-system/58-fact-panel-call-pair-and-slider.md` — Additive. Four facts in two rows of two, one phrase, joined call pair, Awansoft slider.
+20. `02-spec/07-design-system/59-strictly-avoid.md` — Additive ban list. Files `46` through `58` stay the contracts.
 
 ---
 

@@ -43,8 +43,9 @@ When auditing, applying fixes, or creating skills, navigate and respect these ca
 
 | Component | Path / Location | Purpose |
 | :--- | :--- | :--- |
-| **Master Guideline** | `.ai-memory/coding-guidelines.md` | Single standalone source of truth for AI agents |
-| **Consolidated Spec** | `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` | Authoritative root spec matching .ai-memory mirror |
+| **Master Guideline** | `.ai-memory/coding-guidelines.md` | Standalone mirror of `34-compiled-simple-coding-guidelines.md` |
+| **Cursor Rules Mirror** | `.cursorrules` | Byte-for-byte mirror for Cursor / IDE rule indexing |
+| **Consolidated Spec** | `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` | Authoritative root spec matching `.ai-memory/coding-guidelines.md` and `.cursorrules` |
 | **Cross-Language Specs** | `02-spec/02-coding-guidelines/01-cross-language/` | Detailed chapters (00-overview through 29-no-generated-artifacts) |
 | **Newline Examples** | `02-spec/02-coding-guidelines/01-cross-language/21-newline-styling-examples.md` | Canonical Before/After examples for return new lines |
 | **TypeScript / React** | `02-spec/02-coding-guidelines/02-typescript/` | Strict TS, immutability, React hook guards |
@@ -117,33 +118,18 @@ GitMap is designed with strict domain separation:
     scripts/                           # Mirrored helper automation scripts
   .cursor/                             # Cursor IDE configuration
     skills/                            # Mirrored core agent capabilities
-  .ai-memory/                          # AI metadata, cognitive memory, and automation layer
-    readme.md                          # Master repository index and directory router
-    02-user-preferences                # Explicit user communication preferences
-    03-strictly-avoid.md               # Universal hard prohibitions & CODE RED constraints
-    04-suggestions.md                  # Architectural suggestions & pending improvements
-    05-plan.md                         # Active high-level roadmap and milestone tracker
-    06-what-to-read.md                 # Reading sequence and entrypoint priority list
-    folder-structure.md                # 📄 Authoritative Single Source of Truth for Folder Structure
-    coding-guidelines.md               # Root coding guidelines mirror
-    plans/                             # Micro-task execution center
-      readme.md                        # Master registry of active and completed plans
-      pending/                         # High-level active parent plans (xx-<slug>.md)
-      subtasks/                        # Bounded micro-tasks (xx-<slug>/01-step.md)
-      completed/                       # Archived completed parent plans & subtasks
-    memory/                            # Long-term institutional cognitive memory (SINGULAR)
-      readme.md                        # Master table of contents & CODE RED rules
-      architecture/                    # System architecture decisions & split-DB patterns
-      constraints/                     # Non-negotiable technical constraints
-      done/                            # Historical completed milestones
-      features/                        # Feature-specific knowledge and requirements
+  .ai-memory/                          # AI metadata, 7-domain cognitive memory, and rules
+    what-to-read.md                    # Reading sequence, changelog & entrypoint priority list
+    strictly-avoid.md                  # Universal hard prohibitions & CODE RED constraints
+    folder-structure.md                # Authoritative Single Source of Truth for Folder Structure
+    coding-guidelines.md               # Mirror matching 34-compiled-simple-coding-guidelines.md
     ambiguity/                         # Ambiguity lifecycle (new/ -> resolved/)
-    rca/                               # Root cause analyses and bug postmortems (new/ -> resolved/)
-    avoid/                             # Modular negative constraints (00-default.md, 01-04)
-    learned/                           # Flat sequential memory files (< 100 lines each)
-    plans/                             # Planning backlog & roadmaps (pending/, active/, completed/, suggestions/)
+    rca/                               # 4-part Root Cause Analyses (new/ -> resolved/)
+    avoid/                             # Modular negative constraints (00-default.md, 01-06)
+    learned/                           # Flat sequential memory & session chat histories (<NN>-*.md)
+    plans/                             # Planning backlog (pending/, active/, completed/, subtasks/, suggestions/)
     research/                          # Experimental spikes and guidelines
-    screenshots/                       # UI ground truth imagery (*.png)
+    screenshots/                       # UI ground truth imagery (*.png; .gitkeep sample on sync)
   docs/                                # User documentation & visual media
     assets/                            # Vector animated terminal SVGs (.svg)
     commands/                          # Modular command & subcommand reference
@@ -160,12 +146,12 @@ The `.ai-memory/` directory functions as the cognitive workspace for autonomous 
 | :--- | :--- | :--- |
 | **`what-to-read.md`** | Mandatory reading order & 12 Mindset Rules | Roots `readme.md` & project navigation |
 | **`folder-structure.md`** | Canonical architectural blueprint | Maps repo topology to agent execution workflows |
-| **`coding-guidelines.md`** | Root coding guidelines mirror with 10-point checklist | `02-spec/02-coding-guidelines/` |
+| **`coding-guidelines.md`** | Root coding guidelines mirror matching `.cursorrules` | `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` |
 | **`strictly-avoid.md`** | Critical anti-patterns, dangerous commands, and forbidden techniques | Links to `.ai-memory/avoid/` |
 | **`ambiguity/`** | Ambiguity lifecycle (`new/`, `resolved/`) | Operational architectural queries |
 | **`rca/`** | 4-part Root Cause Analyses and issue logs (`new/`, `resolved/`) | Maps to bug and regression tracking |
 | **`avoid/`** | Modular negative constraints and invariants | Project-scoped rules |
-| **`learned/`** | Flat sequential cross-session knowledge storage | Flat numbered `.md` files |
+| **`learned/`** | Flat sequential cross-session knowledge & chat histories | Flat `<NN>-*.md` files indexed by `learned/readme.md` |
 | **`plans/`** | Multi-phase task planning lifecycle (`pending/`, `active/`, `completed/`, `subtasks/`, `suggestions/`) | Drives agent task execution engines |
 | **`research/`** | Spikes, benchmark logs, and experimental investigations | Tech evaluations |
 | **`screenshots/`** | Ground truth UI visual captures (*.png) | UI verification |
@@ -174,17 +160,17 @@ The `.ai-memory/` directory functions as the cognitive workspace for autonomous 
 
 - **CLI Commands:**
   - Implementation: `cli/cmd/<command>.go`
-  - Terminal Help: `cli/helptext/<command>.md`
+  - Terminal Help: `cli/helpdoc/<command>.md`
   - User Documentation: `docs/commands/<category>/<subcommand>.md`
   - Animated SVG Visuals: `docs/assets/<category>.svg`
-  - AI Agent Tracking: `.ai-memory/learned/features/cli-commands.md`
+  - AI Agent Tracking: `.ai-memory/learned/01-cli-architecture-and-contracts.md`
 - **Architectural Decisions & Database:**
-  - Master & Split DB Engine: `cli/db/` & `cli/cmd/cmddb_*.go`
-  - Formal Spec: `02-spec/21-app/120-database-suite-and-start-fresh.md`
+  - Master & Split DB Engine: `cli/store/` & `cli/cmddb/`
+  - Formal Spec: `02-spec/05-split-db-architecture/`
   - User Guide: `docs/commands/db/readme.md` & `docs/commands/db/start-fresh.md`
-  - Agent Guidelines: `.ai-memory/coding-guidelines.md` & `.ai-memory/learned/constraints/`
+  - Agent Guidelines: `.ai-memory/coding-guidelines.md` & `.cursorrules`
 - **Antigravity (AGY) Integration:**
-  - Implementation: `cli/cmd/agy_*.go`
+  - Implementation: `cli/cmdagy/`
   - Formal Spec: `02-spec/21-app/122-antigravity-empty-conversations-pruner.md`
   - User Guide: `docs/commands/agy/readme.md` & `docs/commands/agy/ls.md`
   - Visual Demo: `docs/assets/agy.svg`
@@ -215,9 +201,10 @@ Every workspace operates alongside two fixed special repositories in the work di
 ### 6. Hard Rules & Prohibitions
 
 - **Single Authority:** [`.ai-memory/folder-structure.md`](.ai-memory/folder-structure.md) is the absolute single source of truth.
-- **Strict Plurality:** Always `.ai-memory/learned/` (singular), `.ai-memory/plans/` (plural), `01-prompts/` (plural), `.ai-memory/suggestions/` (plural).
-- **No Orphaned Folders:** Never invent unapproved folders (e.g., `memories/`, `tasks/`, `todos/`).
+- **Strict Plurality:** Always `.ai-memory/learned/` (singular), `.ai-memory/plans/` (plural), `01-prompts/` (plural), `.ai-memory/plans/suggestions/` (plural).
+- **No Orphaned Folders:** Never invent unapproved folders (e.g., `memories/`, `tasks/`, `todos/`, `.ai-memory/memory/`).
 - **Relative Paths Only:** All file paths must be relative from the git root. Absolute paths (`C:\...`, `file:///...`) are banned.
+- **Playwright & Chat-History Memory Continuity:** All browser UI/E2E automation uses Playwright (`sync_playwright`), all session chat histories (`prompts`, `short discussion/responses`, `files read/modified per task`) persist into `.ai-memory/learned/`, and Gist uploads reuse `gitmap gist` parity.
 - **Maintenance Invariants for `.ai-memory/`:**
   1. *Lowercase File Names:* All documentation files and subdirectories created for features must use lowercase names (e.g. `readme.md`, `folder-structure.md`).
   2. *Modular Granularity:* Do not combine unrelated topics into monolithic files. Separate into topic-specific markdown files and route them via `readme.md` or index files.

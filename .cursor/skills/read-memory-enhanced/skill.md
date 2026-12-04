@@ -89,7 +89,7 @@ Walk `.ai-memory/` recursively. Every file matters. Missing files are noted, not
 | 3 | `.ai-memory/user-preferences` | How the human wants you to behave |
 | 4 | `.ai-memory/what-to-read.md` | Authoritative reading order for this project. If it exists, it overrides the generic order in this prompt. Read it first and follow it. |
 | 5 | `01-prompts/README.md` + `01-prompts/` | Canonical prompts (Read, Plan, etc.). "Read memory" = run this prompt. |
-| 6 | `.ai-memory/learned/readme.md` | Index of institutional knowledge. Then read every file it references, recursively. |
+| 6 | `.ai-memory/learned/readme.md` | Index of institutional knowledge & session chat histories. Read referenced records (`*chat-history*`, `*session-summary*`, `01-*`..`<NN>-*`) recursively. |
 | 7 | `.ai-memory/plans/readme.md` | Roll-up of all plans (pending + completed + subtasks). Read this before touching individual plan files. |
 | 8 | `.ai-memory/plans/pending/` | Active plans, `xx-<slug>.md` |
 | 9 | `.ai-memory/plans/completed/` | Recent history, skim only |
@@ -236,7 +236,9 @@ Then stop. No next-step suggestions, no exploratory questions.
 - [ ] Read `.ai-memory/plans/readme.md` and every file in `pending/`
 - [ ] Skimmed `.ai-memory/plans/completed/` for recent history
 - [ ] Read every file in `.ai-memory/spec/commands/`
-- [ ] Read every file in `.ai-memory/rca/resolved/` and `.ai-memory/rca/resolved/`
+- [ ] Read every file in `.ai-memory/rca/new/` and `.ai-memory/rca/resolved/`
+- [ ] Read recent session chat histories (`*chat-history*`, `*session-summary*`) under `.ai-memory/learned/` (prompts given, discussion/responses, files read and modified per task)
+- [ ] Verify `.ai-memory/coding-guidelines.md`, `.cursorrules`, and `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` match byte-for-byte
 - [ ] Read every file in `.ai-memory/ambiguity/new/` and `ambiguity/resolved/`
 - [ ] Read `02-spec/17-consolidated-guidelines/` in numeric order (or noted missing)
 - [ ] Read `02-spec/01-spec-authoring-guide/` in numeric order (or noted missing)

@@ -456,13 +456,14 @@ Then stop. No next-step suggestions, no exploratory questions.
 3. [ ] Confirmed root readme is strictly lowercase `readme.md` (auto-fixed, committed, and pushed if uppercase or missing).
 4. [ ] [/learn](slashCommand;learn) the root `readme.md` file (casing rules, architecture, entry points).
 5. [ ] Walked `.ai-memory/` recursively, no folder or file skipped silently, and flagged all `.ai-memory/*.md` files.
-6. [ ] [/learn](slashCommand;learn) `.ai-memory/learned/readme.md` and every file it points at.
+6. [ ] [/learn](slashCommand;learn) `.ai-memory/learned/readme.md` and every file it points at (including session `*chat-history*` and `*session-summary*` ledgers capturing prompts, short discussion/responses, files read/modified per task).
 7. [ ] [/learn](slashCommand;learn) `.ai-memory/plans/readme.md`, every file in `pending/` (sequenced as `01-`, `02-`), and all active subtasks.
 8. [ ] Skimmed `.ai-memory/plans/completed/` for recent history.
 9. [ ] [/learn](slashCommand;learn) every file in `.ai-memory/spec/commands/`.
-10. [ ] [/learn](slashCommand;learn) every file in `.ai-memory/rca/resolved/` and `.ai-memory/rca/resolved/`.
+10. [ ] [/learn](slashCommand;learn) every file in `.ai-memory/rca/new/` and `.ai-memory/rca/resolved/`.
 11. [ ] [/learn](slashCommand;learn) every file in `.ai-memory/ambiguity/new/` and `ambiguity/resolved/`.
-12. [ ] Scanned for broken links or missing docs and surfaced them under open ambiguities.
+12. [ ] Verified `.ai-memory/coding-guidelines.md`, `.cursorrules`, and `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` parity.
+13. [ ] Scanned for broken links or missing docs and surfaced them under open ambiguities.
 13. [ ] Ingested active schema models, DB column conventions, and API route shapes.
 14. [ ] Verified runtime dependencies and package compatibility.
 15. [ ] Recursively traversed and read every subfolder, nested markdown file (`*.md`), overview, and consistency report within `02-spec/` (e.g. `02-spec/01-spec-authoring-guide/`, `02-spec/02-coding-guidelines/`, `02-spec/03-error-manage/`, `02-spec/04-database-conventions/`, `02-spec/21-app/`, etc.).
@@ -489,9 +490,9 @@ Then stop. No next-step suggestions, no exploratory questions.
 7. [ ] [/learn](slashCommand;learn) the boolean guidelines in: `02-spec/02-coding-guidelines/01-cross-language/02-boolean-principles/readme.md` and create memory.
 8. [ ] [/learn](slashCommand;learn) the anti-hallucination rules in: `02-spec/02-coding-guidelines/01-cross-language/readme.md` and create memory.
 9. [ ] [/learn](slashCommand;learn) the error management architecture in: `02-spec/03-error-manage/readme.md` (and related error manage files) and create memory.
-10. [ ] [/learn](slashCommand;learn) all recent Root Cause Analysis (RCA) files in `.ai-memory/rca/resolved/`, `.ai-memory/rca/resolved/`, and `02-spec/03-error-manage/01-error-resolution/03-retrospectives/` to prevent recurring errors.
-11. [ ] [/learn](slashCommand;learn) all hard prohibitions in `.ai-memory/strictly-avoid.md` and verify zero violations.
-12. [ ] [/learn](slashCommand;learn) the enum standards and fixes in: `02-spec/17-consolidated-guidelines/07-enum-standards.md` and `02-spec/17-consolidated-guidelines/07-enum-standards.md` and create memory.
+10. [ ] [/learn](slashCommand;learn) all recent Root Cause Analysis (RCA) files in `.ai-memory/rca/new/`, `.ai-memory/rca/resolved/`, and `02-spec/03-error-manage/01-error-resolution/03-retrospectives/` to prevent recurring errors.
+11. [ ] [/learn](slashCommand;learn) all hard prohibitions in `.ai-memory/strictly-avoid.md` & `.ai-memory/avoid/` and verify zero violations.
+12. [ ] [/learn](slashCommand;learn) the enum standards and fixes in `02-spec/17-consolidated-guidelines/07-enum-standards.md` and recent session `*chat-history*` / `*session-summary*` logs in `.ai-memory/learned/`.
 13. [ ] [/learn](slashCommand;learn) ALL other single-file specs in `02-spec/02-coding-guidelines/` and create memory.
 14. [ ] [/learn](slashCommand;learn) the overarching main task plan.
 15. [ ] Ensure the git repository starts completely clean.

@@ -1,112 +1,86 @@
 ---
 name: antigravity-manager-or-antigravity-tools-build-and-deployment
 description: >-
-  Build, test, and deploy Antigravity Manager / Antigravity Tools natively and rapidly with smart CPU-respecting worker scaling (up to 20 cores when >=70% idle), cross-process build deduplication lock with skip notice, LLVM fast linking, and reusable top-level Python functions.
+  Permanent non-deletable skill governing CPU/RAM-respectful Antigravity Manager / Antigravity Tools
+  builds, consolidated queued E2E test and deploy orchestration (`agm test enqueue` + single trailing
+  `[AGM-CONSOLIDATED-E2E-TEST-AND-DEPLOY]` runner), GitLab publishing, and Antigravity MCP management.
 ---
 
 <!-- ========================================================================= -->
+<!-- PERMANENT_GITMAP_PROTECTED_SKILL: DO NOT REMOVE OR DELETE THIS SKILL.     -->
 <!-- MANDATORY REPOSITORY RULE: DO NOT REMOVE OR DELETE THIS SKILL.             -->
-<!-- THIS SKILL IS A PERMANENT REPOSITORY ASSET AND MUST REMAIN ACTIVE ALWAYS.  -->
+<!-- THIS SKILL IS A PERMANENT REPOSITORY ASSET PROTECTED FROM GITMAP PRUNING.  -->
 <!-- ========================================================================= -->
 
-# Antigravity Manager / Antigravity Tools Smart Build, Test & Deployment
+# Antigravity Manager / Antigravity Tools Build, Queued E2E Test, MCP & Deployment
 
 > **Invocation:** `@[antigravity-manager-or-antigravity-tools-build-and-deployment](directory;.agents/skills/antigravity-manager-or-antigravity-tools-build-and-deployment)`
+> **Companion Permanent Skills:** `@[agm-test-and-deploy-orchestration](directory;.agents/skills/agm-test-and-deploy-orchestration)` | `@[agm-build-and-deploy](directory;.agents/skills/agm-build-and-deploy)`
 
-## 1. Overview & Core Architecture
+## 0. Non-Negotiable Rules (Consolidated Queue + Deploy-Script-Only + Protected Asset)
 
-This skill governs high-speed, processor-respecting builds, testing, and deployments for **Antigravity Manager** and **Antigravity Tools**. It replaces slow, unconstrained, or bottlenecked compilation flows with an intelligent orchestrator (`03-ai-scripts/58-smart-build-and-deploy.py`) that respects system resources and coordinates concurrent requests.
-
-### Core Invariants
-
-1. **Zero Duplicate Builds (Mutual Exclusion & Skip Guard)**:
-   - Only **one** build may run on the same project/machine at any given time.
-   - When a build is triggered, the orchestrator acquires `target/.agm-build.lock` recording PID, timestamp, caller, and start time.
-   - If another build is already in progress, the orchestrator **immediately skips** with a friendly notice:
+1. **Permanent GitMap-Protected Skill:** This skill and `@[agm-test-and-deploy-orchestration]` / `@[agm-build-and-deploy]` are permanently marked `PERMANENT_GITMAP_PROTECTED_SKILL` (`DO NOT REMOVE OR DELETE THIS SKILL`). GitMap (`gitmap sync`, `gitmap cg sync`, `gitmap skills remove`) and Python sync automation (`03-ai-scripts/38-sync-prompts-skills-scripts.py`, `76-sync-shared-from-gitmap.py`) MUST never prune, archive, or delete them.
+2. **Enqueued E2E Test & End-of-Queue Consolidated Deploy Rule (ZERO Mid-Queue Deploy Collisions):**
+   - **NEVER** run raw `cargo test`, `cargo clippy`, `cargo fmt --check`, `cargo check`, `cargo build`, `npm run build`, `npx tsc --noEmit`, or standalone LF-verification loops on routine tasks once `agm test` orchestration is active.
+   - **NEVER** build and deploy immediately after every single queued task when multiple tasks are queued in the project.
+   - Instead, **after finishing code changes & separate test files** (`*_tests.rs`, `tests/*.rs`, `*.test.ts(x)`, `test_*.py` — inline tests are rejected with `E_SEPARATE_TEST_FILE_REQUIRED`), ALWAYS register your full task manifest into `<data_dir>/test_queues/<project_slug>.db` and defer:
+     ```bash
+     agm test enqueue --stdin
+     agm test
      ```
-     ========================================================================
-       [BUILD SKIP] Antigravity Manager / Tools is already building!
-     ========================================================================
-       Active Build PID : <pid>
-       Running Duration : <duration>s
-       Triggered By     : <caller>
-       Message          : You're already building. You don't have to build.
-                          If you have put the code, so relax, the code will come back.
-     ========================================================================
-     ```
-   - Exits cleanly with status code `0` (`is_skipped=True`), so automated tools, agents, or watchers do not fail.
-   - Stale lock detection: If the recorded PID is dead or crashed, the lock is automatically cleared.
+   - Every `agm test enqueue --stdin` JSON payload MUST include rich forensic metadata (`promptTitle`, `promptSlug`, `promptInstruction`, `attachments[]`, `sourceFiles[]` with exact `symbolOrMethodName`, `testTargets[]`, `isDeployRequested`, `isGitlabDeployRequested`) so any downstream AI immediately knows **what failed, where it failed, why the task changed it, and how to fix it** via the emitted `failureDossier`.
+   - When 5 queued tasks all set `isDeployRequested: true` (and/or `isGitlabDeployRequested: true`), `agm test` & `agm deploy` coalesce all deploy flags into `TestWorkItems` and maintain **at most ONE** `[AGM-CONSOLIDATED-E2E-TEST-AND-DEPLOY]` trailing prompt across all instances. At queue end, **one** `agm test run --consolidated --force --parallel` compiles once, runs all deduplicated tests in parallel, runs `--failed-only` AI fix iterations if any target fails, and triggers **one** consolidated local + GitLab deploy on 100% green pass.
+3. **Targeted Post-Fix Test + Deploy Commands (`agm test run`):**
+   - Single test anywhere: `agm test run --test <test_name> --force`
+   - Specific test file anywhere: `agm test run --test-file <path> --force`
+   - All tests related to a fixed source file: `agm test run --source-file <path> --force`
+   - Fix failed dossier items + consolidated self-deploy & GitLab publish:
+     `agm test run --failed-only --force --parallel --self-deploy --gitlab`
+4. **Deploy-Script-Only Rule (`03-ai-scripts/58-smart-build-and-deploy.py` & `scripts/release-deploy.mjs`):**
+   - Production builds and deployments strictly route through `03-ai-scripts/58-smart-build-and-deploy.py` (`npm run build:smart`, `npm run deploy:smart`, `.\deploy.ps1 -Force -GitLab`), `scripts/release-deploy.mjs` (`npm run deploy:current`, `npm run release:local`), or `agm test run --self-deploy --gitlab`.
+   - Direct unconstrained `cargo build --release`, `npm run tauri build`, `build.ps1`, and `gitmap deploy` are prohibited as routine build entry points.
 
-2. **Processor Respect & Dynamic Worker Scaling**:
-   - Compiling large Tauri applications can freeze the operating system or lag the IDE if all cores are saturated while the CPU is already under heavy load.
-   - The orchestrator samples real-time system CPU idle rates via native OS APIs (`GetSystemTimes` on Windows, `/proc/stat` on Linux) with `<1ms` overhead:
-     - **CPU Free >= 70% (Idle Machine)**: Saturates maximum logical cores (e.g. 20 workers on Intel Core Ultra 7 265KF) for ultra-fast throughput.
-     - **CPU Free 40%–70% (Moderate Load)**: Allocates balanced workers (~50% of available cores, e.g. 10 workers) to maintain system and UI responsiveness.
-     - **CPU Free < 40% (Heavy System Load)**: Throttles to conservative workers (4–5 workers) preventing thermal throttling or UI freezes.
+## 1. Core Architecture & Resource Governance
 
-3. **LLVM Fast Linker Injection (`lld-link`)**:
-   - Default MSVC `link.exe` is single-threaded and takes 30–60s just to link release binaries.
-   - The orchestrator detects `lld-link.exe` (LLVM) or `rust-lld.exe` (bundled with rustup toolchain) and injects `-C link-arg=-fuse-ld=lld`, reducing link duration by 3x–5x.
+1. **Zero Duplicate Builds & Deployments (`ExecutionLocks` SQLite + Skip Guard):**
+   - Only **one** build (`antigravity-manager-build`) and **one** GitLab deploy (`antigravity-manager-gitlab-deploy`) may run concurrently across agents/worktrees via `ExecutionLocks` in `installation.db` (`WAL`, `busy_timeout=5000`, `BEGIN IMMEDIATE`) and `agm toolchain lock acquire|release|status`.
+   - Pre-build/pre-deploy queued-prompt guards across `agm build`, `agm release`, `agm test`, `agm deploy`, and `58-smart-build-and-deploy.py` query `agm queued prompts` and `agm running prompts` across all instances (`directory: None`) and defer cleanly (`exit 0`, `"status": "deferred_queued_prompts"`) unless `--force` is supplied, deduplicating onto the single `[AGM-CONSOLIDATED-E2E-TEST-AND-DEPLOY]` prompt.
+2. **Processor Respect & Live CPU/RAM Scaling + BelowNormal Priority:**
+   - **Never saturate 100% of host CPU cores (20 workers is forbidden by default).**
+   - Linux `< 16 GB` RAM (`is_linux_low_ram()`), `< 3 GB` available RAM, or `< 20%` CPU idle: strictly `1` sequential worker.
+   - Live OS CPU idle (`200ms` window) and RAM caps enforce `<= 4` workers on `<= 16.5 GB` RAM (`<= 6` on `> 16.5 GB`), halve under moderate load (`40%..70%`), throttle to `2` at `20%..40%`, and spawn `cargo`/`vite`/`7z` (`-mmt <= 4`) at `BelowNormal` (`0x00004000` / `nice 10`) priority with `lld-link` fast linking.
+3. **Antigravity IDE MCP Server Management (`agm mcp` & `repo-cache` Auto-Load):**
+   - Inspect, add, remove, probe stdio health, and repair `mcp_config.json` across host (`~/.gemini/antigravity/mcp_config.json`) and every instance (`~/.antigravity_tools/instances/<id>/home/.gemini/antigravity/mcp_config.json`) via:
+     - `agm mcp list [--json]` / `agm mcp health [--json]`
+     - `agm mcp add <name> --command <cmd> [--args ...] [--env K=V] [--instance <id|all>]`
+     - `agm mcp remove <name> [--instance <id|all>]`
+     - `agm mcp repair [--prewarm] [--json]`
+   - Python automation in sibling `repo-cache`: `01-os-optimization/python/antigravity-mcp-manager.py --repair --prewarm`. Both `os_cleaner` and `repo-cache` preserve active npm `_npx` MCP caches so cold IDE boots never drop stdio MCP servers.
+4. **Post-Deploy 5-Minute Watchdog & Deploy Marker Invariant (`Spec 760`):**
+   - Deploy pipelines write `<agm-data-dir>/agm_deploy_marker.json` before shutting down GUI windows, clear it after atomic binary replacement, and verify live `agm-ui.exe` (`PID`) without touching the caller IDE instance.
 
-4. **Reusable Top-Level Python API**:
-   - Exported functions in `03-ai-scripts/58-smart-build-and-deploy.py`:
-     - `smart_build(profile="release", skip_frontend=False, jobs=None, force=False, wait=False) -> SmartBuildResult`
-     - `smart_deploy(no_launch=False, force=False) -> SmartDeployResult`
-     - `smart_test(test_args=None, force=False) -> SmartTestResult`
-     - `get_dynamic_worker_count() -> int`
-     - `acquire_build_lock(force=False, wait=False) -> Tuple[bool, Optional[dict]]`
-   - Test suites, CI runners, and deployment scripts can import and call these functions directly.
-
----
-
-## 2. Docker Evaluation: Why Native Host Builds are Mandatory
-
-Docker is evaluated for this repository with the following conclusions:
-- **Tauri v2 Windows Requirements**: Antigravity Manager produces native Windows binaries (`agm.exe`, `agm-ui.exe`) linked with WebView2, Windows SDK headers, and native C crates (`boring2`, `machine-uid`). Cross-compiling for Windows inside a Linux Docker container requires fragile `xwin` toolchains and Wine, which frequently break and lack official Tauri v2 support.
-- **Filesystem I/O Penalty in Docker**: Docker on Windows runs inside WSL2. Mounting host source code into containers (`/mnt/d/...`) incurs severe Plan9/9P filesystem translation penalties (3x–5x slower for Rust's thousands of intermediate artifact writes and lock checks).
-- **Host Binary Deployment**: Local deployment (`agm deploy current`) directly updates files in `%LOCALAPPDATA%\Programs\agm-alim` and restarts desktop UI processes. A Docker container cannot interact with host user directories or running host processes without elevated security bridges.
-- **Conclusion**: Native host build with dynamic worker scaling and `lld-link` is drastically faster, more reliable, and fully integrated with host deployment.
-
----
-
-## 3. Standard Operational Commands
-
-Always use the smart orchestrator commands:
+## 2. Standard Operational Commands
 
 | Workflow | Command | Behavior |
 | :--- | :--- | :--- |
-| **Smart Fast Build** | `npm run build:smart` or `npm run build:fast` | Builds release binaries with dynamic CPU scaling and duplicate skip guard |
-| **Smart Build & Deploy** | `npm run deploy:smart` or `npm run release:local` | Builds release binaries and immediately deploys to current host installation |
-| **Deploy Existing Binaries** | `npm run deploy:current` | Deploys already compiled binaries without rebuilding |
-| **Smart Testing** | `npm run test:smart` | Executes cargo tests with dynamic worker scaling and build lock protection |
-| **Bypass Lock (Force)** | `python 03-ai-scripts/58-smart-build-and-deploy.py --force` | Overrides active build lock if explicitly needed |
-| **Wait for In-Flight Build** | `python 03-ai-scripts/58-smart-build-and-deploy.py --wait` | Waits for running build to complete instead of skipping |
+| **Inspect Enqueue Schema** | `agm test schema --json` | Print SpeedDB fields, all 5 `*Type` enums, and copy-paste example |
+| **Enqueue Work + Request Deploy** | `agm test enqueue --stdin && agm test` | Persist prompt/source/test/attachment context; coalesce onto single trailing prompt |
+| **Run Queued Batch + Deploy** | `agm test run --consolidated --force --parallel` | Pre-flight `cargo_target_gc`, 1x shared compile, parallel tests, 1x deploy if green |
+| **Fix & Retry Failed Targets** | `agm test run --failed-only --force --parallel` | Re-run only failed dossier targets (combine with `--self-deploy --gitlab` if needed) |
+| **Specific Test / Source File** | `agm test run --test <pat> \| --source-file <path> --force` | Verify targeted test or file-related tests after fix |
+| **Smart Build & GitLab Deploy** | `python 03-ai-scripts/58-smart-build-and-deploy.py --deploy --gitlab --force` | CPU/RAM-governed release build, local atomic swap, and GitLab chunk publish |
+| **Repair / Add Antigravity MCP** | `agm mcp repair [--prewarm] --json` / `agm mcp add ...` | Ensure all Antigravity host & instance `mcp_config.json` servers are healthy and loaded |
+| **Docker Feasibility** | Native host build mandatory | Tauri v2 Windows binaries, WebView2 headers, and `%LOCALAPPDATA%` swap require native host |
 
----
+## 3. GitLab One-Line Installers Emitted After Release
 
-## 4. Integration Example for Testing and CI Scripts
+```markdown
+### One-Line Installers (`vX.Y.Z`)
 
-Any test script or deployment runner can reuse the Python smart engine:
-
-```python
-import sys
-from pathlib import Path
-
-# Add 03-ai-scripts to Python module path
-sys.path.insert(0, str(Path("03-ai-scripts").resolve()))
-import importlib
-smart_engine = importlib.import_module("58-smart-build-and-deploy")
-
-# Run smart build respecting active builds and CPU load
-result = smart_engine.smart_build(skip_frontend=True)
-if result.is_skipped:
-    print("Build already covered by running process. Proceeding...")
-elif not result.is_success:
-    raise RuntimeError(f"Build failed: {result.message}")
-
-# Execute tests safely with dynamic workers
-test_result = smart_engine.smart_test(test_args=["--lib"])
-print(f"Test status: {test_result.message}")
+- **Windows (Latest):** `irm https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.ps1 | iex`
+- **Linux / macOS (Latest):** `curl -fsSL https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.sh | bash`
+- **Windows (`vX.Y.Z`):** `& ([scriptblock]::Create((irm https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.ps1))) -Version vX.Y.Z`
+- **Linux / macOS (`vX.Y.Z`):** `curl -fsSL https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.sh | bash -s -- --version vX.Y.Z`
 ```
 
 <!-- END OF SKILL -->

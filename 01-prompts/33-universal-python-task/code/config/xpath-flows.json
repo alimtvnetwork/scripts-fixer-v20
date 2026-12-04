@@ -1,0 +1,155 @@
+{
+  "data": {
+    "id": "universalXpathFlows",
+    "type": "xpathFlowConfiguration",
+    "attributes": {
+      "version": "1.0.0",
+      "description": "Config-driven page, section, ordered XPath, occlusion, and wait flow specification",
+      "defaults": {
+        "selectorStrategy": "xpath_first",
+        "timeoutMs": 6000,
+        "pollIntervalMs": 250,
+        "retryCount": 2,
+        "isDocumentReadyRequired": true,
+        "isOcclusionCheckEnabled": true,
+        "isPartialOffsetProbeAllowed": true,
+        "overlayAvoidTexts": [
+          "learn more",
+          "privacy policy",
+          "terms of service",
+          "cookie settings",
+          "help center"
+        ]
+      },
+      "pages": [
+        {
+          "id": "loginPage",
+          "type": "xpathPage",
+          "attributes": {
+            "pageId": "loginPage",
+            "urlPattern": "^https://example\\.com/login(/.*)?$",
+            "readyXpaths": [
+              "//form//input[@type='email' or @name='email']",
+              "//button[normalize-space(.)='Continue']"
+            ],
+            "forbiddenXpaths": [
+              "//*[contains(., 'Something went wrong')]"
+            ],
+            "verificationMode": "any_present"
+          }
+        },
+        {
+          "id": "dashboardPage",
+          "type": "xpathPage",
+          "attributes": {
+            "pageId": "dashboardPage",
+            "urlPattern": "^https://example\\.com/app(/.*)?$",
+            "readyXpaths": [
+              "//main",
+              "//button[contains(@aria-label, 'Settings')]"
+            ],
+            "forbiddenXpaths": [
+              "//form//input[@type='password']"
+            ],
+            "verificationMode": "any_present"
+          }
+        }
+      ],
+      "flows": [
+        {
+          "id": "signInAndOpenSettings",
+          "type": "xpathFlow",
+          "attributes": {
+            "flowId": "signInAndOpenSettings",
+            "pageId": "loginPage",
+            "description": "Wait hydration, enter email via React setter, click Continue avoiding floating overlays, verify transition",
+            "timeoutMs": 12000,
+            "pollIntervalMs": 250,
+            "retryCount": 3,
+            "steps": [
+              {
+                "stepId": "waitLoginHydrated",
+                "action": "wait_ready",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//input[@type='email' or @name='email']"
+                ],
+                "cssSelectors": [
+                  "form input[type='email']"
+                ],
+                "waitBeforeMs": 0,
+                "waitAfterMs": 100,
+                "timeoutMs": 8000,
+                "pollIntervalMs": 250,
+                "retryCount": 2,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": false
+              },
+              {
+                "stepId": "enterEmail",
+                "action": "type_text",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//input[@type='email' or @name='email']",
+                  "//input[@placeholder='Email address']"
+                ],
+                "cssSelectors": [
+                  "form input[type='email']"
+                ],
+                "inputKey": "email",
+                "waitBeforeMs": 50,
+                "waitAfterMs": 150,
+                "timeoutMs": 6000,
+                "pollIntervalMs": 250,
+                "retryCount": 2,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": false
+              },
+              {
+                "stepId": "clickContinue",
+                "action": "pointer_click",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//button[normalize-space(.)='Continue']",
+                  "//button[@type='submit' and contains(normalize-space(.), 'Continue')]"
+                ],
+                "cssSelectors": [
+                  "form button[type='submit']"
+                ],
+                "overlayAvoidTexts": [
+                  "learn more",
+                  "privacy policy"
+                ],
+                "waitBeforeMs": 100,
+                "waitAfterMs": 250,
+                "timeoutMs": 10000,
+                "pollIntervalMs": 250,
+                "retryCount": 3,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": true,
+                "verificationMode": "any_present",
+                "verificationXpaths": [
+                  "//main",
+                  "//input[@type='password']",
+                  "//*[@role='dialog']"
+                ]
+              }
+            ],
+            "postVerify": {
+              "verificationMode": "any_present",
+              "verificationXpaths": [
+                "//main",
+                "//*[@role='dialog']"
+              ],
+              "timeoutMs": 6000,
+              "pollIntervalMs": 250
+            }
+          }
+        }
+      ]
+    }
+  }
+}

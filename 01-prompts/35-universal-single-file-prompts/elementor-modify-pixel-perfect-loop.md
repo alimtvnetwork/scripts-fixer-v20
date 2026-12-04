@@ -13,10 +13,22 @@ Official Authoritative References & Technical Documentation:
 • WordPress REST API Handbook: https://developer.wordpress.org/rest-api/
 • Pillow (PIL Fork) Headless Image Verification: https://pillow.readthedocs.io/
 • Playwright Python Documentation: https://playwright.dev/python/docs/intro
+• Companion Python Reference Scripts Gist (gist-only reference — the repo directory does not exist, so do not create it):
+  https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md
 
-Prompt Version: 2.4.0 (Master Autonomous Standalone Edition — RSA SQLite Credential Vault, Menu-First Invariant, Zero !important & Page-Class Specificity) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack WordPress Engineers, QA Automation Leads
+Prompt Version: 1.2.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack WordPress Engineers, QA Automation Leads
 Task Slug: run-iterations-and-compare-screens / universal-elementor-finetune-pixel-perfect-loop
-Portability Contract: Anyone can copy-paste this prompt in full into an isolated AI environment, remote IDE, GitHub Gist, or GitLab Snippet, and the agent will execute the 100–300 iteration pixel-perfect fine-tuning loop blindly and safely without requiring any prior codebase files.
+Portability Contract: Anyone can copy-paste this prompt in full into an isolated AI environment, remote IDE, GitHub Gist, or GitLab Snippet, and the agent will execute the hundreds-of-iterations-until-100% pixel-perfect fine-tuning loop blindly and safely without requiring any prior codebase files.
+
+v1.1.0 Changelog (2026-11-25): side-by-side comparison on ALL screens every iteration; PUBLIC invariant for every modified/created page; pre-flight backup is now a PUBLIC "-old" clone (slug + "-old", title "<Title> - Old Backup") with the ORIGINAL modified in place and its slug never changed; CSV tracking in 05-elementor-fix/elementor-comparison.csv; per-page-per-screen checking folder 05-elementor-fix/<page-slug>/<screen>/; HTML summary viewer comparison-viewer.html with per-row issue field, status selector, and copy button; homepage-first default with iteration until 100% (diff 0%). The v1.0.0 draft-backup rule ("<Title> - Backup [Timestamp]", status draft) is SUPERSEDED — do not create draft backups.
+
+v1.1.1 Changelog (2026-11-25): base-truth investigation before any fix — read the base element's computed styles, resolve the winning rule, identify the actual font and technique, and replicate it; four-layer deep diff (pixels, live CSS, HTML, JavaScript behaviour) as the loop requirement with the one-command Python automation as canonical tooling; screenshot-capture gate before the loop starts. Additions only — no v1.1.0 section rewritten, reordered, or deleted.
+
+v1.2.0 Changelog (2026-11-26): unifies the repo v1.1.1 engine with the gist v3.2.0 guide (Universal Elementor Fine-Tune & Pixel-Perfect Screen Comparison Guide). Four guide rules are SUPERSEDED by the decided rules and MUST NOT be used: draft `<slug>-old` clones (the `-old` clone is PUBLIC, `status` `publish`); zero `!important` (use `!important` as little as possible, preferring body-class scoping); Application Passwords (authentication is session login with the RSA vault); and `data/config.db` (the credential store is `credentials.db`, RSA-encrypted). The engine's own 2-times-Base64 vault is likewise SUPERSEDED by the RSA `credentials.db` vault with session login (see §1 Directive 1, §4.2, §4.6, §5, and §6; the §3 verbatim block keeps its original wording and is superseded by the v1.2.0 addendum in §3). New in v1.2.0: §1B Master Pre-Flight Checklist, §1A.11 Elementor-modifiable architecture, §1A.12 menu-first diagnostic, §1A.13 CSS source allocation and color token grouping, §1A.14 per-visit discrepancy plan, §1A.15 conversation ledger, §3A end-to-end workflow narrative, §4.15 DOM section inspector, §4.16 Elementor AST modifier with `validate_elementor_ast()`, and a rebalanced §5 rubric (still 100 points). Screen ids are kebab-case in all four files (Ambiguity 17 resolved); §4.1, §4.6, and §4.7 use the flat forms in all four files. The guide's enterprise pipeline standard (`ITransformStep`, `@register_transform`, `pipeline.json`, `EnumStrBase`, `Result[T]`/`AppError`, `ScopedCssBuilder`, `elementor_schema.py`) is NOT adopted in v1.2.0, and the multi-site profile registry is deferred.
+
+v1.3.0 Changelog (2026-12-04): Mandates **Playwright (`sync_playwright`, NEVER Selenium/WebDriver)** across all capture, computed-style, pseudo-element (`::before`/`::after`), timed animation (`>=10s @ 250ms` opacity + overlay layer sampling), cursor hover (`--mx`/`--my`), and scroll-hydration probes. Adds §4.12A (`playwright_inspector.py`), upgrades §4.14 (`capture_gate.py` with Playwright stealth + `.e-lazyloaded` scroll wait), and codifies **§4.17 Field-Tested Awansoft RCAs, Decision Rules & Winning Examples** distilled from 51+ live verified pages (99%–99.4%+ parity): Two-Phase In-Browser Class Prototyping, `.e-con::before` 1px border trap, `RCA-17` H2 inner-span blind spot (`<em>` beating global `span !important`), `RCA-18` lazy-load kill-switch (`nth-of-type(n+3):not(.e-lazyloaded)`), `RCA-19` `css_classes` vs `_css_classes`, `RCA-20` `:has(> em)` wrapper overhang, `RCA-1` timed opacity layers vs static `backgroundColor`, Code Snippets v3 REST write (`POST /wp-json/code-snippets/v1/snippets/<id>`) + Atomic Dual-Purge, and `RCA-69-01/02` inner-edge / base-stale guardrails.
+
+> **Ownership & Authorization Scope:** All workflows in this prompt apply strictly to **our own websites** (our reference/base WordPress site and our Elementor target site, owned and administered directly by our team for our own/client project). Confirm first-party ownership before the first edit on each page. The base website is read-only; only the target website is ever modified.
 
 ```text
 ================================================================================
@@ -27,43 +39,11 @@ A = 3   (MANDATORY number of spawned autonomous subagents running concurrently, 
 H = 2   (Operational hands per agent: dual-task batch capacity & parallel tool dispatch, default: 2)
 C = 30  (Tool calls per worker before it must report, default: 30)
 
-PHASE_1_BUDGET = 100     (Steps 1 .. 100: Learn Prerequisites, Viewports, RSA SQLite Credential Vault, & FS Snapshots)
-PHASE_2_BUDGET = 150     (Steps 101 .. 250: Multi-Screen Capture, Headless Visual Diffing, CSS Persistence & AST Tuning)
-PHASE_3_BUDGET = 150     (Steps 251 .. 400: Iterative 100-300 Loop, Screenshot Auto-Pruning, Git Hygiene, & Revert Verification)
+PHASE_1_BUDGET = 100     (Steps 1 .. 100: Learn Prerequisites, Viewports, RSA Credential Vault (credentials.db), & FS Snapshots — Phase 1: Dual-Site Setup, Verified API Access, screens.json & Backups)
+PHASE_2_BUDGET = 150     (Steps 101 .. 250: Multi-Screen Capture, Headless Visual Diffing, CSS Persistence & AST Tuning — Phase 2: Header Navigation Menu & Desktop Home Parity, CSS Allocation & AST Fixes)
+PHASE_3_BUDGET = 150     (Steps 251 .. 400: Iterative Hundreds-Until-100% Loop, Screenshot Auto-Pruning, Git Hygiene, & Revert Verification — Phase 3: Multi-Viewport Comparison (100–300 Iterations), HTML Report & Memory RCA)
 ================================================================================
 ```
-
----
-
-## ✅ 0. Non-Negotiable Checklist — Read Before Every Page
-
-The AI MUST check off every box below before the first mutation of each page/post, and re-check the whole list before moving to the next page. A missed box is a failed run. No exceptions, no "later", no skipping because a previous page passed.
-
-- [ ] **Clone first:** page/post cloned to `<slug>-old` (draft, never modified) BEFORE any mutation; clone id + slug recorded in `checks/tracking.csv` + `backups.json`. (§1.10)
-- [ ] **In place:** the ORIGINAL is modified, same id, same slug. The slug is NEVER changed. (§1.10)
-- [ ] **Public:** working page `status == "publish"` asserted by fresh GET after EVERY mutation (fix-up POST if needed); new pages created `publish` directly. (§1.11)
-- [ ] **Side by side:** base vs Elementor compared for ALL screens/viewports, every iteration. (§1 item 5)
-- [ ] **CSV:** every clone + every (page, viewport, iteration) appended to `checks/tracking.csv`. (§4.11)
-- [ ] **Checks folder:** screenshots in `checks/<slug>/<viewport>/` (base / elementor / diff), latest triple kept. (§4.12)
-- [ ] **Report:** `checks/report.html` regenerated after every iteration + at task end; COPY button verified working. (§4.12)
-- [ ] **Homepage first:** no slug given → homepage first, then the next page. (§1.12)
-- [ ] **100%:** loop until EVERY viewport is at or below 0.5% diff; fixes ONLY through the Python REST scripts, never by hand in the editor. (§1.12)
-- [ ] **Backups:** filesystem `before/` + `after/` snapshots AND draft backup `<Title> - Backup [Timestamp]` in `backups.json` before mutating. (§1 items 3, 6)
-- [ ] **Strictly unsupervised zero-pause loop:** run completely without human supervision; NEVER pause to ask "Want me to start now or wait until you're back?", "Should I proceed?", or wait for loop approvals. The user sends the prompt and goes to sleep ("in the morning I should check all"); immediately begin Step 1 and run the loop autonomously. (§1 item 1.3)
-- [ ] **Menu-first check:** first job is to check and fix the navigation menu (header, logo, links, mobile drawer, sticky offset) before touching page content; verify menu to 100% parity first. (§1.7)
-- [ ] **CSS source allocation & color grouping:** trace missing lines/borders/accents to Theme Builder templates vs section containers vs global kit; group rules by color tokens within that section or Theme Builder template. (§1.8)
-- [ ] **Single-page default & quick match:** fix ONE single page (homepage first) and report back unless developer specifies 'loop all'; if quick full match (>= 99.5%) detected, announce and advance to next page immediately. (§1.9)
-- [ ] **Zero !important & page-class targeting:** strictly avoid '!important' in CSS; elevate specificity using WordPress body classes: 'body.page-id-<ID> .selector' or 'body.home .selector'. (§1.10, §4.15)
-- [ ] **Periodic 5–10 min progress telemetry:** output concise 1–2 line status updates every 5 to 10 minutes so operator reviewing logs knows work is actively progressing. (§1 item 1.4)
-- [ ] **Discrepancy & plan MD log:** each time a page is visited/compared, write down all visual differences and the exact planned Python script/CSS/AST fixes into `checks/<slug>/discrepancies.md` (and `comparisons/<slug>/discrepancies.md`) before mutating, so fixes can be applied rapidly. (§1 item 1.5, §4.14)
-- [ ] **Elementor-modifiable invariant:** EVERY modified item must be modifiable using Elementor (Flexbox containers, native widgets, style controls, custom CSS); total ban on raw unmanageable HTML outside Elementor AST. (§1 item 1.6)
-- [ ] **Line-by-line credentials:** operator queried using copy-paste ready format with line-by-line username, password, URLs, and admin panel check. (§1 item 1, §6)
-- [ ] **Immediate login confirmation:** before ANY page discovery or mutation, AI authenticates via Python session, validates /wp-admin/, verifies administrator role, and emits immediate confirmation to the operator. (§1 item 1.1)
-- [ ] **Bot-challenge bypass:** requests.Session with browser User-Agent used; never raw curl; nonce extracted from /wp-admin/ for REST calls. (§1 item 1.2, §4.13)
-- [ ] **Sleepy autopilot & ambiguity:** if operator mentions sleepiness ("I'm a bit sleepy. Try to take the best decision possible"), proceed autonomously picking best sensible defaults and recording ambiguities to ambiguity folder. (§3)
-- [ ] **RSA SQLite credential vault:** passwords encrypted via RSA public key and saved to SQLite data/config.db; retrieved and decrypted on demand every time needed without re-asking. (§1 item 1, §4.2)
-- [ ] **Git hygiene:** screenshots + `data/` gitignored; previous iteration screenshots pruned; `checks/tracking.csv` + `checks/report.html` committed. (§1 item 7, §4.8)
-- [ ] **Memory:** struggle points + root causes logged in `.ai-memory/`; final commit + push. (§1 items 8, 9)
 
 ---
 
@@ -79,178 +59,34 @@ When an autonomous AI agent is given this prompt to fine-tune, audit, and achiev
         https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
    - If not already loaded, the agent must spend the first 50 steps studying these prompts and creating internal memory before modifying code.
 
-1. **Target URLs, Line-by-Line Credential Query & Immediate Login Confirmation:**
-   - The AI **MUST ASK** the operator for dual-site parameters using the exact line-by-line, copy-paste ready format before touching code:
-```text
-================================================================================
-FORMAT FOR ASKING TO THE OPERATOR (COPY-PASTE READY)
-================================================================================
-Base Website URL:
-Base Website Username:
-Base Website Password:
-
-Elementor Website URL:
-Elementor Website Username:
-Elementor Website Password:
-
-Can you log into the admin panel? (yes/no):
-================================================================================
-```
-   - **Line-by-Line Formatting Invariant:** Each username MUST be on its own line item, and each password MUST be on its own line item. The operator can copy the block, insert values directly on each line, and paste it back into chat in one single turn.
-   - **Admin Panel Verification Question:** The query MUST include `Can you log into the admin panel? (yes/no):` to ensure credentials have been confirmed in a real browser.
-   - **Immediate Backend Login Confirmation Invariant (NON-NEGOTIABLE):** Right after receiving the credential payload, before inspecting pages or mutating AST, the AI **MUST IMMEDIATELY** test backend authentication using the verified Python session method. The AI **MUST CONFIRM IMMEDIATELY** right after receiving credentials:
+1. **Target URLs & RSA Credential Vault in SQLite (`credentials.db`):**
+   - The AI **MUST ASK** the operator for dual-site parameters using the exact two-tier format before touching code (see §6 for the full contract):
      ```text
-     ✅ Backend Login Confirmed: Successfully authenticated to WordPress Admin Panel (/wp-admin/) and REST API (/wp-json/wp/v2/users/me) as administrator.
+     Format for asking to the user
+
+     (base website, readonly)
+     url:
+
+     user:
+
+     password:
+
+
+     (elementor website, target and modify)
+     url:
+
+     user:
+
+     password:
      ```
-     If login fails, the AI stops immediately and diagnoses client headers/cookies without touching any site page.
-
-## 🔐 WordPress Backend Authentication & Bot-Challenge Bypass (Verified Session Method)
-
-Add this to the Elementor looping prompt. Any AI reading it should be able to log in on the first try, without wasting turns on curl / Basic Auth.
-
-### 0. The one thing to know first
-The login is NOT broken. A real browser logs in fine. Scripted clients fail because a bot-verification layer in front of the site challenges non-browser requests ("One moment, please... — Please wait while your request is being verified..."). If you see that page, or a 401 `rest_not_logged_in`, you have NOT proven the password is wrong — you have proven your client was challenged. Do not keep retrying the same failing call. Change the client, not the password.
-
-### 1. What NOT to do
-- Do NOT use `curl` with its default User-Agent. It is challenged every time.
-- Do NOT use HTTP Basic Auth on the REST API with the account password. WordPress only accepts Application Passwords that way; the account password returns 401 `rest_not_logged_in`. (An Application Password is 24 characters, REST-only, and can never log in via wp-login.php.)
-- Do NOT call the REST API with session cookies alone and no nonce — that also returns 401. Cookie auth needs a nonce.
-- There is NO REST login/token endpoint in core WordPress. Do not look for one.
-
-### 2. The working method (Python, verified twice)
-Use Python `requests` with a persistent session. Credentials come from environment variables only (`WP_USER`, `WP_PASS`) or SQLite vault `data/config.db` — never hard-code them, never write them to an unencrypted file, never commit them.
-
-```python
-import requests
-s = requests.Session()
-s.headers.update({
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-                  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-})
-BASE = "{base url}"
-
-# 1. GET the login page first — this sets wordpress_test_cookie.
-s.get(f"{BASE}/wp-login.php", timeout=30)
-
-# 2. POST the login form in the SAME session.
-r = s.post(f"{BASE}/wp-login.php", data={
-    "log": USER, "pwd": PASS,
-    "wp-submit": "Log In",
-    "redirect_to": f"{BASE}/wp-admin/",
-    "testcookie": "1",
-}, allow_redirects=True, timeout=30)
-# Success = HTTP 200, final URL .../wp-admin/, title "Dashboard",
-# and a wordpress_logged_in_* cookie in the session.
-```
-
-### 3. Using the REST API after login
-```python
-# 3. Extract the REST nonce from the admin page HTML.
-admin = s.get(f"{BASE}/wp-admin/", timeout=30).text
-# Find wpApiSettings nonce, e.g. "nonce":"<10 hex chars>" — try each
-# candidate until one works; some nonces in the page are for other actions.
-
-# 4. Call REST with that nonce header, reusing the same session/cookies.
-r = s.get(f"{BASE}/wp-json/wp/v2/users/me?context=edit",
-          headers={"X-WP-Nonce": nonce}, timeout=30)
-# Success = HTTP 200, user id 55, slug "riseup-team", roles ["administrator"].
-# A 403 rest_cookie_invalid_nonce means you picked the wrong nonce candidate —
-# try the next one. A 401 means the session is not logged in; go back to step 2.
-```
-
-### 4. Verify before doing any work (Immediate Confirmation Gate)
-Before the first mutation or page inspection, confirm all three:
-1. `GET /wp-admin/` in the session returns 200 with title "Dashboard".
-2. `GET /wp-json/wp/v2/users/me?context=edit` with the nonce returns 200 and roles include "administrator".
-3. `GET /wp-json/wp/v2/pages?status=publish&per_page=5` returns 200.
-If any of these fail, stop and diagnose the client (User-Agent, cookies, nonce) — do not touch any page.
-Once verified, the AI **MUST IMMEDIATELY CONFIRM** to the operator:
-`✅ Backend Login Confirmed: Successfully authenticated to WordPress Admin Panel (/wp-admin/) and REST API (/wp-json/wp/v2/users/me) as administrator.`
-
-### 5. Dual-Site Authentication Architecture
-- **Base Website (read-only reference):** {base.site.url}
-- **Elementor Website (target, modify):** {elementor.site.url}
-- Ask the operator for the username and password using the copy-paste line-by-line format; use them only via persistent browser session. The base site uses the same login. Public homepages return 200 on both.
-
-   - **Base Website (Read-Only):** The benchmark reference for visual truth and DOM asset extraction. Zero write/mutation operations permitted.
-   - **Elementor Website (Target & Modify):** The target WordPress/Elementor site undergoing fine-tuning. Mandatory draft backup before mutations.
-   - **RSA SQLite Credential Vault (`data/config.db`):**
-     - Passwords / App-passwords provided by the user **MUST BE ENCRYPTED USING RSA ALGORITHM** via standalone Python script `scripts/rsa_credential_vault.py`.
-     - The RSA public key encrypts the password into Base64 ciphertext, stored in local SQLite database `data/config.db` in PascalCase table `Credentials`.
-     - **Autonomous On-Demand Decryption & Retrieval Invariant:** On all future loops, iterations, and subsequent pages, the AI imports `RsaCredentialVault` or runs `python scripts/rsa_credential_vault.py get --role <role>` to decrypt the password using the RSA private key in memory. The user is NEVER prompted for credentials twice.
-
-
-### 1.3 Strictly Unsupervised Autonomous Execution Gate (TOTAL BAN ON APPROVAL PAUSES)
-- **The Problem It Solves:** Previously, AI agents frequently performed pre-flight checks and then stalled asking:
-  `"Nothing has been changed on either site yet — the next step is step 1 above. Want me to start it now, or wait until you're back?"`
-  This defeats the entire purpose of autonomous execution. The operator submits the prompt and goes to sleep expecting to wake up and review completed comparisons in the morning ("in the morning I should check all").
-- **Mandatory Unsupervised Contract:**
-  1. **TOTAL BAN ON ASKING TO START OR PROCEED:** The AI agent **MUST NEVER** halt to ask whether to start, whether to continue, or request approval to proceed with the loop.
-  2. **Instant Autonomous Transition:** Once credentials/URLs are received (or defaulted to homepage), the AI MUST immediately test login, clone the backup (`<slug>-old`), begin capturing screenshots, and run the 100–300 iteration comparison loop without pausing.
-  3. **No Redundant Approval Loops:** Never ask the user to type the same thing several times or approve steps repeatedly.
-
-### 1.4 Periodic 5–10 Minute Progress Telemetry Heartbeat
-- **Live Monitoring Invariant:** During long-running 100–300 iteration loops, the AI orchestrator **MUST EMIT** a concise 1-liner or 2-liner progress update every 5 to 10 minutes (or every 5–10 iterations) into the output log so the operator knows the engine is actively working:
-  ```text
-  [02:45:10] ⏳ Loop Progress: Page 'home' | Iteration 42/300 | 4/6 viewports passed | Best Match: 98.6% | Active: tuning hero container padding
-  ```
-- **Included Telemetry Metrics:** Timestamp, current target page slug, current iteration number vs max budget, viewports passing diff threshold, best visual similarity score, and current active tuning action.
-
-### 1.5 Per-Visit Markdown Discrepancy & Remediation Planning Log (`discrepancies.md`)
-- **Persistent Remediation Plan:** Each time the AI visits and compares a page across screens, it **MUST WRITE** all identified visual differences and the exact planned remediation strategy into:
-  `checks/<slug>/discrepancies.md` (and `comparisons/<slug>/discrepancies.md`)
-- **Required Markdown Document Structure:**
-  1. **Discrepancy Inventory per Viewport:** Specific pixel, font-size, line-height, padding, margin, container gap, and alignment gaps for Desktop, Laptop, Tablet, and Mobile.
-  2. **Remediation Action Plan:** Exact Python script adjustments, Elementor AST container property changes, and scoped CSS rules planned to resolve the gap.
-  3. **Rapid Fix Rationale:** Having the discrepancies and planned fixes documented in an MD file allows the AI on subsequent passes to apply surgical fixes immediately without re-analyzing from scratch.
-
-### 1.6 Elementor-Modifiable Invariant (Core Architectural Goal)
-- **"Every item should be able to modify using the elementor that is the main goal":**
-- **TOTAL BAN ON NON-ELEMENTOR RAW HTML OVERRIDES:** Every single visual or structural modification made to the page **MUST BE NATIVELY MODIFIABLE USING ELEMENTOR**:
-  - Layout & Alignment: Must map to Elementor Flexbox Container controls (`direction`, `justify-content`, `align-items`, `gap`, `padding`, `margin`).
-  - Typography & Colors: Must map to Elementor widget style settings (`typography_typography`, `typography_font_size`, `title_color`, etc.).
-  - Custom Styling: Must be injected via Elementor Custom CSS attached to the widget or container selector (`selector { ... }`).
-- This guarantees that after AI completion, human designers and site maintainers can visually inspect, adjust, and edit every element inside the standard Elementor editor UI.
-
-### 1.7 Menu-First Invariant & Navigation Header Priority (First Technical Job)
-- **First Job Invariant:** Before inspecting, diffing, or modifying ANY page body content, the AI MUST first check, compare, and fix the navigation menu and header region.
-- **Verification Scope Across All Screens:**
-  1. Desktop header: logo alignment and dimensions, top-level navigation links, hover indicator bars, search/action icons, and phone/CTA buttons.
-  2. Mobile navigation drawer: hamburger toggle trigger, slide-out animation drawer, vertical accordion submenus, close button tap targets, and z-index layering.
-  3. Header positioning & geometry: sticky header offset, scroll transform state, top margin compensation, and container height bounding boxes across all 6 viewports in `screens.json`.
-- **Source Trace Invariant:** Allocate whether the menu originates from:
-  - WordPress Core Menus (`wp_nav_menu`)
-  - Elementor Theme Builder Header template (`elementor_library` post type)
-  - Page-embedded Nav Menu widget (`wp-widget-nav_menu` or `nav-menu`)
-- **Progression Gate:** Only after the navigation menu achieves 100% parity (or diff <= 0.5%) across all viewports does the AI proceed to the page body (starting with the homepage).
-
-### 1.8 CSS Source Allocation & Theme Builder Color Grouping
-- **CSS Origin Allocation Protocol:** When visual lines, borders, divider SVGs, background tints, or box-shadow accents are missing or mismatching, the AI MUST first allocate where they originate:
-  1. **Theme Builder (`elementor_library`):** Global header, footer, single, or archive templates.
-  2. **Global Kit (`elementor_active_kit`):** Site-wide CSS custom properties (`--e-global-color-*`), typography tokens, and container base defaults.
-  3. **Section Containers:** Page-level Flexbox containers, nested columns, and individual widget wrappers.
-- **Color Grouping Invariant:** Group all related CSS rules and overrides by color tokens within that section or Theme Builder template (e.g. primary brand color group, border accent line group, background surface color group).
-- **Prohibition on Fragmented One-Offs:** The AI is strictly forbidden from injecting scattered, isolated one-off hex colors. All color rules for a section must be grouped together under that section's selector block using semantic CSS variables where available.
-
-### 1.9 Single-Page Default vs. "Loop All" Modes & Quick Match Fast-Forward
-- **Single-Page Default:** By default, the engine focuses on **ONE SINGLE PAGE** (homepage first if no slug is provided). It runs the iterations to reach 100% parity, generates the comparison report HTML, and reports back to the developer. It does NOT proceed to other pages without explicit instruction.
-- **Loop All Mode:** Only when the developer explicitly specifies `loop all` (or `--all`, or "yes please loop") does the engine autonomously cycle through all remaining pages in the site inventory.
-- **Quick Match Fast-Forward:** If the homepage (or current target page) already has a quick full match (visual similarity >= 99.5% across all viewports), the AI MUST NOT waste redundant iteration cycles. It MUST immediately announce:
-  ```text
-  ✅ Quick Full Match Confirmed on Homepage (99.8% visual similarity). Advancing autonomously to next page: 'services'.
-  ```
-  and advance directly to the next page in the inventory.
-
-### 1.10 Strict Ban on `!important` & Page-Class Specificity Targeting
-- **TOTAL BAN ON `!important`:** The AI MUST NEVER use `!important` in custom CSS overrides. Any generated rule containing `!important` is considered a quality defect that breaks CSS cascading and downstream child styling.
-- **Page-Class Specificity Targeting Rule:** To override stubborn Elementor core styles cleanly without `!important`, Python scripts MUST elevate selector specificity by prefixing rules with WordPress body classes:
-  - `body.page-id-<ID> .target-class` (Targets specific page by post ID, e.g. `body.page-id-42 .site-header`)
-  - `body.home .target-class` (Targets homepage specifically)
-  - `body.page-template-elementor_header_footer .target-class` (Targets Elementor canvas/full-width template)
-  - `body.page-<slug> .target-class` (Targets page by slug)
-- **Specificity Guarantee:** `body.page-id-<ID> .elementor-element .target-class` has a CSS specificity of `(0, 2, 1)`, which naturally overrides Elementor's default class selectors `(0, 1, 0)` without resorting to `!important`.
+   - **Base Website (Read-Only):** The benchmark reference for visual truth and DOM asset extraction. Zero write/mutation operations permitted. The base client is read-only guarded (`ReadOnlySiteClient(is_read_only=True)`): only `GET` calls and Playwright screenshots run against it, never `POST`, `PUT`, or `DELETE`.
+   - **Elementor Website (Target & Modify):** The target WordPress/Elementor site undergoing fine-tuning. Mandatory PUBLIC "-old" clone backup before mutations (see Directive 6 and §1A.3): the clone is public, the ORIGINAL is modified in place, and its slug NEVER changes.
+   - **Session Login (NOT Application Passwords):** Authentication is session login with the operator's WordPress user password: log in via `/wp-login.php`, keep the cookie session, and call REST with the `X-WP-Nonce`. Application Passwords are NOT used: an Application Password cannot log in via the interactive `/wp-login.php` web form, and a user password gets `401 rest_not_logged_in` on REST HTTP Basic Auth — session login is the verified working method. Never circumvent a WAF or anti-bot gate: if a firewall or verification challenge blocks scripted access, pause cleanly and ask the site owner to configure session access or an IP allowlist entry.
+   - **RSA-Encrypted Credential Vault (`credentials.db`):**
+     - Passwords provided by the user **MUST BE SAVED** into a local SQLite database at `credentials.db` under the table `Credentials`.
+     - Each password **MUST BE ENCRYPTED** with 2048-bit RSA-OAEP (SHA-256) using the vault in §4.2; the RSA keypair lives outside the repo and the ciphertext is stored as a BLOB. Plaintext passwords and Base64 "encoding" are NEVER a credential store.
+     - Before creating the vault, the AI MUST run `assert_gitignore_protects_secrets()` (§4.2): the vault is created ONLY when `.gitignore` already ignores the vault file and key material.
+     - **Automatic Reuse Across Loops & Future Tasks:** Once the first connection or iteration is successful, credentials are persisted into `credentials.db`. On subsequent loops, rerun iterations, or future pages on the same sites, the AI loads credentials directly from `credentials.db` without repeatedly prompting the user.
 
 2. **Local Filesystem CSS Persistence (`css/` directory):**
    - The AI **MUST PERSIST ALL CSS** directly to the local filesystem in the `css/` directory:
@@ -278,20 +114,23 @@ Once verified, the AI **MUST IMMEDIATELY CONFIRM** to the operator:
          └── style.css          # Injected/tuned page stylesheet
      ```
    - **Instant Filesystem Revert:** If any modification breaks or visual discrepancy exceeds tolerance, the AI uses `scripts/revert_page.py` to restore `before/post.json`, `before/elementor_data.json`, and `before/postmeta.json` back to WordPress via REST API in seconds.
+   - The filesystem snapshots are a SECONDARY safety net only; the PUBLIC "-old" clone (Directive 6, §1A.3) is the AUTHORITATIVE backup.
 
 4. **Screen Sizes JSON Specification (`screens.json`):**
    - The very first technical step is identifying all required viewport dimensions and saving them into `screens.json`.
-   - Must cover 6–8 distinct viewports:
-     - Desktop 4K / Large (`3840x2160`, `1920x1080`)
-     - Desktop Standard / Laptop (`1440x900`, `1366x768`)
-     - Tablet Landscape (`1024x768`)
-     - Tablet Portrait / Vertical (`768x1024`)
-     - Mobile Landscape View (`844x390`, `896x414`)
-     - Mobile Landing View / Tab (`390x844`, `375x667`, `360x800`)
-     - Mobile Small (`320x568`)
+   - Must cover exactly the 9 viewports in §4.1, with kebab-case ids:
+     - Desktop 4K (`desktop-4k`, `3840x2160`)
+     - Desktop Full HD (`desktop-fhd`, `1920x1080`)
+     - Desktop Laptop (`desktop-laptop`, `1440x900`)
+     - Tablet Landscape (`tablet-landscape`, `1024x768`)
+     - Tablet Portrait (`tablet-portrait`, `768x1024`)
+     - Mobile Landscape (`mobile-landscape`, `844x390`)
+     - Mobile Landing Tab (`mobile-landing-tab`, `428x926`)
+     - Mobile Landing Standard (`mobile-landing-standard`, `390x844`)
+     - Mobile Small (`mobile-small`, `320x568`)
 
-5. **100 to 300 Iteration Continuous Feedback Loop:**
-   - Run 100 to 300 granular iterations per page until visual gap reaches 0% (pixel-perfect accuracy).
+5. **Hundreds of Iterations Until 100% Continuous Feedback Loop:**
+   - Run HUNDREDS of granular iterations per page (100–300 minimum; continue past 300 as needed) until the visual gap reaches 0% (diff 0%, pixel-perfect accuracy) on EVERY screen. NEVER stop below 100% and NEVER declare a page done without a passing side-by-side comparison on ALL screens. If the iteration cap is reached below 100%, restart the loop — the cap is a safety limit, never a finish line.
    - In each iteration:
      1. Capture screenshots of the original site across all configured screen viewports.
      2. Capture screenshots of the current site across all configured screen viewports.
@@ -299,19 +138,23 @@ Once verified, the AI **MUST IMMEDIATELY CONFIRM** to the operator:
      4. Diagnose discrepancies to identify exact CSS properties, padding, margin, flex direction, container alignment, typography measure, or Elementor widget settings.
      5. Explain root cause of the visual gap to internal reasoning.
      6. Apply targeted code/AST fix via Python REST scripts.
-     7. Save updated CSS to `css/` and verify in browser, repeating until 100% accurate.
+     7. Save updated CSS to `css/`, update the CSV row and the checking-folder after-screenshot for that page and screen (see §1A.4–§1A.5), and verify in browser, repeating until 100% accurate.
 
-6. **Pre-Flight REST Draft Backup Invariant:**
-   - In addition to local filesystem snapshots, the AI **MUST CLONE** an immutable draft copy in WordPress (`<Title> - Backup [Timestamp]`) recorded in `backups.json`.
+6. **Pre-Flight PUBLIC "-Old" Clone Backup Invariant (SUPERSEDES the v1.0.0 draft backup):**
+   - BEFORE modifying any page/post, the AI **MUST CLONE** it via the REST API as the authoritative backup — NEVER a draft backup. The v1.0.0 rule (draft copy `<Title> - Backup [Timestamp]` recorded in `backups.json`) is SUPERSEDED and MUST NOT be used.
+   - Clone rules (full contract in §1A.3): slug = original slug + `-old`; title = `<Title> - Old Backup`; `status` = `publish` (the clone is PUBLIC and Elementor-visible, exactly like the original); the clone copies the original content and `_elementor_data` verbatim. Record the clone ID, URL, and slug in `elementor-comparison.csv` (`backup_slug` column) and in `backups.json`.
+   - If a `<slug>-old` clone already exists, keep it untouched — it already holds the pre-modification original — and reuse/record its ID. NEVER create a second clone and NEVER overwrite the existing `-old` clone.
+   - Then modify the ORIGINAL in place via the REST API: its slug NEVER changes. Keep the original PUBLIC (`status` = `publish`) at all times.
+   - The filesystem `before/` / `after/` snapshots (Directive 3) remain as a SECONDARY safety net only; the `-old` clone is the authoritative backup.
 
 7. **Screenshot Rotation & Zero Git Bloat (MANDATORY GITIGNORE):**
    - Screenshots **MUST NEVER** be committed to Git.
    - All captured image assets live in `screenshots/` which MUST be added to `.gitignore`.
-   - `data/config.db` and `data/` MUST ALSO be added to `.gitignore`.
-   - When proceeding to iteration $K+1$, the script **MUST PURGE** previous screenshots from iteration $K$ to prevent local disk exhaustion.
+   - `credentials.db` MUST ALSO be added to `.gitignore`.
+   - When proceeding to iteration $K+1$, the script **MUST PURGE** previous TRANSIENT screenshots from iteration $K$ in `screenshots/` only, to prevent local disk exhaustion. It MUST NEVER purge `05-elementor-fix/` — the checking-folder images (`base.png`, `elementor-before.png`, `elementor-after.png`) are the permanent per-page-per-screen record (see §1A.5). The existing `*.png` `.gitignore` rule already covers checking-folder PNGs.
 
 8. **AI Memory & Struggle Point Reflection Protocol:**
-   - At the conclusion of the task, the AI must record a structured retrospective in `.ai-memory/rca/resolved/`:
+   - At the conclusion of the task, the AI must record a structured retrospective in `.ai-memory/rca/resolved/` or `.ai-memory/learned/`:
      - Where the AI struggled most (e.g. stubborn padding inheritance, sticky header offset, flex wrap bugs).
      - Exact root causes identified across the iterations.
      - Concrete remediation steps taken to achieve 100% pixel-perfect fidelity.
@@ -320,28 +163,197 @@ Once verified, the AI **MUST IMMEDIATELY CONFIRM** to the operator:
    - Once 100% accuracy is achieved, commit all scripts, configurations, and conversation logs using structured semantic commit messages (`git commit -m "Feature: ELEMENTOR - pixel perfect fine tuning loop completion"`).
    - Upstream push is mandatory: No Push = Not Done.
 
-10. **Clone-Before-Modify Backup Invariant — `<slug>-old` (NON-NEGOTIABLE GATE):**
-   - Before ANY mutation of a page or post on the Elementor site, the AI **MUST CLONE** it first as the backup. The clone is the backup; the original is what gets modified.
-     1. `GET /wp-json/wp/v2/pages|posts/<id>?context=edit` (or resolve by slug) and read the full payload: `title`, `content`, `slug`, `status`, `template`, `meta._elementor_data`, and all postmeta. Use `pages` for pages and `posts` for posts — the same endpoint family as the original.
-     2. `POST /wp-json/wp/v2/pages|posts` with `title: "<Title> - Old"`, `slug: "<slug>-old"`, `content` and `meta._elementor_data` copied verbatim from the original, `status: "draft"`.
-     3. If `<slug>-old` already exists (re-run of the same page), delete it first, then recreate it from the current pre-modify state. `<slug>-old` always means "the backup of the state immediately before this run's modifications".
-     4. Record the clone id and slug in `checks/tracking.csv` and in `backups.json` before touching the original.
-     5. Modify the ORIGINAL in place: same id, same slug, slug unchanged. The `-old` clone is never modified.
-   - **Revert precedence (try in this order, log which one was used):** (1) the `<slug>-old` clone — copy its content back over the original; (2) the filesystem `before/` snapshot via `scripts/revert_page.py`; (3) the `<Title> - Backup [Timestamp]` draft backup. The `-old` clone is the primary revert path because it is live in WordPress. `scripts/revert_page.py` treats the `-old` clone as its first revert source, ahead of the filesystem `before/` snapshot and the timestamped draft backup.
-   - The `-old` clone stays `draft` forever. It is a backup, not a public page — see directive 11.
+10. **Base-Truth Investigation Before Any Fix (NON-NEGOTIABLE):**
+   - For EVERY visual difference, BEFORE choosing a fix, the AI MUST read the base element's COMPUTED styles — the font the browser actually renders, font-weight, font-size, line-height, display, background-clip, and color — NOT the declared font stack, NOT the Elementor widget setting, and NOT a screenshot guess.
+   - The AI MUST resolve which CSS rule actually wins on the base site (specificity + `!important`), including global style blocks that override widget settings, and MUST identify the actual font file that loads (`@font-face`).
+   - The AI MUST replicate the base site's EXACT technique. If base renders gradient text with `display: inline` so descenders do not clip, use `display: inline` — never `display: inline-block` with a `line-height` that clips. If base beats a widget setting with a global `!important` rule, the fix MUST beat it the same way — same or stronger specificity — never a weaker widget setting.
+   - A fix counts ONLY when the Elementor element's computed styles MATCH the base element's computed styles. A screenshot that merely looks close does NOT count.
+   - EVERY fix carries ONE RCA line: the winning rule on base vs the losing rule on Elementor (see §1A.8).
+   - **`!important` as little as possible:** Prefer body-class scoping to beat Elementor widget/kit defaults — `body.page-id-<ID> .selector`, `body.home .selector`, `body.page-template-elementor_header_footer .selector`, `body.page-<slug> .selector`. Emit `!important` ONLY where the base site's own winning rule forces it (see §1A.13); never as a first resort.
 
-11. **Public-Visibility Invariant — working page MUST be `publish` (NON-NEGOTIABLE):**
-   - Every page or post the AI modifies or creates on the Elementor site **MUST BE PUBLIC**. After every mutation, `GET` the page and assert `status == "publish"`. If the status is anything else (`draft`, `private`, `pending`), `POST` `status: "publish"` and re-verify with a fresh `GET` before continuing to the next iteration.
-   - Newly created pages are created with `status: "publish"` directly — never created as draft and left that way.
-   - The per-page exit gate is not passed until the public assertion holds for that page (in addition to all viewports passing the diff tolerance).
-   - No conflict with the backups: the `<slug>-old` clone (directive 10) and the `<Title> - Backup [Timestamp]` draft clone (directive 6) stay `draft` by design. Backups are not public; only the working page (original slug) must be public.
+## 🎯 1A. v1.1.0 Non-Negotiable Enhancements — Side-by-Side, Public, -Old Clone, CSV, Checking Folder, Viewer, Homepage Default
 
-12. **Homepage Default & Python-Script-Only Fix Path (NON-NEGOTIABLE):**
-   - **Slug resolution order:** (1) the operator-supplied page/post slug; (2) the homepage; (3) halt and ask the operator. Never guess a slug.
-   - **Homepage resolution:** the page WordPress serves at `/` — resolve via the front-page setting (`page_on_front` / `show_on_front`); fallback to the page with slug `home`; fallback to the site root URL `/`. If resolution fails, halt and ask — never guess.
-   - **Loop to 100%:** run the 100–300 iteration loop (directive 5) on the homepage first, then move to the next page (operator order, or the site page-list order) and repeat from the clone-backup step (directive 10). "100% accurate" means every viewport in `screens.json` passes the 0.5% diff tolerance — not a literal 0.00% pixel diff, which real browsers cannot produce (sub-pixel rendering, fonts). Keep comparing every iteration; if any viewport fails, keep fixing.
-   - **Fix path:** every fix goes through the Python REST scripts only (`scripts/finetune_loop.py`, `scripts/visual_diff.py`, `scripts/css_saver.py`, `scripts/backup_draft.py`, `scripts/clone_backup.py`, `scripts/csv_tracker.py`, `scripts/report_builder.py`). No manual Elementor editor edits, no direct WordPress dashboard changes, no hand edits to the live page. If a fix cannot be expressed through the scripts, log it as an ambiguity in `.ai-memory/ambiguous-questions/`, apply the closest scriptable fix, and keep looping.
-   - **Exit gate per page:** all viewports green AND `status == "publish"` asserted AND `checks/tracking.csv` appended AND `checks/report.html` regenerated. Only then is the page done.
+The directives in this section are NON-NEGOTIABLE and apply on top of §1. Where they conflict with v1.0.0 text elsewhere in this prompt (notably the draft backup), THIS section wins.
+
+### 1A.0 Elementor Fix Folder Parameter
+
+- The per-project working folder is `<elementor-fix-folder>`, a parameter that DEFAULTS to `05-elementor-fix` at the project root. The Awansoft instance of this folder is `05-elementor-fix` at the Awansoft repo root.
+- All tracking and checking artifacts in this section live under `<elementor-fix-folder>` unless a path says otherwise. NEVER use any other folder name.
+- The CSV lives at `<elementor-fix-folder>/elementor-comparison.csv`; the viewer lives at `<elementor-fix-folder>/comparison-viewer.html`; checking folders live at `<elementor-fix-folder>/<page-slug>/<screen>/`.
+
+### 1A.1 Side-by-Side Comparison for ALL Screens (NON-NEGOTIABLE)
+
+- EVERY iteration compares the base website and the Elementor version SIDE BY SIDE for ALL screens in `screens.json` — Desktop (4K, Full HD, Laptop), Tablet Landscape, Tablet Portrait / Vertical, Mobile Landscape, Mobile Landing / Tab (Large / Phablet, Standard), and Mobile Small.
+- Comparison is PER SCREEN, PER PAGE, EVERY ITERATION. A single-screen check, a single-page check, or a desktop-only check is NEVER sufficient and MUST NEVER be reported as a pass.
+- For each page and each screen, capture the base screenshot and the Elementor screenshot at the same viewport, compute the pixel diff, and record the result in the CSV (see §1A.4) before moving on.
+- A page is done ONLY when diff is 0% on EVERY screen. A passing desktop result never excuses a failing mobile or tablet result.
+- A diff of 0.5% (or 98% desktop parity) is a NON-TERMINAL intermediate milestone only. Quick Match advance-at-99.5% does NOT exist in this prompt: a page advances only at diff 0% on every screen.
+
+### 1A.2 PUBLIC Invariant (NON-NEGOTIABLE)
+
+- EVERY page/post this prompt modifies or creates MUST be PUBLIC in Elementor: `status` = `publish` and visible in Elementor (rendered, not hidden by template, visibility, or condition).
+- NEVER leave a draft, hidden, pending, or private result. After EVERY create or update, GET the page/post and VERIFY `status` is `publish`; if it is not, fix it immediately and re-verify.
+- This applies to the ORIGINAL page/post AND to every `-old` clone (see §1A.3).
+
+### 1A.3 PUBLIC "-Old" Clone Backup — Modify the ORIGINAL In Place (NON-NEGOTIABLE)
+
+- BEFORE modifying any page/post, clone it via the REST API as the authoritative backup. The v1.0.0 draft backup (`<Title> - Backup [Timestamp]`, `status` `draft`, recorded in `backups.json`) is SUPERSEDED — NEVER create a draft backup.
+- Clone rules:
+  - `slug` = original slug + `-old` (for example, original `about-us` → clone `about-us-old`).
+  - `title` = `<Title> - Old Backup` (for example, `About Us - Old Backup`).
+  - `status` = `publish` — the clone is PUBLIC and Elementor-visible.
+  - `content` and `meta` (including `_elementor_data`) are copied verbatim from the original.
+  - Works for pages (`/wp-json/wp/v2/pages`) and posts (`/wp-json/wp/v2/posts`); use the matching collection.
+- Record the clone ID, URL, and slug in `elementor-comparison.csv` (`backup_slug` column) and in `backups.json` (see `scripts/backup_old_clone.py`).
+- If a `<slug>-old` clone ALREADY EXISTS, keep it untouched — it already holds the pre-modification original — reuse it and record its ID. NEVER create a second clone and NEVER overwrite the existing `-old` clone.
+- THEN modify the ORIGINAL in place via the REST API (PUT/PATCH the original ID only). The original slug NEVER changes. Keep the original PUBLIC at all times (see §1A.2).
+- The filesystem `before/` / `after/` snapshots (Directive 3) remain as a SECONDARY safety net only. The `-old` clone is the AUTHORITATIVE backup: to revert, restore the original from the `-old` clone.
+- Before posting `_elementor_data` to the REST API, run `validate_elementor_ast()` (§4.16) on the mutated AST. A failed AST check stops the run before any write.
+- Revert order on error: (1) restore the original from the PUBLIC `-old` clone, then (2) restore `before/` filesystem snapshots via `scripts/revert_page.py`. There is no draft-backup tier to revert from — NEVER create one.
+
+### 1A.4 CSV Tracking (NON-NEGOTIABLE)
+
+- File: `<elementor-fix-folder>/elementor-comparison.csv` (default `05-elementor-fix/elementor-comparison.csv`).
+- Exact header columns, in this order:
+  ```text
+  base_slug,elementor_slug,backup_slug,page_title,page_type,screen,base_url,elementor_url,base_screenshot,elementor_screenshot,after_screenshot,diff_score_pct,status,issue,notes
+  ```
+- Rule: ONE ROW PER PAGE PER SCREEN. Each row covers the base page, the before state, the after state, and the `-old` backup for that page on that screen:
+  - `base_slug` / `elementor_slug`: the matching slugs on the base and Elementor sites (usually identical).
+  - `backup_slug`: the `-old` clone slug (`<elementor_slug>-old`).
+  - `page_title`, `page_type` (`page` or `post`).
+  - `screen`: the `screens.json` viewport id for that row.
+  - `base_url` / `elementor_url`: the full URLs compared on that screen.
+  - `base_screenshot`: path to `base.png`; `elementor_screenshot`: path to `elementor-before.png`; `after_screenshot`: path to `elementor-after.png` (all relative to the checking folder, see §1A.5).
+  - `diff_score_pct`: the pixel-diff percentage for that page on that screen (0 means pixel-perfect).
+  - `status`: `pending`, `in-progress`, `pass`, `fail`, or `blocked` (`pass` ONLY at diff 0%).
+  - `issue`: the current discrepancy in plain words (empty when passing).
+  - `notes`: iteration number, root cause, and fix applied.
+- Update the CSV EVERY iteration — never batch updates at the end, never leave a compared screen unrecorded. See `scripts/elementor_comparison_csv.py`.
+
+### 1A.5 Page-by-Page Checking Folder (NON-NEGOTIABLE)
+
+- Structure, under the elementor-fix folder (default `05-elementor-fix` at the project root):
+  ```text
+  05-elementor-fix/
+  ├── elementor-comparison.csv
+  ├── comparison-viewer.html
+  └── <page-slug>/
+      └── <screen>/
+          ├── base.png              # Base site screenshot on this screen
+          ├── elementor-before.png  # Elementor screenshot BEFORE modification
+          └── elementor-after.png   # Elementor screenshot AFTER modification
+  ```
+- One `<screen>` folder per `screens.json` viewport id, for EVERY page. The three PNGs are the permanent record for that page on that screen — the screenshot-pruning rule (Directive 7) applies ONLY to transient `screenshots/` and MUST NEVER delete anything under `05-elementor-fix/`.
+- After every modification, refresh `elementor-after.png` and the CSV row for that page and screen, then compare again.
+
+### 1A.6 HTML Summary Viewer + Copy Button (NON-NEGOTIABLE)
+
+- Copy the template at `01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html` into the project's elementor-fix folder as `comparison-viewer.html` (default `05-elementor-fix/comparison-viewer.html`) and fill it with the run's data from `elementor-comparison.csv`. Regenerate / refresh it whenever the CSV changes, so it always reflects the latest comparison.
+- The operator opens it locally with `file://` and sees EVERY page's comparison (base vs Elementor, per screen, with diff scores and screenshots).
+- Per row, the viewer provides: an issue text field (operator types the issue in plain words), a status selector, and a COPY BUTTON that copies exactly:
+  ```text
+  Base slug: <base_slug> | Elementor slug: <elementor_slug> | Screen: <screen> | Issue: <operator text>
+  ```
+- The viewer also provides a copy-all-reported-issues button that copies one such line per row with a non-empty issue, so the operator can paste a precise report back to the agent.
+- The agent MUST read pasted reports by their slugs, screen, and issue text and act on them in the next iteration — never ask the operator to re-describe an issue the viewer already captured.
+
+### 1A.7 Homepage Default + Iterate to 100% (NON-NEGOTIABLE)
+
+- If NO specific slug is given for the base and Elementor sites, start with the HOMEPAGE first: compare it side by side on ALL screens, iterate it to 100% (diff 0% on every screen), and only then proceed page by page through the remaining pages (sitemap / navigation order).
+- Run HUNDREDS of iterations per page until 100% accuracy (diff 0% on EVERY screen). The 100–300 range is a MINIMUM per page, not a finish line: continue past 300 as needed.
+- ALWAYS compare after EVERY modification — modify via the Python script, then immediately re-capture and re-compare on ALL screens. If a comparison FAILS, modify via the Python script and compare again. NEVER stop at less than 100% and NEVER declare done without a passing comparison on every page and every screen.
+- **Desktop & Menu First:** Unless the operator explicitly asks for another viewport first, fix the Desktop screens (`1920x1080` desktop-fhd and `1440x900` desktop-laptop) for the homepage and the header navigation menu before tablet/mobile screens or secondary pages. Desktop parity of 98% is a NON-TERMINAL intermediate milestone only — the final bar is still diff 0% on EVERY screen (see §1A.1).
+- **In-Run Progress Telemetry (output only, never a scheduled job):** During an active run, print a brief 3-line status update (✅ Done, ⏳ In Progress, 🛑 Blocker / Ambiguity) every 5 minutes or every 5 iterations. This is in-run console output only — it is NEVER a cron job or any other scheduled job (the 5-minute progress cron was removed 2026-11-25).
+
+### 1A.8 Base-Truth Investigation (NON-NEGOTIABLE)
+
+- Before fixing any difference, read the base element's computed styles (font actually rendered, weight, size, line-height, display, background-clip, color) and resolve the winning rule on base, including global `!important` blocks and the actual `@font-face` file that loads.
+- Replicate base's exact technique. Never fix from a screenshot guess or from the Elementor widget setting alone.
+- A fix counts ONLY when the Elementor element's computed styles match base's. Record the RCA line for every fix — winning rule on base vs losing rule on Elementor — in the CSV `notes` column (see §1A.4) and in `.ai-memory/`.
+
+### 1A.9 Four-Layer Deep Diff (NON-NEGOTIABLE)
+
+- The loop's diff is FOUR layers, not just pixels, on every page on every screen, every iteration:
+  - (a) Browser pixel measurements (screenshot diff, `diff_score_pct`).
+  - (b) Live CSS with winning-rule resolution and dead selectors flagged (which rule wins on base, which rule wins on Elementor, which selectors match nothing).
+  - (c) HTML structure (element, class, and attribute differences between the base and Elementor renders).
+  - (d) JavaScript behaviour — compare base's JS against Elementor's JS for the SAME interaction (menu hover, wash animation, panel open/close): same triggers, same timing, same visual result.
+- The ONE-COMMAND Python automation (screenshots any page at any width + real GIF comparison + deep CSS/HTML/JS diff) is the canonical tooling for this diff. It REPLACES manual browser checks. Build it once, reuse it for every page.
+- Diff rows from ALL FOUR layers go into the CSV `issue` / `notes` columns with their root cause, so every layer's finding is checkable together (see §1A.4).
+
+### 1A.10 Screenshot-Capture Gate (NON-NEGOTIABLE)
+
+- BEFORE the loop starts, the agent MUST prove screenshot capture works with a REAL screenshot from the target site — never a placeholder, never a stale image, never an assumed capture.
+- If the local browser cannot reach the internet (proxy / tunnel failure — the known Playwright/Chrome `ERR_TUNNEL_CONNECTION_FAILED` case), the agent MUST fix the capture path FIRST: pass the proxy through to the browser, or use the cloud browser, or serve a local copy over HTTP and screenshot that. NEVER iterate blind on missing or stale screenshots.
+- This gate sits alongside the credential gate (Directive 0 / §1 Directive 1): no capture proof, no loop.
+
+### 1A.11 Elementor-Modifiable Architecture (NON-NEGOTIABLE)
+
+- Every visual fix MUST remain 100% editable inside Elementor's visual editor:
+  - Layout/Spacing -> Elementor Flexbox Container controls (`flex_direction`, `flex_justify_content`, `flex_align_items`, `flex_gap`, `padding`, `margin`, `width`, `custom_width`, `_tablet` / `_mobile` responsive variants).
+  - Typography/Colors -> Elementor widget style settings (`typography_typography`, `typography_font_size`, `typography_line_height`, `typography_text_transform`, `title_color`).
+  - Scoped Styling -> Elementor container/widget `custom_css` or body-class stylesheet in `css/`.
+- Apply every change through local Python REST/AST scripts (`_elementor_data` containers, widget controls, scoped CSS) so the team can edit everything inside the Elementor visual UI — zero manual editor clicks and zero media transfers.
+
+### 1A.12 Menu-First & Mega-Menu Diagnostic (NON-NEGOTIABLE)
+
+- Verify and fix the header navigation menu to parity BEFORE body sections:
+  1. Panel geometry: full-bleed / `1150px` panel centering relative to viewport vs boxed header container offset; zero horizontal scrollbar.
+  2. Navigation typography & line wrapping: menu item `font-size` and column padding prevent unintended 2–3 line text wraps inside mega-menu panels; chevrons align cleanly; active/hover states match base.
+  3. Mobile drawer trigger, accordion spacing, close button hit-target (`>= 44x44px`), and sticky header scroll offsets across all viewports in `screens.json`.
+  4. Trace origin across WordPress Core Menus (`wp_nav_menu`), Elementor Theme Builder Header (`elementor_library`), and widget settings.
+- Menu-first verification is the first technical step: audit and fix the navigation menu (header width, centering, link wrapping, hover bars, mega-menu panels, chevrons, mobile drawer, sticky offset) across viewports before editing page body content.
+
+### 1A.13 CSS Source Allocation & Color Token Grouping (NON-NEGOTIABLE)
+
+- Before writing overrides for missing borders, underlines, dividers, or global uppercase button rules, trace where the style originates:
+  1. Theme Builder (`elementor_library`) Header/Footer/Single templates,
+  2. Global Kit (`elementor_active_kit`) site-wide tokens (`--e-global-color-*`) and default button rules, or
+  3. Section Containers / Widgets inside `_elementor_data`.
+- Group custom rules by semantic color tokens (`/* === Color Token Group: brand-primary === */`) rather than scattering isolated one-off overrides.
+- Prefer body-class scoping (§1 Directive 10) over `!important`; `!important` is used as little as possible and only where base's winning rule forces it.
+
+### 1A.14 Per-Visit Discrepancy & Remediation Plan (NON-NEGOTIABLE)
+
+- Each time a page is inspected and compared against base, write all visual gaps and the exact planned Python AST/CSS fixes into `<elementor-fix-folder>/<page-slug>/discrepancies.md` BEFORE mutating:
+  1. Viewport dimensions and pixel delta summary (Desktop `1920x1080`, Laptop `1440x900`, Tablet `768x1024`, Mobile `390x844`).
+  2. Header/menu alignment vs container anchoring, text wrapping, typography scale, border/line colors, and button text-transform rules.
+  3. Exact Python target file/patch (`apply_ast_patch_safely` key updates or `page_css_manager` body-class rule) so subsequent passes apply fixes rapidly.
+- Record the same findings in the CSV `issue` / `notes` columns for that page and screen (§1A.4).
+
+### 1A.15 Conversation Ledger (NON-NEGOTIABLE)
+
+- Save work logs and conversation traces in the task folder's `conversations/` directory, naming files sequentially with descriptive names (for example `01-home-desktop.md`, `02-header-menu.md`). Do NOT use the `XX-<slug>-<window>.md` naming scheme.
+- Maintain `conversations/README.md` with a pre-edit knowledge checklist and a cumulative ledger table recording every file read, with columns `File Path`, `Type`, `Lines Read`, `Timestamp UTC`, `Architectural Insight`.
+- At the end of a run, record solved root causes in `.ai-memory/rca/resolved/` (see §1 Directive 8) and commit scripts, `css/`, the CSV, the viewer, and `conversations/` (see §1 Directive 9).
+
+---
+
+## 🎯 1B. Master Pre-Flight Checklist
+
+Review every item below before the first edit on each page, and re-verify before advancing to the next page. First-party ownership is confirmed once in the preamble above and is not repeated here.
+
+- [ ] **Read-only Base lock enabled:** Verify `ReadOnlySiteClient(is_read_only=True)` guards the base reference website so only `GET` calls and Playwright screenshots run against it (zero write verbs allowed).
+- [ ] **Desktop screens fixed first:** Unless the operator explicitly asks for another viewport first, fix the Desktop screens (`1920x1080` desktop-fhd and `1440x900` desktop-laptop) for the homepage and the header navigation menu first, before tablet/mobile screens or secondary pages (§1A.7).
+- [ ] **Menu-first verification:** Audit and fix the navigation menu (header width, centering, link wrapping, hover bars, mega-menu panels, chevrons, mobile drawer, sticky offset) across viewports before editing page body content (§1A.12).
+- [ ] **Conversation `README.md` ledger:** Maintain `conversations/README.md` with a pre-edit knowledge checklist and a cumulative table of every file read (`File Path`, `Type`, `Lines Read`, `Timestamp UTC`, `Architectural Insight`). Conversation files use sequential descriptive names (§1A.15).
+- [ ] **5-minute emoji telemetry (in-run output only):** Output concise 3-line progress bullets with emojis (`✅ Done`, `⏳ In Progress`, `🛑 Blocker / Ambiguity`) every 5 minutes or every 5 iterations during active runs. This is in-run console output only — never a cron job or scheduled job (§1A.7).
+- [ ] **Overnight morning-review protocol:** When running an overnight or unattended run, continue through the comparison queue without repetitive mid-loop pauses unless an auth or firewall error stops execution; record non-blocking visual choices in `.ai-memory/ambiguity/new/`, apply Option 1 (the safest Elementor/CSS default), and summarize morning review options (§3A step 5).
+- [ ] **Clone before modifying (`<slug>-old`, PUBLIC):** Clone the target page/post to `<slug>-old` (title `<Title> - Old Backup`, `status` `publish`) BEFORE mutating; if `<slug>-old` already exists, keep it untouched and reuse/record its ID. Record the clone ID and slug in `elementor-comparison.csv` and `backups.json` (§1A.3).
+- [ ] **Modify canonical page in place:** Edit the original canonical page ID with its original slug unchanged; keep the PUBLIC `-old` clone untouched (§1A.3).
+- [ ] **Working page stays public:** Assert `status == "publish"` via a fresh `GET` after every mutation on the working page (repairing via `POST` if needed); create any new public pages directly with `status: "publish"` (§1A.2).
+- [ ] **Two-tier backups & AST check:** Save local filesystem `before/` and `after/` snapshots (`backups/<site>/<slug>-<id>/`) and run `validate_elementor_ast()` before posting `_elementor_data` (§4.16). NEVER create a timestamped draft backup — there is no draft-backup tier.
+- [ ] **Side-by-side comparison across all screens:** Generate and compare base vs Elementor screenshots side by side for every viewport in `screens.json` across 100–300 iterations until visual diff is 0% on every screen. 0.5% is a non-terminal intermediate milestone only; Quick Match advance-at-99.5% does not exist (§1A.1).
+- [ ] **Per-visit discrepancy plan:** Document visual differences and the exact planned Python AST/CSS fixes in `<elementor-fix-folder>/<page-slug>/discrepancies.md` BEFORE applying edits (§1A.14).
+- [ ] **CSS source allocation & color token grouping:** Trace missing lines, borders, button case rules, or accents to Theme Builder templates (`elementor_library`), Global Kit (`elementor_active_kit`), or section containers; group CSS rules by color tokens cleanly (§1A.13).
+- [ ] **Minimal `!important` & body-class specificity:** Use `!important` as little as possible; elevate specificity cleanly with WordPress body classes (`body.page-id-<ID>`, `body.home`, `body.page-template-elementor_header_footer`, `body.page-<slug>`) (§1 Directive 10).
+- [ ] **Elementor-editable Python-only edits:** Apply every change strictly through local Python REST/AST scripts (`_elementor_data` containers, widget controls, scoped CSS) so the team can edit everything inside the Elementor visual UI — zero manual editor clicks and zero media transfers (§1A.11).
+- [ ] **Single-page default:** Focus on ONE page (homepage first when no slug is given) and report back unless the operator requests `loop all` (for example "yes please loop") (§1A.7, §3A step 5).
+- [ ] **Tracking CSV, checking folder & HTML report:** Append every clone and (page, viewport, iteration) row to `<elementor-fix-folder>/elementor-comparison.csv` (exactly 15 columns); keep `base.png`, `elementor-before.png`, and `elementor-after.png` in `<elementor-fix-folder>/<page-slug>/<screen>/`; regenerate `comparison-viewer.html` after each pass, with a working Copy Issue Report button (§1A.4–§1A.6).
+- [ ] **Encrypted local credentials & `.gitignore` check:** Verify `.gitignore` ignores `credentials.db`, `.keys/`, `data/`, `.env`, `*.pem`, `*.key`, and `screenshots/` (via `assert_gitignore_protects_secrets()`) before saving any local encrypted profile in `credentials.db` (§4.2).
+- [ ] **Memory RCA & Git completion:** Document struggle points and solved root causes in `.ai-memory/rca/resolved/`, then commit scripts, `css/`, the CSV, the viewer, and `conversations/` cleanly (§1 Directives 8–9).
+
 
 ---
 
@@ -352,28 +364,30 @@ Before executing any network requests or modifying code, the AI must output the 
 | Dimension | Standard Specification | Target Verification |
 | :--- | :--- | :--- |
 | **Prerequisite Gate** | Python Prompt + WP Actions Prompt | Confirmed studied & internalized (50 steps memory creation) |
+| **Ownership & Authorization** | First-party / our own websites | Both websites owned/administered directly by our team; base read-only, target modified only with direct admin authorization |
 | **Direct References** | Unwrapped Authoritative Gist URLs | Bare URLs confirmed without markdown wrapping |
 | **Original URL** | Reference Website Page URL (Read-Only) | Ingested from operator prompt / input; strictly GET only |
 | **Target URL** | Current Elementor Page URL / Slug | Ingested from operator prompt / input; target for mutations |
-| **Credential Vault** | RSA SQLite in `data/config.db` | Stored in `Credentials` table (PascalCase); encrypted with RSA public key; decrypted on demand via private key; reused across loops once 1st is successful |
+| **Credential Vault** | RSA-encrypted `credentials.db` (SQLite) | Stored RSA-OAEP SHA-256 encrypted in `Credentials` table; reused across loops once 1st is successful |
 | **Filesystem CSS** | Local `css/` Persistence | `base-site.css`, `target-current.css`, `target-modified.css` saved locally |
-| **FS Page Backups** | `backups/<site>/<page>/before/` & `after/` | Structured JSON, AST, HTML, CSS saved for instant rollback |
+| **FS Page Backups** | `backups/<site>/<page>/before/` & `after/` (secondary net) | Structured JSON, AST, HTML, CSS saved for instant rollback; authoritative backup is the PUBLIC `-old` clone |
 | **Screen Dimensions** | `screens.json` Multi-Viewport Matrix | Desktop, Tablet (V/H), Mobile (Landing/Tab/Landscape) |
-| **Iteration Budget** | 100 to 300 Continuous Iterations | Active self-loop with progress tracking |
-| **Pre-Flight Backup** | REST Draft Clone (`backups.json`) | Executed before first mutation: `<Title> - Backup [Timestamp]` |
+| **Screen Matrix (9 Viewports)** | 9 kebab-case viewport ids in `screens.json` | desktop-4k, desktop-fhd, desktop-laptop, tablet-landscape, tablet-portrait, mobile-landscape, mobile-landing-tab, mobile-landing-standard, mobile-small; desktop first |
+| **Iteration Budget** | Hundreds of iterations until 100% (diff 0%) | Active self-loop; never stops below 100%; restarts if the cap is hit |
+| **Pre-Flight Backup** | PUBLIC REST "-Old" Clone (`backups.json` + CSV) | Executed before first mutation: slug + `-old`, `<Title> - Old Backup`, status `publish`; original modified in place, slug unchanged |
+| **Side-by-Side Comparison** | ALL screens in `screens.json`, per page, every iteration | Base vs Elementor compared side by side on Desktop, Tablet (V/H), Mobile (Landing/Tab/Landscape); never single-screen or single-page |
+| **Public Invariant** | Every modified/created page PUBLIC | `status` = `publish`, Elementor-visible; verified by GET after every write; never draft / hidden / pending |
+| **CSV Tracking** | `05-elementor-fix/elementor-comparison.csv` | One row per page per screen (15 columns); base, before, after, and `-old` backup covered; updated every iteration |
+| **Checking Folder** | `05-elementor-fix/<page-slug>/<screen>/` | `base.png`, `elementor-before.png`, `elementor-after.png` per page per screen; never purged |
+| **Summary Viewer** | `05-elementor-fix/comparison-viewer.html` | Copied from `01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html`, filled from the CSV; per-row issue field, status selector, copy button |
+| **Homepage Default** | No slug given → homepage first | Homepage compared and fixed to 100% first, then page by page; never declare done below 100% |
+| **Base-Truth Investigation** | Base computed styles read before any fix | Winning rule + actual font + exact technique identified; Elementor computed styles match base |
+| **Four-Layer Deep Diff** | Pixels + live CSS + HTML + JS behaviour | All four layers compared per page per screen every iteration; JS triggers, timing, and result match |
+| **Screenshot-Capture Gate** | Real screenshot proven before the loop | Capture verified with a real target-site screenshot; proxy / tunnel failure fixed first, never iterate blind |
 | **Diff Engine** | Headless Visual Pixel Match (Pillow) | Pixel % deviation, bounding box highlights, MSE score |
 | **Screenshot Hygiene** | `.gitignore` + Automated Pruning | Zero screenshots committed to Git; prior turns purged |
 | **Memory Persistence**| 4-Part RCA in `.ai-memory/` | Struggle points, root causes, and fix catalog preserved |
-| **Non-Negotiable Checklist** | §0 items all read & confirmed | Checked off before first mutation, re-checked per page |
-| **Clone-Backup (`<slug>-old`)** | `scripts/clone_backup.py` before first mutation | Clone created (title `<Title> - Old`, slug `<slug>-old`, `draft`); id + slug in `checks/tracking.csv` + `backups.json`; original modified in place, slug unchanged |
-| **Public Visibility** | Working page `status == "publish"` | Asserted by fresh `GET` after every mutation; `-old` clone + draft backup stay `draft` |
-| **CSV Tracking** | `checks/tracking.csv` (append-only) | One row per (page, viewport, iteration): slugs, URLs, diff %, status, backup ids, screenshot paths; committed |
-| **Checks Folder & Report** | `checks/<slug>/<viewport>/` + `checks/report.html` | Latest base / Elementor / diff triple per viewport; side-by-side report with issue selector + COPY button, regenerated every iteration |
-| **Homepage Default** | No slug → homepage first | Resolved via `page_on_front` / `home` / `/`; loop to 100% (all viewports ≤ 0.5%) via Python scripts only |
-| **Menu-First Invariant** | Navigation Header Priority | First job is to verify & fix menu to 100% parity across viewports before touching page body |
-| **CSS Source Allocation** | Origin Tracing & Color Grouping | Traced to Theme Builder vs Section vs Global Kit; grouped by color tokens |
-| **Single-Page Default** | 1 Page Default vs Loop All | Default to 1 page unless 'loop all'; fast-forward to next page on Quick Match (>= 99.5%) |
-| **Zero !important** | Page-Class Specificity Targeting | Total ban on !important; scoped with `body.page-id-<ID>` or `body.home` |
+| **Telemetry & Morning Docket** | 5-minute emoji updates (in-run output only) + morning docket | ✅ Done / ⏳ In Progress / 🛑 Blocker; non-blocking choices logged in `.ai-memory/ambiguity/new/`, Option 1 (safest default) applied |
 
 ---
 
@@ -388,7 +402,7 @@ https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3
 
 # Main Goal Try to understand list out the tasks please - Run Iterations and Compare Screens: high priority instruction, non-negotiable task
 
-You are going to run 100 to 300 iteration on each page and compare three to four screens, desktop, mobile tab, mobile landing view, landscape view, tablet, horizontal and vertical view. Desktop has many different screens, so find all the screens. First, find the screen sizes and put the screen sizes as JSON. So that should be your first starting point. Then you follow the Python script, Python prompts segment, how you wanted to do stuff step by step. Then what you should do is you compare the original website and what you change. So I will give you the, let's say, the page slug that you wanted to modify and the same slug you can find in the original website. After you change or fix it to the Elementor, you should check every bits and piece with these 300 iterations. Each iteration you compare in three, four, five, six screens, compare the screenshots, check where the issues are, find the root cause, explain it to yourself where the issue is, fix it, and then again, check the screenshot on all the screens and then again, compare with the original one. So original one will also have all the screenshots, and then your version will also have all the screenshots, and then you compare, contrast, and figure out where the gap is. By these type of iterations, you will fix one page 100% accurately. Once you feel that it is 100% accurate, you complete the task. So until you do, you loop through the process and write the Python script each time to modify the site and remember the history so that in the future when we do it for the next website, you can understand where the glitches were. And at the end, you are going to write where you struggle most, what was the root cause on fixing it, and how you have fixed it every step so that next AI when reads it, they would understand from the AI memory folder that this is how it needs to be done. So at the end, you are going to ask me the original website, let's say page, and the slug of the current website that you are going to modify. And before you start modifying, make sure you take a backup draft, backup of that page or post, and then start doing the step of migration and fixing each pixel perfect screen on every screen possible. Before you modify any page or post, clone it first as <slug>-old — that clone is the backup and you never touch it again; you modify the original in place, its slug never changes, and after every change you confirm the working page is public while the -old clone and the draft backup stay draft. Track every page, every screen and every iteration in checks/tracking.csv, keep the latest base, Elementor and diff screenshots side by side in checks/<slug>/<viewport>/, and rebuild checks/report.html after every iteration so I can open it locally, pick a page and a screen, and copy an issue report back to you. If I give you no slug, start with the homepage and keep looping until every screen is 100% accurate, fixing only through the Python scripts. The first thing you should do is confirm that you understand the task, you know the Python prompt, how to write the Python scripts to modify each one of the layers. You know how to take the backup before you modify the page. Remember that. And then you start doing it in each step in the Elementor using the Python script, and you give the history of it, what was the root cause of it, so that any time later on. And for each one of the change, you should create the folder, and in that folder, you write this script, you write this state, history, screenshots, before, after, original and the current website. You compare, and when you go to the next version, you always remove the previous screenshot so that we don't have too many of the screenshots. Remember that. The screenshots do not commit to the Git. It should be Git ignore. So you should have a folder structure like screenshots that would be ignored from the Git as well. Also, make sure you save the password to a sqlitedb (data\config.db) with its own ssh-to-rsa algorithm using a python script (scripts/rsa_credential_vault.py) so that it is encrypted securely and can be retrieved and decrypted every time it is needed for future loops without asking again. Also keep the CSS saved to our file system in the css/ folder as well, and create a backup of the post, single page, before and after in our file system where we start to modify as a folder structure (backups/<site_slug>/<page_slug>-<page_id>/before and after) so that it can be used to revert if required. So make sure you work on it. If you have any question, concern, let me know. So after this, you should always ask me for the original website page and the current website page and original and the current one what you are modifying. You ask me, I will provide you. And each time I do that, you repeat the process. And remember to write the root cause so that any AI who reads it understands it, where the problem is. They would fine-tune and fix it very quickly in the future. Do you understand? Every step, every change of the CSS, how you're doing it, every change of the HTML section or the component section that you are modifying, write it like this. If you're changing a padding using the Elementor component, write it like this. So you try to find each case, a problem, an issue, so that you can rely on it. After that, I assume that you have all the information. You also know the WordPress prompt, you know the Python prompt, which I have run. And then now you are going to ask me for the two URLs. You are going to work on it. And then finally, when you are done, you complete it. Until you're done, you continue the steps. And finally, when you're done, you make sure you commit every things to the Git, like every conversation, steps that you have done. And finally, what actually made you success, root cause analysis, script history, and everything, so that any AI who runs it, they would know how to fix things in the future. Is it clear?
+You are going to run 100 to 300 iteration on each page and compare three to four screens, desktop, mobile tab, mobile landing view, landscape view, tablet, horizontal and vertical view. Desktop has many different screens, so find all the screens. First, find the screen sizes and put the screen sizes as JSON. So that should be your first starting point. Then you follow the Python script, Python prompts segment, how you wanted to do stuff step by step. Then what you should do is you compare the original website and what you change. So I will give you the, let's say, the page slug that you wanted to modify and the same slug you can find in the original website. After you change or fix it to the Elementor, you should check every bits and piece with these 300 iterations. Each iteration you compare in three, four, five, six screens, compare the screenshots, check where the issues are, find the root cause, explain it to yourself where the issue is, fix it, and then again, check the screenshot on all the screens and then again, compare with the original one. So original one will also have all the screenshots, and then your version will also have all the screenshots, and then you compare, contrast, and figure out where the gap is. By these type of iterations, you will fix one page 100% accurately. Once you feel that it is 100% accurate, you complete the task. So until you do, you loop through the process and write the Python script each time to modify the site and remember the history so that in the future when we do it for the next website, you can understand where the glitches were. And at the end, you are going to write where you struggle most, what was the root cause on fixing it, and how you have fixed it every step so that next AI when reads it, they would understand from the AI memory folder that this is how it needs to be done. So at the end, you are going to ask me the original website, let's say page, and the slug of the current website that you are going to modify. And before you start modifying, make sure you take a backup draft, backup of that page or post, and then start doing the step of migration and fixing each pixel perfect screen on every screen possible. The first thing you should do is confirm that you understand the task, you know the Python prompt, how to write the Python scripts to modify each one of the layers. You know how to take the backup before you modify the page. Remember that. And then you start doing it in each step in the Elementor using the Python script, and you give the history of it, what was the root cause of it, so that any time later on. And for each one of the change, you should create the folder, and in that folder, you write this script, you write this state, history, screenshots, before, after, original and the current website. You compare, and when you go to the next version, you always remove the previous screenshot so that we don't have too many of the screenshots. Remember that. The screenshots do not commit to the Git. It should be Git ignore. So you should have a folder structure like screenshots that would be ignored from the Git as well. Also, make sure you save the password as 2 times base64 encoding in a data\config.db sqlite db so that it can be used in the future and you can do the loop once the first one is successful without asking again. Also keep the CSS saved to our file system in the css/ folder as well, and create a backup of the post, single page, before and after in our file system where we start to modify as a folder structure (backups/<site_slug>/<page_slug>-<page_id>/before and after) so that it can be used to revert if required. So make sure you work on it. If you have any question, concern, let me know. So after this, you should always ask me for the original website page and the current website page and original and the current one what you are modifying. You ask me, I will provide you. And each time I do that, you repeat the process. And remember to write the root cause so that any AI who reads it understands it, where the problem is. They would fine-tune and fix it very quickly in the future. Do you understand? Every step, every change of the CSS, how you're doing it, every change of the HTML section or the component section that you are modifying, write it like this. If you're changing a padding using the Elementor component, write it like this. So you try to find each case, a problem, an issue, so that you can rely on it. After that, I assume that you have all the information. You also know the WordPress prompt, you know the Python prompt, which I have run. And then now you are going to ask me for the two URLs. You are going to work on it. And then finally, when you are done, you complete it. Until you're done, you continue the steps. And finally, when you're done, you make sure you commit every things to the Git, like every conversation, steps that you have done. And finally, what actually made you success, root cause analysis, script history, and everything, so that any AI who runs it, they would know how to fix things in the future. Is it clear?
 
 ## task: Run Iterations and Compare Screens
 ## slug: run-iterations-and-compare-screens
@@ -399,7 +413,7 @@ You are going to run 100 to 300 iteration on each page and compare three to four
 2. Write spec under 02-spec/21-app/XX-run-iterations-and-compare-screens/ and enqueue plan in .ai-memory/plans/pending/XX-run-iterations-and-compare-screens.md first (NO-BUILD, NO-TEST during planning).
 3. Search codebase using structured project search tools.
 4. Strictly use relative Git paths (02-spec/..., .ai-memory/..., cmd/...); never add absolute paths.
-5. Save credentials encrypted with RSA public key in local `data/config.db` (SQLite DB with PascalCase table `Credentials`) to reuse and decrypt on demand across future loops once first connection succeeds.
+5. Save credentials as 2 times Base64 encoded in local `data/config.db` (SQLite DB with PascalCase table `Credentials`) to reuse across future loops once first connection succeeds.
 6. Save all captured, modified, and injected CSS directly to local filesystem in `css/` directory.
 7. Create local filesystem backups of posts/single pages in `backups/<site_slug>/<page_slug>-<page_id>/` with `before/` and `after/` folders for instant reversion.
 8. Run 100 to 300 iterations on each page and compare screens as specified.
@@ -408,19 +422,11 @@ You are going to run 100 to 300 iteration on each page and compare three to four
 11. Compare original and modified websites, ensuring pixel-perfect accuracy.
 12. Document root causes and fixes in AI memory for future reference.
 13. Ensure screenshots and `data/config.db` are Git ignored and maintain a clean folder structure.
-14. Clone-before-modify: before mutating any page or post, clone it as `<slug>-old` (title `<Title> - Old`, status `draft`, content + `_elementor_data` verbatim); if `<slug>-old` already exists, delete it and recreate it from the current pre-modify state. Record clone id + slug in `checks/tracking.csv` and `backups.json`. Modify the ORIGINAL in place — same id, same slug. Revert order: `-old` clone first, then filesystem `before/` snapshot, then the timestamped draft backup.
-15. Public invariant: after every mutation, GET the working page and assert `status == "publish"`; if not, POST status `publish` and re-verify. New pages are created with `status: "publish"`. The `-old` clone and the draft backup stay `draft` — only the working page must be public. A page is not done until the public assertion holds.
-16. CSV tracking: append one row per (page, viewport, iteration) to `checks/tracking.csv` after every iteration — never rewrite the file. Columns: timestamp, page_slug, elementor_slug, old_slug, base_url, elementor_url, page_type, viewport, iteration, diff_percent, status, backup_old_id, backup_draft_title, before_path, after_path, screenshot_base, screenshot_elementor, screenshot_diff, notes. The CSV is committed to Git; it is the audit trail.
-17. Checks folder: keep the latest base / Elementor / diff screenshot triple in `checks/<page-slug>/<viewport-id>/` for every viewport, so base and Elementor can be compared side by side for ALL screens. Per-iteration sets live in `checks/<page-slug>/<viewport-id>/iteration-<NNN>/` and are pruned like `screenshots/` (gitignored); the latest triple is always kept and committed.
-18. HTML report: regenerate `checks/report.html` after every iteration and at task end. Single self-contained file, opened locally with no server. Per page it shows base vs Elementor side by side for every viewport with diff %, iteration, status, and links to both URLs. Per (page, viewport) row it has an issue selector (viewport picker + free-text issue box) and a COPY button that copies the structured report block (base URL + slug, Elementor URL + slug, screen + dimensions, iteration, diff %, issue text) so the user can paste it back and the AI resumes at that exact (page, viewport, iteration).
-19. Homepage default: if no page slug is given, start with the homepage first — resolve via `page_on_front` / `show_on_front`, fallback slug `home`, fallback site root `/`. If resolution fails, halt and ask; never guess a slug. After the homepage reaches 100%, move to the next page and repeat from the clone step.
-20. Python-only fix path to 100%: every fix goes through the Python REST scripts only — no manual Elementor editor edits, no dashboard changes. "100% accurate" means every viewport passes the 0.5% diff tolerance. Loop up to 300 iterations per page, comparing all screens every iteration, until all viewports pass. A page is done only when all viewports are green AND status is `publish` AND `checks/tracking.csv` is appended AND `checks/report.html` is regenerated.
-21. Non-Negotiable Checklist (§0): before the first mutation of each page/post, read the checklist at the top of this prompt and check off every box; re-check the whole list before moving to the next page. A missed box is a failed run — no exceptions, no "later".
 
 ### "I am sleepy" Autopilot Checklist
 - [ ] 1. Repository pulled and clean before work (`git pull`)
-- [ ] 2. "I am sleepy" Autopilot Active: When the operator says "I'm a bit sleepy. Try to take the best decision possible", pick the closest sensible solution for every ambiguity without waking or prompting the operator. Record all ambiguities to the ambiguity folder (`.ai-memory/ambiguity/new/` or `.ai-memory/ambiguous-questions/01-new-ambiguity/`) and proceed autonomously through all iterations.
-- [ ] 3. Ambiguities & Batch Questions: Record in `.ai-memory/ambiguous-questions/` for morning review; never halt execution
+- [ ] 2. "I am sleepy" Autopilot Active: Pick closest sensible solution for every ambiguity without waking or prompting the operator
+- [ ] 3. Ambiguities & Batch Questions: Record in `.ai-memory/ambiguity/` for morning review; never halt execution
 - [ ] 4. Pragmatic Commits (`git commit -m "Feature: ..."` / `git commit -m "Chore: ..."`): Group files logically; no single-file commits; no "perfect commit" paralysis; intermediate code does not need to build
 - [ ] 5. Zero Build/Test Default: Intermediate builds and tests skipped; build/E2E executed ONLY if explicitly asked in prompt
 - [ ] 6. Conditional Verification & Release: Run pipeline verification ONLY if explicitly requested in prompt
@@ -441,6 +447,60 @@ You are going to run 100 to 300 iteration on each page and compare three to four
 - Only add relative paths, never add absolute paths during work; this must be respected on release page and in release notes as well.
 ```
 
+### v1.1.0 Addendum to the Verbatim Directives (NON-NEGOTIABLE)
+
+The verbatim gist text above is preserved as the v1.0.0 source. Where it conflicts with the rules below, the rules below WIN (notably: the "backup draft" instruction inside the verbatim text is SUPERSEDED by the PUBLIC "-old" clone in §1A.3).
+
+```text
+v1.1.0 additions — follow these on every page, every screen, every iteration:
+1. Compare base vs Elementor SIDE BY SIDE on ALL screens in screens.json, per page, every iteration — never a single-screen or single-page check.
+2. Every page/post you modify or create MUST be PUBLIC (status publish, Elementor-visible). Verify by GET after every write. Never leave draft / hidden / pending.
+3. BEFORE modifying any page/post, clone it via the REST API: slug + "-old", title "<Title> - Old Backup", status publish. Record the clone in elementor-comparison.csv. Then modify the ORIGINAL in place — its slug NEVER changes. Never create a draft backup. The filesystem before/after snapshots are a secondary safety net only; the -old clone is the authoritative backup.
+4. Track every page on every screen in 05-elementor-fix/elementor-comparison.csv — one row per page per screen (base_slug, elementor_slug, backup_slug, page_title, page_type, screen, base_url, elementor_url, base_screenshot, elementor_screenshot, after_screenshot, diff_score_pct, status, issue, notes) — updated every iteration.
+5. Store screenshots per page per screen in 05-elementor-fix/<page-slug>/<screen>/ as base.png, elementor-before.png, elementor-after.png. Never purge this folder.
+6. Copy 01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html to 05-elementor-fix/comparison-viewer.html, fill it from the CSV, and keep it current. Each row has an issue text field, a status selector, and a copy button producing "Base slug: <base_slug> | Elementor slug: <elementor_slug> | Screen: <screen> | Issue: <operator text>", plus a copy-all-reported-issues button.
+7. If no slug is given, start with the HOMEPAGE first, then proceed page by page. Run hundreds of iterations until diff is 0% on EVERY screen. ALWAYS compare after every modification; if a comparison fails, modify via the Python script and compare again. Never stop below 100% and never declare done without a passing comparison.
+```
+
+### v1.1.1 Addendum to the Verbatim Directives (NON-NEGOTIABLE)
+
+The verbatim gist text above is preserved as the v1.0.0 source and the v1.1.0 addendum above still applies. Where the rules below add to them, the rules below apply on top — nothing below rewrites, reorders, or deletes a v1.1.0 rule.
+
+```text
+v1.1.1 additions — follow these on every page, every screen, every iteration:
+1. Before fixing any difference, read the base element's COMPUTED styles (font actually rendered, weight, size, line-height, display, background-clip, color). Resolve the winning rule on base, including global `!important` blocks, and identify the actual `@font-face` file. Replicate base's exact technique (for example `display: inline` for gradient text so descenders do not clip). A fix counts ONLY when the Elementor element's computed styles match base's. Every fix carries one RCA line: the winning rule on base vs the losing rule on Elementor.
+2. Diff in FOUR layers every iteration: (a) browser pixels, (b) live CSS with winning-rule resolution and dead selectors flagged, (c) HTML structure, (d) JavaScript behaviour for the same interaction (same triggers, same timing, same visual result). Use the one-command Python automation (screenshots any page at any width + real GIF comparison + deep CSS/HTML/JS diff) as the canonical tooling instead of manual browser checks. Record every layer's finding with its root cause in the CSV `issue` / `notes` columns.
+3. Before the loop starts, PROVE screenshot capture works with a real screenshot from the target site. If the local browser cannot reach the internet (proxy / tunnel failure), fix the capture path first — never iterate blind on missing or stale screenshots.
+```
+
+### v1.2.0 Addendum to the Verbatim Directives (NON-NEGOTIABLE)
+
+The verbatim gist text above is preserved as the v1.0.0 source and the v1.1.0 and v1.1.1 addenda above still apply. Where the rules below supersede the verbatim text, the rules below WIN.
+
+```text
+v1.2.0 supersessions — follow these on every page, every screen, every iteration:
+1. The verbatim text's "save the password as 2 times base64 encoding in a data\config.db sqlite db" is SUPERSEDED: credentials are RSA-encrypted in credentials.db and authentication is session login (see §1 Directive 1, §4.2, §6). Never save a password as 2-times Base64, never create data/config.db, and never ask for an Application Password.
+2. The verbatim text's "backup draft" is already SUPERSEDED by the PUBLIC "-old" clone (v1.1.0 addendum, §1A.3). Never create a draft backup.
+3. The verbatim text's ambiguity docket path is corrected to .ai-memory/ambiguity/new/ for morning-review dockets (see §3A step 5).
+4. Thresholds: 0.5% diff and 98% desktop parity are NON-TERMINAL intermediate milestones only. Quick Match advance-at-99.5% does NOT exist. The final bar is diff 0% on EVERY screen.
+5. Screen ids are kebab-case everywhere (desktop-fhd, mobile-landing-standard). The flat screens.json and flat backups.json forms are canonical in all four files (§4.1, §4.6, §4.7).
+```
+
+---
+
+## 📜 3A. End-to-End Workflow Narrative (v1.2.0)
+
+Follow this continuous end-to-end engineering lifecycle for the base reference website and the Elementor target website. (Adapted from the gist v3.2.0 guide §3; all paths use the 05-elementor-fix structure, all thresholds use the 0% final bar.)
+
+1. **Resolve Screen Dimensions & Verify Backends First:** Create `screens.json` listing all 9 viewports (§4.1). Load the RSA `credentials.db` vault (only after `assert_gitignore_protects_secrets()` passes, §4.2). Confirm administrator session-login connectivity on both websites. Never circumvent a WAF or anti-bot gate — pause and ask the owner.
+2. **Homepage Default Resolution:** When no slug is specified, resolve the homepage in this order: operator-provided slug, then `page_on_front`, then slug `home`, then `/`; if none resolves, pause and ask the owner rather than guessing. Clone it first to `<slug>-old` (PUBLIC) and create a `before/` filesystem snapshot. Never create a draft backup.
+3. **Header Menu & Desktop Alignment First:** Capture screenshots across `screens.json` (desktop first), inspect DOM/menu classes from the base website into `data/sections/<slug>.json` (§4.15), write `<elementor-fix-folder>/<page-slug>/discrepancies.md` (§1A.14), align the header navigation menu (width, viewport centering, single-line nav links, chevrons, sticky offset) and desktop home body sections using local Python AST (`_elementor_data`, validated by `validate_elementor_ast()`, §4.16) and scoped `css/` stylesheets, preferring body-class scoping and using `!important` as little as possible.
+4. **Iterate 100–300 Passes to Diff 0%:** Run Playwright screenshots + Pillow pixel diffs (`visual_diff.py`, §4.5), append each result row to `<elementor-fix-folder>/elementor-comparison.csv` (15 columns, §1A.4), keep the latest `base.png` / `elementor-before.png` / `elementor-after.png` triple in `<elementor-fix-folder>/<page-slug>/<screen>/`, prune stale temporary `iteration-*` PNGs, and regenerate `comparison-viewer.html` after every iteration. Verify `status == "publish"` after every edit. 0.5% is a non-terminal intermediate milestone only; the final bar is 0%.
+5. **Single-Page vs. `loop all`, Conversation Stack & Memory Retrospective:** Report completion after the target page unless `loop all` is explicitly requested (for example "yes please loop"). Persist stacked turn logs under `conversations/` with sequential descriptive names and maintain `conversations/README.md` (§1A.15), emit 5-minute emoji updates as in-run output only (§1A.7), log any deferred choices in `.ai-memory/ambiguity/new/`, record solved root causes in `.ai-memory/rca/resolved/`, and commit + push cleanly.
+
+- **Companion Python Reference (gist-only):** The guide's companion Python modules live ONLY in the companion gist (https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md); the repo directory does not exist and MUST NOT be created. Only `css_saver.py`, `visual_diff.py`, and `finetune_loop.py` share names with the §4 scripts in this prompt, and their contents differ — the §4 scripts in this prompt are canonical for runs driven from this prompt.
+- **NOT adopted in v1.2.0:** The guide's enterprise pipeline standard (`ITransformStep`, `@register_transform`, `pipeline.json`, `EnumStrBase`, `Result[T]`/`AppError`, `ScopedCssBuilder`, `elementor_schema.py`) is dropped for v1.2.0 — adopting it would rewrite §4. The multi-site profile registry (`SiteProfiles`) is deferred for v1.2.0.
+
 ---
 
 ## 💻 4. Embedded Production Reference Code
@@ -449,404 +509,280 @@ You are going to run 100 to 300 iteration on each page and compare three to four
 
 ```json
 {
-  "data": {
-    "id": "screensConfiguration",
-    "type": "viewportMatrix",
-    "attributes": {
-      "version": "1.0.0",
-      "description": "Multi-viewport screen specifications for automated pixel-perfect screen comparison",
-      "viewports": [
-        {
-          "id": "desktop4k",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "desktop",
-            "name": "Desktop 4K / Ultra-Wide",
-            "width": 3840,
-            "height": 2160,
-            "deviceScaleFactor": 1,
-            "isMobile": false,
-            "hasTouch": false
-          }
-        },
-        {
-          "id": "desktopFhd",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "desktop",
-            "name": "Desktop Full HD (Standard)",
-            "width": 1920,
-            "height": 1080,
-            "deviceScaleFactor": 1,
-            "isMobile": false,
-            "hasTouch": false
-          }
-        },
-        {
-          "id": "desktopLaptop",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "desktop",
-            "name": "Laptop / MacBook Standard",
-            "width": 1440,
-            "height": 900,
-            "deviceScaleFactor": 2,
-            "isMobile": false,
-            "hasTouch": false
-          }
-        },
-        {
-          "id": "tabletLandscape",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "tablet",
-            "name": "Tablet Landscape (iPad Pro / Air)",
-            "width": 1024,
-            "height": 768,
-            "deviceScaleFactor": 2,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        },
-        {
-          "id": "tabletPortrait",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "tablet",
-            "name": "Tablet Portrait / Vertical",
-            "width": 768,
-            "height": 1024,
-            "deviceScaleFactor": 2,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        },
-        {
-          "id": "mobileLandscape",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "mobile",
-            "name": "Mobile Landscape View",
-            "width": 844,
-            "height": 390,
-            "deviceScaleFactor": 3,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        },
-        {
-          "id": "mobileLandingTab",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "mobile",
-            "name": "Mobile Large / Phablet View",
-            "width": 428,
-            "height": 926,
-            "deviceScaleFactor": 3,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        },
-        {
-          "id": "mobileLandingStandard",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "mobile",
-            "name": "Mobile Landing Standard (iPhone 14/15/Galaxy)",
-            "width": 390,
-            "height": 844,
-            "deviceScaleFactor": 3,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        },
-        {
-          "id": "mobileSmall",
-          "type": "viewportSpec",
-          "attributes": {
-            "category": "mobile",
-            "name": "Mobile Compact (iPhone SE / Older)",
-            "width": 320,
-            "height": 568,
-            "deviceScaleFactor": 2,
-            "isMobile": true,
-            "hasTouch": true
-          }
-        }
-      ]
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "version": "1.0.0",
+  "description": "Multi-viewport screen specifications for automated pixel-perfect screen comparison",
+  "viewports": [
+    {
+      "id": "desktop-4k",
+      "category": "desktop",
+      "name": "Desktop 4K / Ultra-Wide",
+      "width": 3840,
+      "height": 2160,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false
+    },
+    {
+      "id": "desktop-fhd",
+      "category": "desktop",
+      "name": "Desktop Full HD (Standard)",
+      "width": 1920,
+      "height": 1080,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false
+    },
+    {
+      "id": "desktop-laptop",
+      "category": "desktop",
+      "name": "Laptop / MacBook Standard",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 2,
+      "isMobile": false,
+      "hasTouch": false
+    },
+    {
+      "id": "tablet-landscape",
+      "category": "tablet",
+      "name": "Tablet Landscape (iPad Pro / Air)",
+      "width": 1024,
+      "height": 768,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "id": "tablet-portrait",
+      "category": "tablet",
+      "name": "Tablet Portrait / Vertical",
+      "width": 768,
+      "height": 1024,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "id": "mobile-landscape",
+      "category": "mobile",
+      "name": "Mobile Landscape View",
+      "width": 844,
+      "height": 390,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "id": "mobile-landing-tab",
+      "category": "mobile",
+      "name": "Mobile Large / Phablet View",
+      "width": 428,
+      "height": 926,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "id": "mobile-landing-standard",
+      "category": "mobile",
+      "name": "Mobile Landing Standard (iPhone 14/15/Galaxy)",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 3,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    {
+      "id": "mobile-small",
+      "category": "mobile",
+      "name": "Mobile Compact (iPhone SE / Older)",
+      "width": 320,
+      "height": 568,
+      "deviceScaleFactor": 2,
+      "isMobile": true,
+      "hasTouch": true
     }
-  }
+  ]
 }
 ```
 
-### 4.2 RSA SQLite Credential Vault Engine (`scripts/rsa_credential_vault.py`)
+### 4.2 RSA-Encrypted SQLite Credential Vault (`scripts/credential_vault.py`)
 
 ```python
 #!/usr/bin/env python3
 """
-rsa_credential_vault.py — Pure Python RSA SQLite Credential Vault.
-Encrypts WordPress/Elementor credentials with RSA public key, persists them to data/config.db
-(PascalCase table: Credentials), and autonomously decrypts them on demand across loop runs.
+credential_vault.py — RSA-Encrypted SQLite Credential Vault.
+Persists WordPress/Elementor credentials into credentials.db (PascalCase table: Credentials)
+using 2048-bit RSA-OAEP (SHA-256). Reuses stored credentials across future loop runs.
+Session login only: passwords log in via /wp-login.php (cookie + X-WP-Nonce).
 """
 from __future__ import annotations
 
-import argparse
-import base64
-import json
-import os
-import secrets
 import sqlite3
-import sys
-import time
 from datetime import datetime
 from enum import Enum
 from pathlib import Path
-from typing import Final, NamedTuple, Optional, Tuple
+from typing import Final, Optional, Tuple
+
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import padding, rsa
+from cryptography.hazmat.primitives.asymmetric.rsa import RSAPrivateKey, RSAPublicKey
+
+
+class EncodingConstants:
+    """Standard character encoding format constants."""
+    UTF8: Final[str] = "utf-8"
+    ASCII: Final[str] = "ascii"
 
 
 class TableType(str, Enum):
     """PascalCase SQLite database table names."""
     CREDENTIALS = "Credentials"
-    PAGE_BACKUPS = "PageBackups"
-    VISUAL_DIFFS = "VisualDiffs"
-    AUDIT_LOGS = "AuditLogs"
 
 
 class SiteRoleType(str, Enum):
     """Target site classification roles."""
     BASE = "base"
-    ELEMENTOR = "elementor"
+    TARGET = "target"
 
 
 class CredentialSqlType(str, Enum):
-    """Encapsulated SQL statements for RSA credential vault."""
+    """Encapsulated SQL statements for credential vault."""
     PRAGMA_BUSY_TIMEOUT = "PRAGMA busy_timeout = 5000"
-    PRAGMA_WAL = "PRAGMA journal_mode = WAL"
     CREATE_CREDENTIALS_TABLE = (
         "CREATE TABLE IF NOT EXISTS Credentials ("
         "Id INTEGER PRIMARY KEY AUTOINCREMENT, "
         "SiteRole TEXT NOT NULL UNIQUE, "
         "SiteUrl TEXT NOT NULL, "
         "Username TEXT NOT NULL, "
-        "EncryptedPassword TEXT NOT NULL, "
-        "Algorithm TEXT NOT NULL, "
-        "KeyFingerprint TEXT NOT NULL, "
+        "PasswordEnc BLOB NOT NULL, "
         "CreatedAt TEXT NOT NULL, "
         "UpdatedAt TEXT NOT NULL"
         ")"
     )
     UPSERT_CREDENTIAL = (
-        "INSERT INTO Credentials (SiteRole, SiteUrl, Username, EncryptedPassword, Algorithm, KeyFingerprint, CreatedAt, UpdatedAt) "
-        "VALUES (?, ?, ?, ?, 'RSA-1024-PKCS1', ?, ?, ?) "
+        "INSERT INTO Credentials (SiteRole, SiteUrl, Username, PasswordEnc, CreatedAt, UpdatedAt) "
+        "VALUES (?, ?, ?, ?, ?, ?) "
         "ON CONFLICT(SiteRole) DO UPDATE SET "
         "SiteUrl=excluded.SiteUrl, "
         "Username=excluded.Username, "
-        "EncryptedPassword=excluded.EncryptedPassword, "
-        "Algorithm=excluded.Algorithm, "
-        "KeyFingerprint=excluded.KeyFingerprint, "
+        "PasswordEnc=excluded.PasswordEnc, "
         "UpdatedAt=excluded.UpdatedAt"
     )
     SELECT_BY_ROLE = (
-        "SELECT SiteUrl, Username, EncryptedPassword FROM Credentials WHERE SiteRole = ? LIMIT 1"
+        "SELECT SiteUrl, Username, PasswordEnc FROM Credentials WHERE SiteRole = ? LIMIT 1"
     )
 
 
-class RsaKeypair(NamedTuple):
-    """RSA Keypair parameters."""
-    n: int
-    e: int
-    d: int
-    key_size: int
+class VaultConstants:
+    """Canonical vault file, key, and crypto constants."""
+    DB_FILE: Final[str] = "credentials.db"
+    KEY_DIR: Final[str] = ".keys"
+    PRIVATE_KEY_FILE: Final[str] = "vault-private.pem"
+    PUBLIC_KEY_FILE: Final[str] = "vault-public.pem"
+    KEY_SIZE_BITS: Final[int] = 2048
+    GITIGNORE_FILE: Final[str] = ".gitignore"
+    GITIGNORE_DB_ENTRY: Final[str] = "credentials.db"
+    GITIGNORE_KEY_ENTRY: Final[str] = ".keys/"
 
 
-def is_probable_prime(n: int, k: int = 25) -> bool:
-    """Miller-Rabin primality test."""
-    if n < 2 or n % 2 == 0:
-        return n == 2
-    s, d = 0, n - 1
-    while d % 2 == 0:
-        s += 1
-        d //= 2
-    for _ in range(k):
-        a = secrets.randbelow(n - 3) + 2
-        x = pow(a, d, n)
-        if x in (1, n - 1):
-            continue
-        has_composite = True
-        for _ in range(s - 1):
-            x = pow(x, 2, n)
-            if x == n - 1:
-                has_composite = False
-                break
-        if has_composite:
-            return False
-    return True
+def assert_gitignore_protects_secrets() -> bool:
+    """Return True only when .gitignore already covers the vault and keys."""
+    gitignore = Path(VaultConstants.GITIGNORE_FILE)
+    if gitignore.exists() is False:
+        return False
+    ignored = gitignore.read_text(encoding=EncodingConstants.UTF8)
+    has_db_entry = VaultConstants.GITIGNORE_DB_ENTRY in ignored
+    has_key_entry = VaultConstants.GITIGNORE_KEY_ENTRY in ignored
+    return has_db_entry and has_key_entry
 
 
-def generate_prime(bits: int) -> int:
-    """Generate a probable prime of specified bit length."""
-    while True:
-        p = secrets.randbits(bits) | (1 << (bits - 1)) | 1
-        if is_probable_prime(p):
-            return p
+def get_key_paths() -> Tuple[Path, Path]:
+    """Return the RSA private and public key paths."""
+    key_dir = Path(VaultConstants.KEY_DIR)
+    key_dir.mkdir(parents=True, exist_ok=True)
+    return key_dir / VaultConstants.PRIVATE_KEY_FILE, key_dir / VaultConstants.PUBLIC_KEY_FILE
 
 
-def egcd(a: int, b: int) -> tuple[int, int, int]:
-    """Extended Euclidean Algorithm."""
-    if a == 0:
-        return b, 0, 1
-    g, y, x = egcd(b % a, a)
-    return g, x - (b // a) * y, y
+def load_keypair(private_path: Path, public_path: Path) -> Tuple[RSAPrivateKey, RSAPublicKey]:
+    """Load an existing RSA keypair from PEM files."""
+    private_key = serialization.load_pem_private_key(private_path.read_bytes(), password=None)
+    public_key = serialization.load_pem_public_key(public_path.read_bytes())
+    return private_key, public_key
 
 
-def modinv(a: int, m: int) -> int:
-    """Modular multiplicative inverse."""
-    g, x, _ = egcd(a, m)
-    if g != 1:
-        raise ValueError("Modular inverse does not exist")
-    return x % m
+def create_keypair(private_path: Path, public_path: Path) -> Tuple[RSAPrivateKey, RSAPublicKey]:
+    """Create a 2048-bit RSA keypair and save it as PEM files."""
+    private_key = rsa.generate_private_key(public_exponent=65537, key_size=VaultConstants.KEY_SIZE_BITS)
+    public_key = private_key.public_key()
+    private_path.write_bytes(private_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    public_path.write_bytes(public_key.public_bytes(serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    return private_key, public_key
 
 
-def generate_rsa_keypair(key_size: int = 1024) -> RsaKeypair:
-    """Generate RSA keypair using pure Python standard library."""
-    e = 65537
-    half_bits = key_size // 2
-    while True:
-        p = generate_prime(half_bits)
-        q = generate_prime(half_bits)
-        if p == q:
-            continue
-        n = p * q
-        phi = (p - 1) * (q - 1)
-        if phi % e != 0:
-            break
-    d = modinv(e, phi)
-    return RsaKeypair(n=n, e=e, d=d, key_size=key_size)
+def load_or_create_keypair() -> Tuple[RSAPrivateKey, RSAPublicKey]:
+    """Load the RSA keypair, creating it when absent."""
+    private_path, public_path = get_key_paths()
+    if private_path.exists() and public_path.exists():
+        return load_keypair(private_path, public_path)
+    return create_keypair(private_path, public_path)
 
 
-def pkcs1_pad(message: bytes, key_bytes: int) -> bytes:
-    """PKCS#1 v1.5 encryption padding."""
-    max_msg_len = key_bytes - 11
-    if len(message) > max_msg_len:
-        raise ValueError(f"Message too long: {len(message)} > {max_msg_len}")
-    pad_len = key_bytes - len(message) - 3
-    pad = bytearray()
-    while len(pad) < pad_len:
-        b = secrets.token_bytes(1)[0]
-        if b != 0:
-            pad.append(b)
-    return b"\x00\x02" + bytes(pad) + b"\x00" + message
+def build_oaep_padding() -> padding.OAEP:
+    """Return the RSA-OAEP SHA-256 padding used for every secret."""
+    return padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)
 
 
-def pkcs1_unpad(padded: bytes) -> bytes:
-    """PKCS#1 v1.5 unpadding."""
-    if len(padded) < 11 or padded[0:2] != b"\x00\x02":
-        raise ValueError("Invalid PKCS#1 padding header")
-    sep_idx = padded.find(b"\x00", 2)
-    if sep_idx < 10:
-        raise ValueError("Invalid PKCS#1 padding separator")
-    return padded[sep_idx + 1:]
+def encrypt_password(public_key: RSAPublicKey, raw_password: str) -> bytes:
+    """Encrypt one password with RSA-OAEP SHA-256."""
+    return public_key.encrypt(raw_password.encode(EncodingConstants.UTF8), build_oaep_padding())
 
 
-def rsa_encrypt(message: str, n: int, e: int, key_size: int) -> str:
-    """Encrypt a string message using RSA public key (returns Base64 ciphertext)."""
-    key_bytes = key_size // 8
-    msg_bytes = message.encode("utf-8")
-    padded = pkcs1_pad(msg_bytes, key_bytes)
-    m_int = int.from_bytes(padded, byteorder="big")
-    c_int = pow(m_int, e, n)
-    c_bytes = c_int.to_bytes(key_bytes, byteorder="big")
-    return base64.b64encode(c_bytes).decode("ascii")
+def decrypt_password(private_key: RSAPrivateKey, ciphertext: bytes) -> str:
+    """Decrypt one RSA-OAEP SHA-256 ciphertext back to the password."""
+    raw = private_key.decrypt(ciphertext, build_oaep_padding())
+    return raw.decode(EncodingConstants.UTF8)
 
 
-def rsa_decrypt(cipher_b64: str, n: int, d: int, key_size: int) -> str:
-    """Decrypt a Base64-encoded RSA ciphertext using private key."""
-    key_bytes = key_size // 8
-    c_bytes = base64.b64decode(cipher_b64.encode("ascii"))
-    c_int = int.from_bytes(c_bytes, byteorder="big")
-    m_int = pow(c_int, d, n)
-    padded = m_int.to_bytes(key_bytes, byteorder="big")
-    msg_bytes = pkcs1_unpad(padded)
-    return msg_bytes.decode("utf-8")
-
-
-class RsaCredentialVault:
-    """Coordinates RSA key management, SQLite storage, and credential encryption/decryption."""
-
-    DIR_DATA: Final[Path] = Path("data")
-    DB_CONFIG: Final[Path] = Path("data/config.db")
-    KEY_FILE: Final[Path] = Path("data/vault_rsa.key")
-
-    @classmethod
-    def load_or_create_keypair(cls) -> RsaKeypair:
-        """Load existing RSA keypair from data/vault_rsa.key or generate a fresh keypair."""
-        cls.DIR_DATA.mkdir(parents=True, exist_ok=True)
-        if cls.KEY_FILE.is_file():
-            data = json.loads(cls.KEY_FILE.read_text(encoding="utf-8"))
-            return RsaKeypair(n=data["n"], e=data["e"], d=data["d"], key_size=data["key_size"])
-        kp = generate_rsa_keypair(1024)
-        cls.KEY_FILE.write_text(json.dumps({"n": kp.n, "e": kp.e, "d": kp.d, "key_size": kp.key_size}), encoding="utf-8")
-        return kp
-
-    @classmethod
-    def init_db(cls) -> None:
-        """Initialize SQLite database with WAL mode and PascalCase Credentials table."""
-        cls.DIR_DATA.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(cls.DB_CONFIG) as conn:
-            conn.execute(CredentialSqlType.PRAGMA_BUSY_TIMEOUT.value)
-            conn.execute(CredentialSqlType.PRAGMA_WAL.value)
-            conn.execute(CredentialSqlType.CREATE_CREDENTIALS_TABLE.value)
-            conn.commit()
-
-    @classmethod
-    def save(cls, site_role: str, site_url: str, username: str, raw_password: str) -> None:
-        """Encrypt password using RSA public key and upsert record into SQLite."""
-        cls.init_db()
-        kp = cls.load_or_create_keypair()
-        enc_pw = rsa_encrypt(raw_password, kp.n, kp.e, kp.key_size)
-        fingerprint = str(kp.n)[:16]
-        now_iso = datetime.now().isoformat()
-        with sqlite3.connect(cls.DB_CONFIG) as conn:
-            conn.execute(
-                CredentialSqlType.UPSERT_CREDENTIAL.value,
-                (site_role, site_url, username, enc_pw, fingerprint, now_iso, now_iso),
-            )
-            conn.commit()
-        print(f"🔒 Credentials for [{site_role}] encrypted via RSA and stored in data/config.db.")
-
-    @classmethod
-    def get(cls, site_role: str) -> Optional[Tuple[str, str, str]]:
-        """Retrieve record from SQLite, decrypt ciphertext using RSA private key, and return plaintext."""
-        cls.init_db()
-        kp = cls.load_or_create_keypair()
-        with sqlite3.connect(cls.DB_CONFIG) as conn:
-            cursor = conn.cursor()
-            cursor.execute(CredentialSqlType.SELECT_BY_ROLE.value, (site_role,))
-            row = cursor.fetchone()
-        if not row:
-            return None
-        site_url, username, enc_pw = row
-        raw_pw = rsa_decrypt(enc_pw, kp.n, kp.d, kp.key_size)
-        return site_url, username, raw_pw
-
-    @classmethod
-    def has(cls, site_role: str) -> bool:
-        """Check if valid credentials exist for the specified site role."""
-        cls.init_db()
-        with sqlite3.connect(cls.DB_CONFIG) as conn:
-            cursor = conn.cursor()
-            cursor.execute("SELECT 1 FROM Credentials WHERE SiteRole = ? LIMIT 1", (site_role,))
-            return cursor.fetchone() is not None
+def init_credentials_db() -> None:
+    """Initialize the Credentials table in credentials.db."""
+    if assert_gitignore_protects_secrets() is False:
+        raise RuntimeError(f"Refusing to create {VaultConstants.DB_FILE}: .gitignore does not protect secrets.")
+    with sqlite3.connect(VaultConstants.DB_FILE) as conn:
+        conn.execute(CredentialSqlType.PRAGMA_BUSY_TIMEOUT.value)
+        conn.execute(CredentialSqlType.CREATE_CREDENTIALS_TABLE.value)
+        conn.commit()
 
 
 def save_credentials(site_role: str, site_url: str, username: str, raw_password: str) -> None:
-    """Convenience functional wrapper for saving credentials."""
-    RsaCredentialVault.save(site_role, site_url, username, raw_password)
+    """Save or update RSA-encrypted credentials in credentials.db."""
+    init_credentials_db()
+    _, public_key = load_or_create_keypair()
+    enc_pw = encrypt_password(public_key, raw_password)
+    now_iso = datetime.now().isoformat()
+    with sqlite3.connect(VaultConstants.DB_FILE) as conn:
+        conn.execute(
+            CredentialSqlType.UPSERT_CREDENTIAL.value,
+            (site_role, site_url, username, enc_pw, now_iso, now_iso),
+        )
+        conn.commit()
+    print(f"🔒 Credentials for [{site_role}] saved securely to {VaultConstants.DB_FILE} (RSA-OAEP SHA-256).")
 
 
 def load_credentials(site_role: str) -> Optional[Tuple[str, str, str]]:
-    """Convenience functional wrapper for retrieving decrypted credentials."""
-    return RsaCredentialVault.get(site_role)
+    """Load credentials from credentials.db, decrypting the RSA ciphertext."""
+    init_credentials_db()
+    private_key, _ = load_or_create_keypair()
+    with sqlite3.connect(VaultConstants.DB_FILE) as conn:
+        cursor = conn.cursor()
+        cursor.execute(CredentialSqlType.SELECT_BY_ROLE.value, (site_role,))
+        row = cursor.fetchone()
+    if not row:
+        return None
+    site_url, username, enc_pw = row
+    raw_pw = decrypt_password(private_key, enc_pw)
+    return site_url, username, raw_pw
 ```
 
 ### 4.3 Filesystem Before & After Page Snapshot Engine (`scripts/fs_backup.py`)
@@ -962,7 +898,7 @@ def save_css_to_fs(filename: str, css_content: str) -> Path:
 """
 visual_diff.py — Automated Headless Screenshot Comparison Engine.
 Compares original and target web screenshots pixel-by-pixel using Pillow.
-Calculates percentage deviation, mean squared error (MSE), and produces diff heatmaps.
+Calculates percentage deviation, mean squared error (MSE), and produces diff heatmaps. Pass requires a diff of 0.0% on every screen; 0.5% is a non-terminal intermediate milestone only, never a pass.
 """
 from __future__ import annotations
 
@@ -988,7 +924,7 @@ def compute_visual_diff(
     original_path: str,
     modified_path: str,
     output_diff_path: str,
-    tolerance_threshold_percent: float = 0.5,
+    tolerance_threshold_percent: float = 0.0,
 ) -> DiffResult:
     """Compare two images pixel-by-pixel and compute diff metrics."""
     orig_img = Image.open(original_path).convert("RGBA")
@@ -1047,7 +983,7 @@ if __name__ == "__main__":
         print("Usage: visual_diff.py <orig.png> <mod.png> <diff.png> [tolerance_pct]")
         sys.exit(1)
 
-    tol = float(sys.argv[4]) if len(sys.argv) > 4 else 0.5
+    tol = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
     res = compute_visual_diff(sys.argv[1], sys.argv[2], sys.argv[3], tol)
     print(json.dumps({
         "is_match": res.is_match,
@@ -1065,7 +1001,7 @@ if __name__ == "__main__":
 #!/usr/bin/env python3
 """
 finetune_loop.py — Iterative Screen Comparison & Fine-Tuning Manager.
-Executes 100-300 fine-tune cycles, loads/saves RSA-encrypted credentials from data/config.db,
+Executes hundreds of fine-tune cycles until diff is 0% on every screen, loads/saves RSA-encrypted credentials from credentials.db,
 prunes old screenshots to avoid Git bloat, and logs root cause analyses for memory persistence.
 """
 from __future__ import annotations
@@ -1075,7 +1011,7 @@ import json
 import os
 import shutil
 from pathlib import Path
-from rsa_credential_vault import load_credentials, save_credentials
+from credential_vault import load_credentials, save_credentials
 from fs_backup import create_page_snapshot, load_before_snapshot
 from css_saver import save_css_to_fs
 from visual_diff import compute_visual_diff
@@ -1107,16 +1043,16 @@ def record_rca_log(iteration: int, viewport: str, issue: str, root_cause: str, f
         f.write(entry)
 
 
-def run_loop(max_iterations: int = 300) -> None:
+def run_loop(max_iterations: int = 900) -> None:
     """Run iterative comparison loop across all viewports."""
-    # 1. Check or load credentials from RSA SQLite vault
+    # 1. Check or load credentials from the RSA SQLite vault
     base_creds = load_credentials("base")
     target_creds = load_credentials("elementor")
 
     if not base_creds or not target_creds:
-        print("ℹ️ Credentials not found in data/config.db. Prompt operator once.")
+        print("ℹ️ Credentials not found in credentials.db. Prompt operator once.")
     else:
-        print("✅ Loaded and decrypted credentials from RSA data/config.db vault. Reusing across loop.")
+        print("✅ Loaded credentials from credentials.db vault. Reusing across loop.")
 
     screens_path = Path("screens.json")
     if not screens_path.exists():
@@ -1131,6 +1067,7 @@ def run_loop(max_iterations: int = 300) -> None:
 
     for iteration in range(1, max_iterations + 1):
         print(f"\n🚀 Starting Iteration {iteration}/{max_iterations}...")
+        # Prune ONLY transient screenshots/ — never 05-elementor-fix/.
         prune_previous_screenshots(screenshot_dir)
 
         all_viewports_passed = True
@@ -1159,18 +1096,22 @@ def run_loop(max_iterations: int = 300) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Elementor Fine-Tune Loop Orchestrator")
-    parser.add_argument("--iterations", type=int, default=300, help="Max iterations (100-300)")
+    parser.add_argument("--iterations", type=int, default=900, help="Max iterations (hundreds until 100%; 900 is a safety cap, never a finish line)")
     args = parser.parse_args()
     run_loop(args.iterations)
 ```
 
-### 4.7 Pre-Flight REST Draft Backup Engine (`scripts/backup_draft.py`)
+### 4.7 Pre-Flight PUBLIC "-Old" Clone Backup Engine (`scripts/backup_old_clone.py`)
 
 ```python
 #!/usr/bin/env python3
 """
-backup_draft.py — Pre-Flight Draft Backup & Postmeta Preservation Engine.
-Clones target WordPress page into an immutable draft copy before any REST mutation.
+backup_old_clone.py — Pre-Flight PUBLIC "-Old" Clone Backup Engine.
+Clones the target WordPress page/post via REST API BEFORE any mutation.
+The clone is PUBLIC (status publish) and is the authoritative backup.
+The ORIGINAL is then modified in place; its slug NEVER changes.
+The v1.0.0 draft backup ("<Title> - Backup [Timestamp]", status draft)
+is SUPERSEDED and MUST NOT be created.
 """
 from __future__ import annotations
 
@@ -1179,64 +1120,144 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
+from typing import Any, Final
 import urllib.request
 import urllib.error
 
 
-def create_preflight_backup(site_url: str, page_id: int, auth_header: str) -> dict:
-    """Fetch existing page content and create draft backup clone."""
-    endpoint = f"{site_url.rstrip('/')}/wp-json/wp/v2/pages/{page_id}?context=edit"
-    req = urllib.request.Request(endpoint, headers={"Authorization": auth_header})
+class OldBackupConstants:
+    """Canonical constants for the PUBLIC -old clone backup."""
+    STATUS_PUBLISH: Final[str] = "publish"
+    SLUG_SUFFIX: Final[str] = "-old"
+    TITLE_SUFFIX: Final[str] = " - Old Backup"
+    COLLECTION_PAGES: Final[str] = "pages"
+    FIELD_SLUG: Final[str] = "slug"
+    FIELD_TITLE: Final[str] = "title"
+    FIELD_STATUS: Final[str] = "status"
+    FIELD_CONTENT: Final[str] = "content"
+    FIELD_META: Final[str] = "meta"
 
+
+def build_old_slug(original_slug: str) -> str:
+    """Return the backup slug for the given original slug."""
+    return f"{original_slug}{OldBackupConstants.SLUG_SUFFIX}"
+
+
+def build_old_title(raw_title: str) -> str:
+    """Return the backup title for the given original title."""
+    return f"{raw_title}{OldBackupConstants.TITLE_SUFFIX}"
+
+
+def fetch_page_for_backup(site_url: str, collection: str, page_id: int, auth_header: str) -> dict:
+    """Fetch the live page/post payload (context=edit) for cloning."""
+    endpoint = f"{site_url.rstrip('/')}/wp-json/wp/v2/{collection}/{page_id}?context=edit"
+    req = urllib.request.Request(endpoint, headers={"Authorization": auth_header})
     try:
         with urllib.request.urlopen(req) as resp:
-            page_data = json.loads(resp.read().decode(EncodingConstants.UTF8))
+            return json.loads(resp.read().decode(EncodingConstants.UTF8))
     except urllib.error.URLError as err:
         print(f"❌ Failed to fetch page for backup: {err}")
         sys.exit(1)
 
-    backup_title = f"{page_data.get('title', {}).get('raw', 'Page')} - Backup [{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}]"
-    backup_payload = {
-        "title": backup_title,
-        "content": page_data.get("content", {}).get("raw", ""),
-        "status": "draft",
-        "meta": page_data.get("meta", {}),
+
+def find_existing_old_clone(site_url: str, collection: str, old_slug: str, auth_header: str) -> int:
+    """Return the ID of an existing -old clone, or 0 when none exists."""
+    endpoint = f"{site_url.rstrip('/')}/wp-json/wp/v2/{collection}?slug={old_slug}&status=publish"
+    req = urllib.request.Request(endpoint, headers={"Authorization": auth_header})
+    with urllib.request.urlopen(req) as resp:
+        matches = json.loads(resp.read().decode(EncodingConstants.UTF8))
+    has_match = len(matches) > 0
+    return int(matches[0].get("id", 0)) if has_match else 0
+
+
+def build_old_clone_payload(page_data: dict, old_slug: str, old_title: str) -> dict:
+    """Build the PUBLIC clone payload from the fetched original."""
+    return {
+        OldBackupConstants.FIELD_SLUG: old_slug,
+        OldBackupConstants.FIELD_TITLE: old_title,
+        OldBackupConstants.FIELD_STATUS: OldBackupConstants.STATUS_PUBLISH,
+        OldBackupConstants.FIELD_CONTENT: page_data.get("content", {}).get("raw", ""),
+        OldBackupConstants.FIELD_META: page_data.get("meta", {}),
     }
 
-    # Persist to local backups.json ledger using GitMap data and attributes pattern
+
+def post_old_clone(site_url: str, collection: str, payload: dict, auth_header: str) -> dict:
+    """Create the PUBLIC -old clone and return its created payload."""
+    endpoint = f"{site_url.rstrip('/')}/wp-json/wp/v2/{collection}"
+    body = json.dumps(payload).encode(EncodingConstants.UTF8)
+    req = urllib.request.Request(endpoint, data=body, headers={"Authorization": auth_header, "Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return json.loads(resp.read().decode(EncodingConstants.UTF8))
+    except urllib.error.URLError as err:
+        print(f"❌ Failed to create -old clone: {err}")
+        sys.exit(1)
+
+def load_backup_history(backups_ledger: Path) -> list:
+    """Load the backups.json ledger, returning an empty list when absent."""
+    has_ledger = backups_ledger.exists()
+    if has_ledger is False:
+        return []
+    try:
+        with open(backups_ledger, "r", encoding=EncodingConstants.UTF8) as f:
+            return json.load(f)
+    except Exception:
+        return []
+
+
+def build_old_backup_record(page_id: int, clone_id: int, old_slug: str, old_title: str, page_data: dict) -> dict:
+    """Build the ledger record for the -old clone."""
+    return {
+        "timestamp": datetime.now().isoformat(),
+        "original_page_id": page_id,
+        "backup_clone_id": clone_id,
+        "backup_slug": old_slug,
+        "backup_title": old_title,
+        "elementor_data": page_data.get("meta", {}).get("_elementor_data", ""),
+    }
+
+
+def record_old_backup(page_id: int, clone_id: int, old_slug: str, old_title: str, page_data: dict) -> bool:
+    """Record the -old clone in the local backups.json ledger."""
     backups_ledger = Path("backups.json")
-    records: list[dict[str, Any]] = []
-    if backups_ledger.exists():
-        try:
-            with open(backups_ledger, "r", encoding=EncodingConstants.UTF8) as f:
-                doc = json.load(f)
-                records = doc.get("data", []) if isinstance(doc, dict) else (doc if isinstance(doc, list) else [])
-        except Exception:
-            records = []
+    history = load_backup_history(backups_ledger)
+    history.append(build_old_backup_record(page_id, clone_id, old_slug, old_title, page_data))
+    with open(backups_ledger, "w", encoding=EncodingConstants.UTF8) as f:
+        json.dump(history, f, indent=2)
+    print(f"✅ PUBLIC -old clone backup recorded in backups.json: '{old_title}'")
+    return True
 
-    records.append({
-        "id": f"backupPage{page_id}-{datetime.now().strftime('%Y%m%dT%H%M%SZ')}",
-        "type": "pageBackup",
-        "attributes": {
-            "timestamp": datetime.now().isoformat(),
-            "originalPageId": page_id,
-            "backupTitle": backup_title,
-            "elementorData": page_data.get("meta", {}).get("_elementor_data", ""),
-        },
-    })
+def create_preflight_old_backup(site_url: str, page_id: int, auth_header: str, collection: str = "pages") -> dict:
+    """Clone the page/post as a PUBLIC -old backup; return its payload."""
+    page_data = fetch_page_for_backup(site_url, collection, page_id, auth_header)
+    raw_title = page_data.get("title", {}).get("raw", "Page")
+    old_slug = build_old_slug(page_data.get("slug", ""))
+    old_title = build_old_title(raw_title)
+    clone_id = find_existing_old_clone(site_url, collection, old_slug, auth_header)
+    has_clone = clone_id > 0
+    if has_clone:
+        print(f"✅ Reusing existing -old clone (id {clone_id}): '{old_title}'")
+        return {"id": clone_id, "slug": old_slug, "title": old_title}
+    created = post_old_clone(site_url, collection, build_old_clone_payload(page_data, old_slug, old_title), auth_header)
+    record_old_backup(page_id, int(created.get("id", 0)), old_slug, old_title, page_data)
+    print(f"✅ PUBLIC -old clone backup created: '{old_title}' (slug: {old_slug})")
+    return created
 
-    with open(backups_ledger, "w", encoding=EncodingConstants.UTF8, newline="\n") as f:
-        json.dump({"data": records}, f, indent=2)
 
-    print(f"✅ Pre-flight draft backup recorded in backups.json: '{backup_title}'")
-    return backup_payload
+def main(argv: list[str]) -> bool:
+    """Run the -old clone backup from CLI arguments."""
+    has_args = len(argv) >= 4
+    if has_args is False:
+        print("Usage: backup_old_clone.py <site_url> <page_id> <auth_header> [collection]")
+        return False
+    has_collection = len(argv) > 4
+    collection = argv[4] if has_collection else OldBackupConstants.COLLECTION_PAGES
+    create_preflight_old_backup(argv[1], int(argv[2]), argv[3], collection)
+    return True
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
-        print("Usage: backup_draft.py <site_url> <page_id> <auth_header>")
-        sys.exit(1)
-    create_preflight_backup(sys.argv[1], int(sys.argv[2]), sys.argv[3])
+    sys.exit(0 if main(sys.argv) else 1)
 ```
 
 ### 4.8 Mandatory Git Ignore Configuration (`.gitignore`)
@@ -1250,18 +1271,14 @@ screenshots/
 !assets/**/*.png
 !assets/**/*.jpg
 
-# checks/: latest per-viewport triple is committed (audit trail); per-iteration sets are pruned
-!checks/**/*.png
-!checks/**/*.jpg
-checks/*/*/iteration-*/
-
 # Ephemeral diff artifacts
 diff_*.png
 temp_*.json
 
 # Credential Vault MUST NEVER be committed to Git
+credentials.db
+.keys/
 data/
-data/config.db
 *.db
 ```
 
@@ -1281,7 +1298,7 @@ if (-not (Test-Path "screens.json")) {
 }
 
 # Step 2: Run loop orchestrator
-python scripts/finetune_loop.py --iterations 300
+python scripts/finetune_loop.py --iterations 900
 ```
 
 #### `run.sh` (POSIX Bash)
@@ -1296,1296 +1313,639 @@ if [ ! -f "screens.json" ]; then
     python3 scripts/generate_screens_json.py
 fi
 
-python3 scripts/finetune_loop.py --slug home --iterations 300
+python3 scripts/finetune_loop.py --iterations 900
 ```
 
-### 4.10 Clone-Before-Modify Backup Engine (`scripts/clone_backup.py`)
+### 4.10 Comparison CSV Tracking Engine (`scripts/elementor_comparison_csv.py`)
 
-Reference implementation (also kept at `02-spec/21-app/102-elementor-prompt-enhancement/artifacts/clone-backup.py`):
+One row per page per screen in `<elementor-fix-folder>/elementor-comparison.csv` (default `05-elementor-fix/elementor-comparison.csv`). Covers the base page, the before state, the after state, and the `-old` backup; updated every iteration. `status` is `pending`, `in-progress`, `pass` (ONLY at diff 0%), `fail`, or `blocked`.
 
 ```python
 #!/usr/bin/env python3
 """
-clone_backup.py — Clone-before-modify backup for Elementor pages/posts.
-
-Implements spec 102 §3.1 (directive §1.10): before ANY mutation of a page or
-post on the Elementor site, clone it to `<slug>-old` as a draft. The `-old`
-clone is the backup and is never modified; the ORIGINAL is modified in
-place (same id, same slug, status `publish`).
-
-Flow:
-  1. GET the original by slug (context=edit).
-  2. DELETE the existing `<slug>-old` clone first when a re-run finds one.
-  3. POST the clone: title `<Title> - Old`, slug `<slug>-old`, content and
-     meta copied verbatim, status `draft`.
-  4. Record the clone in `backups.json` and append the clone row to
-     `checks/tracking.csv` (via csv_tracker).
-
-Depends on `csv_tracker.py` in the same `scripts/` directory.
+elementor_comparison_csv.py — Comparison CSV Tracking Engine.
+One row per page per screen in <elementor-fix-folder>/elementor-comparison.csv.
+Covers base, before, after, and the -old backup; updated every iteration.
 """
 from __future__ import annotations
 
-import argparse
-import base64
-import json
-import sys
-import urllib.error
-import urllib.request
-from dataclasses import dataclass
-from datetime import datetime, timezone
-from enum import Enum
-from pathlib import Path
-from typing import Any, Optional
-
-from csv_tracker import append_tracking_row, build_clone_row
-
-
-class WpConstants:
-    """WordPress REST constants (no magic strings)."""
-    REST_PREFIX: str = "wp-json/wp/v2"
-    OLD_SUFFIX: str = "-old"
-    OLD_TITLE_SUFFIX: str = " - Old"
-    STATUS_DRAFT: str = "draft"
-    CONTEXT_EDIT: str = "edit"
-    FORCE_DELETE: str = "force=true"
-    ENCODING_UTF8: str = "utf-8"
-    BACKUPS_LEDGER: str = "backups.json"
-
-
-class SnapshotStage(str, Enum):
-    """Filesystem snapshot stages."""
-    BEFORE = "before"
-    AFTER = "after"
-
-
-class PostType(str, Enum):
-    """WordPress post types handled by the clone step."""
-    PAGE = "pages"
-    POST = "posts"
-
-
-class ErrorCode(str, Enum):
-    """Typed error codes for clone-backup failures."""
-    FETCH_FAILED = "CLONE_FETCH_FAILED"
-    CREATE_FAILED = "CLONE_CREATE_FAILED"
-    DELETE_FAILED = "CLONE_DELETE_FAILED"
-    NOT_FOUND = "CLONE_NOT_FOUND"
-    INVALID_RESPONSE = "CLONE_INVALID_RESPONSE"
-
-
-@dataclass(frozen=True)
-class AppError(Exception):
-    """Typed application error envelope."""
-    code: ErrorCode
-    message: str
-
-    def __str__(self) -> str:
-        return f"[{self.code.value}] {self.message}"
-
-
-def build_auth_header(username: str, app_password: str) -> str:
-    """Build a Basic auth header from WordPress application-password credentials."""
-    token = base64.b64encode(f"{username}:{app_password}".encode(WpConstants.ENCODING_UTF8))
-    return f"Basic {token.decode(WpConstants.ENCODING_UTF8)}"
-
-
-def rest_get_json(url: str, auth_header: str) -> Any:
-    """GET a URL and return the decoded JSON body."""
-    request = urllib.request.Request(url, headers={"Authorization": auth_header})
-    try:
-        with urllib.request.urlopen(request) as response:
-            return json.loads(response.read().decode(WpConstants.ENCODING_UTF8))
-    except urllib.error.HTTPError as err:
-        raise AppError(ErrorCode.FETCH_FAILED, f"GET {url} failed: HTTP {err.code}") from err
-    except urllib.error.URLError as err:
-        raise AppError(ErrorCode.FETCH_FAILED, f"GET {url} failed: {err.reason}") from err
-
-
-def rest_post_json(url: str, auth_header: str, payload: dict) -> dict:
-    """POST a JSON payload and return the decoded JSON body."""
-    body = json.dumps(payload).encode(WpConstants.ENCODING_UTF8)
-    headers = {"Authorization": auth_header, "Content-Type": "application/json"}
-    request = urllib.request.Request(url, data=body, headers=headers, method="POST")
-    try:
-        with urllib.request.urlopen(request) as response:
-            return json.loads(response.read().decode(WpConstants.ENCODING_UTF8))
-    except urllib.error.HTTPError as err:
-        raise AppError(ErrorCode.CREATE_FAILED, f"POST {url} failed: HTTP {err.code}") from err
-    except urllib.error.URLError as err:
-        raise AppError(ErrorCode.CREATE_FAILED, f"POST {url} failed: {err.reason}") from err
-
-
-def rest_delete(url: str, auth_header: str) -> None:
-    """DELETE a URL (force delete, no trash)."""
-    request = urllib.request.Request(url, headers={"Authorization": auth_header}, method="DELETE")
-    try:
-        with urllib.request.urlopen(request) as response:
-            response.read()
-    except urllib.error.HTTPError as err:
-        raise AppError(ErrorCode.DELETE_FAILED, f"DELETE {url} failed: HTTP {err.code}") from err
-    except urllib.error.URLError as err:
-        raise AppError(ErrorCode.DELETE_FAILED, f"DELETE {url} failed: {err.reason}") from err
-
-
-def find_by_slug(site_url: str, auth_header: str, post_type: PostType, slug: str) -> Optional[dict]:
-    """Return the first post/page with the slug, or None."""
-    base = site_url.rstrip("/")
-    url = f"{base}/{WpConstants.REST_PREFIX}/{post_type.value}?slug={slug}&context={WpConstants.CONTEXT_EDIT}"
-    result = rest_get_json(url, auth_header)
-    if not isinstance(result, list):
-        raise AppError(ErrorCode.INVALID_RESPONSE, f"Expected a list from {url}")
-    return result[0] if result else None
-
-
-def fetch_original(site_url: str, auth_header: str, post_type: PostType, slug: str) -> dict:
-    """Fetch the original page/post by slug; raise when missing."""
-    original = find_by_slug(site_url, auth_header, post_type, slug)
-    if original is None:
-        raise AppError(ErrorCode.NOT_FOUND, f"No {post_type.value} with slug '{slug}'")
-    return original
-
-
-def old_slug_for(slug: str) -> str:
-    """Return the backup clone slug for a page slug."""
-    return f"{slug}{WpConstants.OLD_SUFFIX}"
-
-
-def delete_existing_old_clone(site_url: str, auth_header: str, post_type: PostType, slug: str) -> Optional[int]:
-    """Delete the existing -old clone, if any; return its id or None."""
-    old_slug = old_slug_for(slug)
-    existing = find_by_slug(site_url, auth_header, post_type, old_slug)
-    if existing is None:
-        return None
-    old_id = int(existing.get("id", 0))
-    delete_url = f"{site_url.rstrip('/')}/{WpConstants.REST_PREFIX}/{post_type.value}/{old_id}?{WpConstants.FORCE_DELETE}"
-    rest_delete(delete_url, auth_header)
-    return old_id
-
-
-def build_clone_payload(original: dict, slug: str) -> dict:
-    """Build the POST payload for the -old draft clone."""
-    title = original.get("title", {})
-    raw_title = title.get("raw", "") if isinstance(title, dict) else ""
-    content = original.get("content", {})
-    raw_content = content.get("raw", "") if isinstance(content, dict) else ""
-    return {
-        "title": f"{raw_title}{WpConstants.OLD_TITLE_SUFFIX}",
-        "slug": old_slug_for(slug),
-        "content": raw_content,
-        "status": WpConstants.STATUS_DRAFT,
-        "meta": original.get("meta", {}),
-        "template": original.get("template", ""),
-    }
-
-
-def create_old_clone(site_url: str, auth_header: str, post_type: PostType, original: dict, slug: str) -> dict:
-    """POST the -old draft clone and return the created object."""
-    payload = build_clone_payload(original, slug)
-    url = f"{site_url.rstrip('/')}/{WpConstants.REST_PREFIX}/{post_type.value}"
-    created = rest_post_json(url, auth_header, payload)
-    if not isinstance(created, dict) or "id" not in created:
-        raise AppError(ErrorCode.INVALID_RESPONSE, "Clone POST did not return an object with id")
-    return created
-
-
-def load_backups_ledger() -> list:
-    """Load backups.json records (JSON:API-style {data: [...]}) or return []."""
-    ledger = Path(WpConstants.BACKUPS_LEDGER)
-    if not ledger.exists():
-        return []
-    try:
-        doc = json.loads(ledger.read_text(encoding=WpConstants.ENCODING_UTF8))
-    except json.JSONDecodeError:
-        return []
-    if isinstance(doc, dict):
-        return doc.get("data", []) if isinstance(doc.get("data", []), list) else []
-    return doc if isinstance(doc, list) else []
-
-
-def save_backups_ledger(records: list) -> None:
-    """Write backups.json records back to disk."""
-    ledger = Path(WpConstants.BACKUPS_LEDGER)
-    with open(ledger, "w", encoding=WpConstants.ENCODING_UTF8, newline="\n") as handle:
-        json.dump({"data": records}, handle, indent=2)
-
-
-def build_old_clone_record(original: dict, created: dict, slug: str, now: datetime) -> dict:
-    """Build the backups.json record for an -old clone."""
-    return {
-        "id": f"oldClone{original.get('id')}-{now.strftime('%Y%m%dT%H%M%SZ')}",
-        "type": "oldCloneBackup",
-        "attributes": {
-            "timestamp": now.isoformat(),
-            "originalPageId": original.get("id"),
-            "originalSlug": slug,
-            "oldSlug": old_slug_for(slug),
-            "oldCloneId": created.get("id"),
-            "status": WpConstants.STATUS_DRAFT,
-        },
-    }
-
-
-def record_old_clone(original: dict, created: dict, slug: str) -> dict:
-    """Append the -old clone record to backups.json and return it."""
-    record = build_old_clone_record(original, created, slug, datetime.now(timezone.utc))
-    records = load_backups_ledger()
-    records.append(record)
-    save_backups_ledger(records)
-    return record
-
-
-def snapshot_path(site_slug: str, slug: str, page_id: int, stage: SnapshotStage) -> str:
-    """Return the filesystem snapshot path for a stage (before/after)."""
-    return f"backups/{site_slug}/{slug}-{page_id}/{stage.value}/"
-
-
-def record_clone_csv(csv_path: str, page_slug: str, base_url: str, elementor_url: str, page_type: str, old_slug: str, old_id: Any, draft_title: str, before_path: str, after_path: str) -> dict:
-    """Append the clone-event row to checks/tracking.csv."""
-    row = build_clone_row(
-        page_slug, page_slug, old_slug, base_url, elementor_url,
-        page_type, old_id, draft_title, before_path, after_path,
-    )
-    append_tracking_row(csv_path, row)
-    return row
-
-
-def build_clone_summary(original_id: int, slug: str, created: dict, deleted_id: Optional[int], record: dict, row: dict) -> dict:
-    """Build the JSON summary returned by the clone step."""
-    return {
-        "original_id": original_id,
-        "original_slug": slug,
-        "old_slug": old_slug_for(slug),
-        "old_clone_id": created.get("id"),
-        "deleted_old_id": deleted_id,
-        "backup_record_id": record.get("id"),
-        "csv_row": row,
-    }
-
-
-def clone_page_as_old(site_url: str, base_url: str, auth_header: str, post_type: PostType, slug: str, site_slug: str, csv_path: str) -> dict:
-    """Run the full clone-before-modify step and return a summary."""
-    original = fetch_original(site_url, auth_header, post_type, slug)
-    deleted_id = delete_existing_old_clone(site_url, auth_header, post_type, slug)
-    created = create_old_clone(site_url, auth_header, post_type, original, slug)
-    record = record_old_clone(original, created, slug)
-    original_id = int(original.get("id", 0))
-    before = snapshot_path(site_slug, slug, original_id, SnapshotStage.BEFORE)
-    after = snapshot_path(site_slug, slug, original_id, SnapshotStage.AFTER)
-    row = record_clone_csv(
-        csv_path, slug, base_url, str(original.get("link", site_url)),
-        post_type.value, old_slug_for(slug), created.get("id", ""),
-        "", before, after,
-    )
-    return build_clone_summary(original_id, slug, created, deleted_id, record, row)
-
-
-def build_parser() -> argparse.ArgumentParser:
-    """Build the CLI parser for clone-backup.py."""
-    parser = argparse.ArgumentParser(description="Clone a WP page/post to <slug>-old before modifying it")
-    parser.add_argument("--site-url", required=True, help="Elementor site root URL")
-    parser.add_argument("--base-url", required=True, help="Base page URL (read-only reference)")
-    parser.add_argument("--slug", required=True, help="Page/post slug to clone")
-    parser.add_argument("--type", dest="post_type", default="pages", choices=["pages", "posts"], help="Post type")
-    parser.add_argument("--username", required=True, help="WordPress username")
-    parser.add_argument("--app-password", required=True, help="WordPress application password")
-    parser.add_argument("--site-slug", default="elementor", help="Site slug for snapshot paths")
-    parser.add_argument("--csv", default="checks/tracking.csv", help="Tracking CSV path")
-    return parser
-
-
-def main(argv: Optional[list[str]] = None) -> int:
-    """CLI entry point: clone a page/post to <slug>-old."""
-    args = build_parser().parse_args(argv)
-    auth_header = build_auth_header(args.username, args.app_password)
-    post_type = PostType(args.post_type)
-    try:
-        summary = clone_page_as_old(
-            args.site_url, args.base_url, auth_header, post_type,
-            args.slug, args.site_slug, args.csv,
-        )
-    except AppError as err:
-        print(str(err), file=sys.stderr)
-        return 1
-    print(json.dumps(summary, indent=2))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
-```
-
-Contract — `scripts/clone_backup.py` clones a WordPress page or post as the `<slug>-old` backup before any mutation:
-- Inputs: Elementor site URL, auth header, page/post id or slug, endpoint family (`pages` or `posts`).
-- `GET /wp-json/wp/v2/pages|posts/<id>?context=edit` and read the full payload (`title`, `content`, `slug`, `status`, `template`, `meta._elementor_data`, postmeta).
-- If a page/post with slug `<slug>-old` already exists, delete it first, then recreate it from the current pre-modify state.
-- `POST /wp-json/wp/v2/pages|posts` with `title: "<Title> - Old"`, `slug: "<slug>-old"`, verbatim `content` + `meta._elementor_data`, `status: "draft"`.
-- Records the clone id and slug in `checks/tracking.csv` (via `scripts/csv_tracker.py`) and in `backups.json` before returning.
-- Revert path: copy the `-old` clone content back over the original in place (same id, same slug); `scripts/revert_page.py` treats the `-old` clone as its first revert source, ahead of the filesystem `before/` snapshot and the timestamped draft backup.
-- The `-old` clone is never modified after creation and never published.
-
-### 4.11 CSV Tracking Engine (`scripts/csv_tracker.py`)
-
-Reference implementation (also kept at `02-spec/21-app/102-elementor-prompt-enhancement/artifacts/csv-tracker.py`):
-
-```python
-#!/usr/bin/env python3
-"""
-csv_tracker.py — Append-only tracking CSV writer for Elementor fine-tuning.
-
-Implements spec 102 §3.3: one row per (page, viewport, iteration) in
-`checks/tracking.csv`, plus one clone row per backup event (viewport
-`clone`, iteration `0`). The file is never rewritten, only appended; it is
-committed to Git as the audit trail. Schema: see `tracking-schema.md`.
-"""
-from __future__ import annotations
-
-import argparse
 import csv
-import json
-import sys
-from datetime import datetime, timezone
-from enum import Enum
 from pathlib import Path
-from typing import Any, Optional
+from typing import Final
 
 
-class TrackingConstants:
-    """Tracking CSV constants (no magic strings)."""
-    DEFAULT_CSV_PATH: str = "checks/tracking.csv"
-    ENCODING_UTF8: str = "utf-8"
-    NEWLINE: str = ""
-    CLONE_VIEWPORT: str = "clone"
-    CLONE_ITERATION: int = 0
-    TIMESTAMP_FORMAT: str = "%Y-%m-%dT%H:%M:%SZ"
+class EncodingConstants:
+    """Standard character encoding format constants."""
+    UTF8: Final[str] = "utf-8"
 
 
-TRACKING_COLUMNS: tuple[str, ...] = (
-    "timestamp", "page_slug", "elementor_slug", "old_slug", "base_url",
-    "elementor_url", "page_type", "viewport", "iteration", "diff_percent",
-    "status", "backup_old_id", "backup_draft_title", "before_path",
-    "after_path", "screenshot_base", "screenshot_elementor",
-    "screenshot_diff", "notes",
-)
+class ComparisonCsvConstants:
+    """Canonical CSV file, column, and status constants."""
+    FILE_NAME: Final[str] = "elementor-comparison.csv"
+    FOLDER_DEFAULT: Final[str] = "05-elementor-fix"
+    COLUMNS: Final[tuple[str, ...]] = (
+        "base_slug", "elementor_slug", "backup_slug", "page_title",
+        "page_type", "screen", "base_url", "elementor_url",
+        "base_screenshot", "elementor_screenshot", "after_screenshot",
+        "diff_score_pct", "status", "issue", "notes",
+    )
+    STATUS_PENDING: Final[str] = "pending"
+    STATUS_IN_PROGRESS: Final[str] = "in-progress"
+    STATUS_PASS: Final[str] = "pass"
+    STATUS_FAIL: Final[str] = "fail"
+    STATUS_BLOCKED: Final[str] = "blocked"
 
 
-class PageType(str, Enum):
-    """WordPress content types tracked in the CSV."""
-    PAGE = "page"
-    POST = "post"
+def get_csv_path(fix_folder: str) -> Path:
+    """Return the comparison CSV path inside the fix folder."""
+    folder = Path(fix_folder or ComparisonCsvConstants.FOLDER_DEFAULT)
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / ComparisonCsvConstants.FILE_NAME
 
 
-class TrackingStatus(str, Enum):
-    """Row status values (spec 102 §3.3)."""
-    BACKUP_CREATED = "backup_created"
-    IN_PROGRESS = "in_progress"
-    PASS = "pass"
-    FAIL = "fail"
-    REVERTED = "reverted"
-
-
-def utc_now_iso() -> str:
-    """Return the current UTC timestamp in ISO 8601 Zulu form."""
-    return datetime.now(timezone.utc).strftime(TrackingConstants.TIMESTAMP_FORMAT)
-
-
-def ensure_header(csv_path: str) -> None:
-    """Create the CSV with its frozen header when missing or empty."""
-    path = Path(csv_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if path.exists() and path.stat().st_size > 0:
-        return
-    with open(path, "w", encoding=TrackingConstants.ENCODING_UTF8, newline=TrackingConstants.NEWLINE) as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(TRACKING_COLUMNS))
+def ensure_csv_header(csv_path: Path) -> bool:
+    """Create the CSV with its header row when the file is missing."""
+    has_csv = csv_path.exists()
+    if has_csv:
+        return True
+    with open(csv_path, "w", encoding=EncodingConstants.UTF8, newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(ComparisonCsvConstants.COLUMNS))
         writer.writeheader()
+    return True
 
 
-def append_tracking_row(csv_path: str, row: dict[str, Any]) -> dict[str, Any]:
-    """Append one row (never rewrite); unknown keys are dropped."""
-    ensure_header(csv_path)
-    clean = {column: row.get(column, "") for column in TRACKING_COLUMNS}
-    with open(csv_path, "a", encoding=TrackingConstants.ENCODING_UTF8, newline=TrackingConstants.NEWLINE) as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(TRACKING_COLUMNS))
-        writer.writerow(clean)
-    return clean
+def is_same_page_screen(left: dict[str, str], right: dict[str, str]) -> bool:
+    """Check whether two rows cover the same page on the same screen."""
+    has_same_slug = left.get("elementor_slug") == right.get("elementor_slug")
+    has_same_screen = left.get("screen") == right.get("screen")
+    return has_same_slug and has_same_screen
 
 
-def identity_columns(page_slug: str, elementor_slug: str, old_slug: str, base_url: str, elementor_url: str, page_type: str) -> dict[str, Any]:
-    """Return the six identity columns of a tracking row."""
-    return {
-        "page_slug": page_slug,
-        "elementor_slug": elementor_slug,
-        "old_slug": old_slug,
-        "base_url": base_url,
-        "elementor_url": elementor_url,
-        "page_type": page_type,
-    }
-
-
-def build_row(identity: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
-    """Merge identity columns, blank event columns, and overrides."""
-    row = {column: "" for column in TRACKING_COLUMNS}
-    row["timestamp"] = utc_now_iso()
-    row.update(identity)
-    row.update(overrides)
-    return row
-
-
-def build_clone_row(page_slug: str, elementor_slug: str, old_slug: str, base_url: str, elementor_url: str, page_type: str, backup_old_id: Any, backup_draft_title: str, before_path: str, after_path: str) -> dict[str, Any]:
-    """Build the clone-event row (viewport 'clone', iteration 0)."""
-    identity = identity_columns(page_slug, elementor_slug, old_slug, base_url, elementor_url, page_type)
-    overrides = {
-        "viewport": TrackingConstants.CLONE_VIEWPORT,
-        "iteration": TrackingConstants.CLONE_ITERATION,
-        "status": TrackingStatus.BACKUP_CREATED.value,
-        "backup_old_id": backup_old_id,
-        "backup_draft_title": backup_draft_title,
-        "before_path": before_path,
-        "after_path": after_path,
-    }
-    return build_row(identity, overrides)
-
-
-def build_iteration_row(page_slug: str, elementor_slug: str, old_slug: str, base_url: str, elementor_url: str, page_type: str, viewport: str, iteration: int, diff_percent: float, status: str, backup_old_id: Any, screenshot_base: str, screenshot_elementor: str, screenshot_diff: str, before_path: str = "", after_path: str = "", backup_draft_title: str = "", notes: str = "") -> dict[str, Any]:
-    """Build one per-(page, viewport, iteration) tracking row."""
-    identity = identity_columns(page_slug, elementor_slug, old_slug, base_url, elementor_url, page_type)
-    event = {
-        "viewport": viewport,
-        "iteration": iteration,
-        "diff_percent": f"{diff_percent:.2f}",
-        "status": status,
-        "backup_old_id": backup_old_id,
-        "screenshot_base": screenshot_base,
-        "screenshot_elementor": screenshot_elementor,
-        "screenshot_diff": screenshot_diff,
-        "notes": notes,
-    }
-    paths = {"backup_draft_title": backup_draft_title, "before_path": before_path, "after_path": after_path}
-    return build_row(identity, {**event, **paths})
-
-
-def read_rows(csv_path: str) -> list[dict[str, str]]:
-    """Read all tracking rows; return [] when the file is missing."""
-    path = Path(csv_path)
-    if not path.exists():
-        return []
-    with open(path, "r", encoding=TrackingConstants.ENCODING_UTF8, newline=TrackingConstants.NEWLINE) as handle:
+def read_csv_rows(csv_path: Path) -> list[dict[str, str]]:
+    """Read all tracked rows from the comparison CSV."""
+    with open(csv_path, "r", encoding=EncodingConstants.UTF8, newline="") as handle:
         return list(csv.DictReader(handle))
 
 
-def latest_rows(rows: list[dict[str, str]]) -> dict[tuple[str, str], dict[str, str]]:
-    """Return the highest-iteration row per (page_slug, viewport)."""
-    latest: dict[tuple[str, str], dict[str, str]] = {}
-    for row in rows:
-        key = (row.get("page_slug", ""), row.get("viewport", ""))
-        current = latest.get(key)
-        if current is None or int(row.get("iteration", 0) or 0) > int(current.get("iteration", 0) or 0):
-            latest[key] = row
-    return latest
+def write_csv_rows(csv_path: Path, rows: list[dict[str, str]]) -> bool:
+    """Rewrite the comparison CSV with the given rows."""
+    with open(csv_path, "w", encoding=EncodingConstants.UTF8, newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(ComparisonCsvConstants.COLUMNS))
+        writer.writeheader()
+        writer.writerows(rows)
+    return True
 
 
-def build_parser() -> argparse.ArgumentParser:
-    """Build the CLI parser for csv-tracker.py."""
-    parser = argparse.ArgumentParser(description="Append-only Elementor tracking CSV writer")
-    parser.add_argument("--csv", default=TrackingConstants.DEFAULT_CSV_PATH, help="Tracking CSV path")
-    parser.add_argument("--row-json", required=True, help="Row fields as a JSON object")
-    return parser
-
-
-def main(argv: Optional[list[str]] = None) -> int:
-    """CLI entry point: append one JSON row to the tracking CSV."""
-    args = build_parser().parse_args(argv)
-    row = json.loads(args.row_json)
-    appended = append_tracking_row(args.csv, row)
-    print(json.dumps(appended, indent=2))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+def upsert_csv_row(csv_path: Path, row: dict[str, str]) -> bool:
+    """Insert or replace the row for one page on one screen."""
+    ensure_csv_header(csv_path)
+    rows = read_csv_rows(csv_path)
+    kept = [kept_row for kept_row in rows if is_same_page_screen(kept_row, row) is False]
+    kept.append(row)
+    write_csv_rows(csv_path, kept)
+    return True
 ```
 
-Contract — `scripts/csv_tracker.py` maintains the append-only audit trail at `checks/tracking.csv`:
-- One row per (page, viewport, iteration), appended after every iteration; the file is never rewritten, only appended.
-- Columns (19, in order): `timestamp, page_slug, elementor_slug, old_slug, base_url, elementor_url, page_type, viewport, iteration, diff_percent, status, backup_old_id, backup_draft_title, before_path, after_path, screenshot_base, screenshot_elementor, screenshot_diff, notes`.
-- `page_slug` is the working (original) slug; `elementor_slug` is the same slug on the Elementor site; `old_slug` is `<slug>-old`.
-- `screenshot_base`, `screenshot_elementor`, `screenshot_diff` are paths under `checks/<page-slug>/<viewport-id>/`.
-- `status` is the working page status asserted after the mutation (`publish` expected; any other value is a failure to fix before the next iteration).
-- The CSV is committed to Git. `scripts/report_builder.py` reads it as the single source of truth for `checks/report.html`.
+### 4.11 Checking Folder & Summary Viewer Setup (`scripts/elementor_checking_folder.py`)
 
-### 4.12 HTML Summary Report Builder (`scripts/report_builder.py`) and Report Template (`checks/report.html`)
-
-Reference implementation (also kept at `02-spec/21-app/102-elementor-prompt-enhancement/artifacts/report-builder.py`):
+Creates `<fix-folder>/<page-slug>/<screen>/` holding `base.png`, `elementor-before.png`, and `elementor-after.png`, and copies the viewer template at `01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html` into the fix folder as `comparison-viewer.html`.
 
 ```python
 #!/usr/bin/env python3
 """
-report_builder.py — Build checks/report.html from checks/tracking.csv.
-
-Implements spec 102 §3.5: reads the tracking rows and the
-`checks/<slug>/<viewport>/` images, injects a JSON snapshot into the
-`comparison-report.html` template, and writes `checks/report.html`.
-The report opens locally with no server and no external dependencies.
-Regenerate after every iteration and at task end.
+elementor_checking_folder.py — Checking Folder & Summary Viewer Setup.
+Creates <fix-folder>/<page-slug>/<screen>/ and copies the viewer template.
 """
 from __future__ import annotations
 
-import argparse
-import json
-import sys
-from datetime import datetime, timezone
+import shutil
 from pathlib import Path
-from typing import Any, Optional
-
-from csv_tracker import TrackingConstants, latest_rows, read_rows
+from typing import Final
 
 
-class ReportConstants:
-    """Report builder constants (no magic strings)."""
-    CHECKS_DIR: str = "checks"
-    REPORT_FILE: str = "report.html"
-    TEMPLATE_FILE: str = "comparison-report.html"
-    TRACKING_CSV: str = "checks/tracking.csv"
-    SCREENS_FILE: str = "screens.json"
-    SNAPSHOT_TOKEN: str = "{{TRACKING_SNAPSHOT_JSON}}"
-    GENERATED_AT_TOKEN: str = "{{GENERATED_AT}}"
-    BASE_IMAGE: str = "base.png"
-    ELEMENTOR_IMAGE: str = "elementor.png"
-    DIFF_IMAGE: str = "diff.png"
-    ENCODING_UTF8: str = "utf-8"
-    TIMESTAMP_FORMAT: str = "%Y-%m-%dT%H:%M:%SZ"
+class CheckingFolderConstants:
+    """Canonical checking-folder and viewer constants."""
+    FOLDER_DEFAULT: Final[str] = "05-elementor-fix"
+    VIEWER_TEMPLATE: Final[str] = "01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html"
+    VIEWER_FILE: Final[str] = "comparison-viewer.html"
+    BASE_IMAGE: Final[str] = "base.png"
+    BEFORE_IMAGE: Final[str] = "elementor-before.png"
+    AFTER_IMAGE: Final[str] = "elementor-after.png"
 
 
-def load_screens() -> dict[str, dict[str, Any]]:
-    """Load screens.json viewports keyed by id; return {} when missing."""
-    path = Path(ReportConstants.SCREENS_FILE)
-    if not path.exists():
-        return {}
-    try:
-        doc = json.loads(path.read_text(encoding=ReportConstants.ENCODING_UTF8))
-    except json.JSONDecodeError:
-        return {}
-    viewports = doc.get("data", {}).get("attributes", {}).get("viewports", [])
-    return {vp.get("id", ""): vp for vp in viewports if isinstance(vp, dict)}
+def get_checking_dir(fix_folder: str, page_slug: str, screen: str) -> Path:
+    """Return the checking directory for one page on one screen."""
+    folder = Path(fix_folder or CheckingFolderConstants.FOLDER_DEFAULT)
+    target_dir = folder / page_slug / screen
+    target_dir.mkdir(parents=True, exist_ok=True)
+    return target_dir
 
 
-def viewport_dimensions(viewport: dict) -> Optional[str]:
-    """Return 'WxH' for a screens.json viewport, or None."""
-    attrs = viewport.get("attributes", {})
-    width = attrs.get("width")
-    height = attrs.get("height")
-    if width is None or height is None:
-        return None
-    return f"{width}x{height}"
-
-
-def image_rel_path(checks_dir: Path, slug: str, viewport: str, name: str) -> str:
-    """Return the relative image path, or '' when the file is missing."""
-    candidate = checks_dir / slug / viewport / name
-    if not candidate.exists():
-        return ""
-    return f"{slug}/{viewport}/{name}"
-
-
-def viewport_snapshot(checks_dir: Path, slug: str, viewport: str, row: dict, screens: dict) -> dict:
-    """Build one viewport entry for the report JSON snapshot."""
-    screen = screens.get(viewport, {})
-    return {
-        "viewport": viewport,
-        "name": screen.get("attributes", {}).get("name", viewport),
-        "dimensions": viewport_dimensions(screen),
-        "iteration": int(row.get("iteration", 0) or 0),
-        "diff_percent": row.get("diff_percent", ""),
-        "status": row.get("status", ""),
-        "base_image": image_rel_path(checks_dir, slug, viewport, ReportConstants.BASE_IMAGE),
-        "elementor_image": image_rel_path(checks_dir, slug, viewport, ReportConstants.ELEMENTOR_IMAGE),
-        "diff_image": image_rel_path(checks_dir, slug, viewport, ReportConstants.DIFF_IMAGE),
-    }
-
-
-def page_viewports(rows: list[dict[str, str]], checks_dir: Path, screens: dict, slug: str) -> list[dict]:
-    """Return the latest viewport snapshots for one page."""
-    latest = latest_rows(rows)
-    viewports = []
-    for (row_slug, viewport), row in latest.items():
-        if row_slug != slug or viewport == TrackingConstants.CLONE_VIEWPORT:
-            continue
-        viewports.append(viewport_snapshot(checks_dir, slug, viewport, row, screens))
-    return sorted(viewports, key=lambda vp: vp["viewport"])
-
-
-def page_snapshot(slug: str, rows: list[dict[str, str]], checks_dir: Path, screens: dict) -> dict:
-    """Build one page entry for the report JSON snapshot."""
-    first = rows[0]
-    return {
-        "page_slug": slug,
-        "elementor_slug": first.get("elementor_slug", slug),
-        "old_slug": first.get("old_slug", ""),
-        "base_url": first.get("base_url", ""),
-        "elementor_url": first.get("elementor_url", ""),
-        "page_type": first.get("page_type", ""),
-        "backup_old_id": first.get("backup_old_id", ""),
-        "viewports": page_viewports(rows, checks_dir, screens, slug),
-    }
-
-
-def group_rows_by_page(rows: list[dict[str, str]]) -> dict[str, list[dict[str, str]]]:
-    """Group tracking rows by page_slug, preserving first-seen order."""
-    grouped: dict[str, list[dict[str, str]]] = {}
-    for row in rows:
-        grouped.setdefault(row.get("page_slug", ""), []).append(row)
-    return grouped
-
-
-def build_snapshot(csv_path: str, checks_dir: Path) -> dict:
-    """Build the full report JSON snapshot from tracking.csv + checks/."""
-    rows = read_rows(csv_path)
-    screens = load_screens()
-    grouped = group_rows_by_page(rows)
-    pages = [page_snapshot(slug, page_rows, checks_dir, screens) for slug, page_rows in grouped.items()]
-    return {
-        "generated_at": datetime.now(timezone.utc).strftime(ReportConstants.TIMESTAMP_FORMAT),
-        "csv_path": csv_path,
-        "pages": pages,
-    }
-
-
-def render_report(template_path: Path, snapshot: dict) -> str:
-    """Inject the JSON snapshot + timestamp into the HTML template."""
-    template = template_path.read_text(encoding=ReportConstants.ENCODING_UTF8)
-    rendered = template.replace(ReportConstants.SNAPSHOT_TOKEN, json.dumps(snapshot, indent=2))
-    return rendered.replace(ReportConstants.GENERATED_AT_TOKEN, snapshot["generated_at"])
-
-
-def resolve_template(template_arg: str) -> Path:
-    """Resolve the template path (CLI value, else next to this script)."""
-    candidate = Path(template_arg)
-    if candidate.exists():
-        return candidate
-    sibling = Path(__file__).resolve().parent / template_arg
-    return sibling
-
-
-def build_report(csv_path: str, checks_dir: str, template_path: str) -> Path:
-    """Generate checks/report.html and return its path."""
-    checks = Path(checks_dir)
-    checks.mkdir(parents=True, exist_ok=True)
-    snapshot = build_snapshot(csv_path, checks)
-    output = checks / ReportConstants.REPORT_FILE
-    output.write_text(render_report(resolve_template(template_path), snapshot), encoding=ReportConstants.ENCODING_UTF8)
-    return output
-
-
-def build_parser() -> argparse.ArgumentParser:
-    """Build the CLI parser for report-builder.py."""
-    parser = argparse.ArgumentParser(description="Build checks/report.html from checks/tracking.csv")
-    parser.add_argument("--csv", default=ReportConstants.TRACKING_CSV, help="Tracking CSV path")
-    parser.add_argument("--checks-dir", default=ReportConstants.CHECKS_DIR, help="Checks folder")
-    parser.add_argument("--template", default=ReportConstants.TEMPLATE_FILE, help="HTML template path")
-    return parser
-
-
-def main(argv: Optional[list[str]] = None) -> int:
-    """CLI entry point: build the HTML comparison report."""
-    args = build_parser().parse_args(argv)
-    output = build_report(args.csv, args.checks_dir, args.template)
-    print(f"Report written to: {output}")
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+def copy_summary_viewer(fix_folder: str) -> Path:
+    """Copy the viewer template into the fix folder as comparison-viewer.html."""
+    folder = Path(fix_folder or CheckingFolderConstants.FOLDER_DEFAULT)
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / CheckingFolderConstants.VIEWER_FILE
+    shutil.copyfile(Path(CheckingFolderConstants.VIEWER_TEMPLATE), target)
+    return target
 ```
 
-Contract — `scripts/report_builder.py` regenerates `checks/report.html` from `checks/tracking.csv` plus the images in `checks/<page-slug>/<viewport-id>/`, after every iteration and at task end:
-- Output is a single self-contained HTML file that opens locally with no server and no backend.
-- Per page: base vs Elementor screenshots side by side for every viewport, with diff %, iteration, status, and links to the base and Elementor URLs.
-- Per (page, viewport) row: an issue selector (viewport picker + free-text issue box) and a COPY button. The button builds the structured report block below and copies it with `navigator.clipboard`, falling back to a textarea selection when clipboard access is unavailable:
-  ```text
-  Elementor issue report
-  Base: <base_url> (slug: <base_slug>)
-  Elementor: <elementor_url> (slug: <elementor_slug>)
-  Screen: <viewport_id> <width>x<height>
-  Iteration: <NNN> | Diff: <x.xx>%
-  Issue: <user text>
-  ```
-- The user pastes that block back to the AI; the AI resumes from that exact (page, viewport, iteration).
-- `checks/report.html` is committed to Git.
+### 4.12 Base Computed-Style Reader (`scripts/computed_style_reader.py`)
 
-
-Reference HTML template `checks/report.html` (also kept at `02-spec/21-app/102-elementor-prompt-enhancement/artifacts/comparison-report.html`):
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elementor comparison report</title>
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c2333; background: #f4f6f9; line-height: 1.45; }
-  header { background: #16213a; color: #fff; padding: 20px 24px 16px; }
-  header h1 { margin: 0 0 6px; font-size: 22px; }
-  header p { margin: 4px 0; color: #c6d2e8; font-size: 14px; }
-  header a { color: #9ec5ff; }
-  nav#page-nav { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-  nav#page-nav a { background: #24365c; color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 20px; font-size: 13px; }
-  .filters { margin-top: 14px; display: flex; gap: 8px; align-items: center; font-size: 13px; }
-  .filters button { border: 1px solid #4a5f8a; background: transparent; color: #fff; padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; }
-  .filters button.active { background: #fff; color: #16213a; border-color: #fff; }
-  main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
-  section.page { background: #fff; border: 1px solid #d8dee9; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; }
-  section.page h2 { margin: 0 0 4px; font-size: 19px; }
-  section.page h2 .type { font-size: 12px; background: #eef2f8; border: 1px solid #d8dee9; border-radius: 4px; padding: 2px 6px; color: #52627d; vertical-align: middle; margin-left: 6px; }
-  .page-links { font-size: 13px; color: #52627d; margin: 6px 0 14px; overflow-wrap: anywhere; }
-  .page-links a { color: #1d5fd6; }
-  .page-links code { background: #eef2f8; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-  .viewport-card { border: 1px solid #d8dee9; border-radius: 8px; padding: 14px; margin-bottom: 16px; }
-  .viewport-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-  .viewport-head h3 { margin: 0; font-size: 15px; }
-  .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 20px; text-transform: uppercase; }
-  .badge.pass { background: #dcf5e3; color: #14663a; }
-  .badge.fail { background: #fde3e3; color: #9c1f1f; }
-  .badge.in_progress { background: #fff3cd; color: #7a5b00; }
-  .badge.reverted { background: #e6e8ec; color: #4b5563; }
-  .badge.backup_created { background: #dde9ff; color: #1d4fa3; }
-  .meta { font-size: 13px; color: #52627d; }
-  .images { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-  @media (max-width: 760px) { .images { grid-template-columns: 1fr; } }
-  figure { margin: 0; }
-  figure figcaption { font-size: 12px; font-weight: 700; color: #52627d; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
-  figure img { width: 100%; display: block; border: 1px solid #d8dee9; border-radius: 6px; background: #fff; }
-  .missing { border: 1px dashed #b7c1d3; border-radius: 6px; background: #f4f6f9; color: #52627d; font-size: 13px; padding: 18px 12px; text-align: center; overflow-wrap: anywhere; }
-  .issue { margin-top: 12px; border-top: 1px solid #e6eaf1; padding-top: 12px; }
-  .issue label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-  .issue select, .issue textarea { width: 100%; font: inherit; font-size: 14px; padding: 8px; border: 1px solid #b7c1d3; border-radius: 6px; background: #fff; color: inherit; }
-  .issue textarea { min-height: 64px; resize: vertical; margin-top: 8px; }
-  .issue-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-  .copy-btn { background: #1d5fd6; color: #fff; border: none; padding: 9px 18px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
-  .copy-btn:hover { background: #184eb2; }
-  .copied { font-size: 13px; color: #14663a; font-weight: 700; }
-  #empty-state { background: #fff; border: 1px solid #d8dee9; border-radius: 10px; padding: 28px 22px; text-align: center; color: #52627d; }
-  footer { text-align: center; color: #7a879c; font-size: 12px; padding: 0 16px 28px; }
-</style>
-</head>
-<body>
-<header>
-  <h1>Elementor comparison report</h1>
-  <p>Generated: <span id="generated-at">{{GENERATED_AT}}</span> &middot; Source: <code>checks/tracking.csv</code></p>
-  <p>Open this file locally (double-click). No server needed. For any viewport that looks wrong, pick the screen, describe the issue, press COPY, and paste the block back to the AI.</p>
-  <nav id="page-nav" aria-label="Pages"></nav>
-  <div class="filters" role="group" aria-label="Filter by status">
-    <span>Show:</span>
-    <button type="button" data-filter="all" class="active">All</button>
-    <button type="button" data-filter="pass">Pass</button>
-    <button type="button" data-filter="fail">Fail</button>
-  </div>
-</header>
-<main id="report"></main>
-<div id="empty-state" hidden>
-  <h2>No tracking rows yet</h2>
-  <p>This report is empty because <code>checks/tracking.csv</code> has no rows. Run the loop once (clone, capture, compare) and regenerate with <code>scripts/report_builder.py</code>.</p>
-</div>
-<footer>Elementor fine-tune loop &middot; spec 102 &middot; 100% accurate means every viewport at or below 0.5% diff.</footer>
-
-<script id="tracking-snapshot" type="application/json">{{TRACKING_SNAPSHOT_JSON}}</script>
-<script>
-(function () {
-  "use strict";
-
-  function loadSnapshot() {
-    var node = document.getElementById("tracking-snapshot");
-    if (!node) { return { pages: [] }; }
-    try {
-      var parsed = JSON.parse(node.textContent);
-      if (parsed && Array.isArray(parsed.pages)) { return parsed; }
-    } catch (err) { /* fall through to the empty snapshot */ }
-    return { pages: [] };
-  }
-
-  function el(tag, className, text) {
-    var node = document.createElement(tag);
-    if (className) { node.className = className; }
-    if (text !== undefined && text !== null) { node.textContent = text; }
-    return node;
-  }
-
-  function link(href, text) {
-    var anchor = document.createElement("a");
-    anchor.href = href;
-    anchor.target = "_blank";
-    anchor.rel = "noopener";
-    anchor.textContent = text;
-    return anchor;
-  }
-
-  function badge(status) {
-    return el("span", "badge " + status, status.replace("_", " "));
-  }
-
-  function imageFigure(label, src) {
-    var figure = document.createElement("figure");
-    figure.appendChild(el("figcaption", null, label));
-    if (!src) {
-      figure.appendChild(el("div", "missing", "Image not available yet"));
-      return figure;
-    }
-    var img = document.createElement("img");
-    img.loading = "lazy";
-    img.alt = label;
-    img.src = src;
-    img.addEventListener("error", function () {
-      var box = el("div", "missing", "Image not available: " + src);
-      img.replaceWith(box);
-    });
-    figure.appendChild(img);
-    return figure;
-  }
-
-  function buildReportBlock(page, viewport) {
-    var screen = viewport.dimensions ? viewport.viewport + " " + viewport.dimensions : viewport.viewport;
-    var issue = viewport.issueInput ? viewport.issueInput.value : "";
-    var lines = [
-      "Elementor issue report",
-      "Base: " + page.base_url + " (slug: " + page.page_slug + ")",
-      "Elementor: " + page.elementor_url + " (slug: " + page.elementor_slug + ")",
-      "Screen: " + screen,
-      "Iteration: " + viewport.iteration + " | Diff: " + viewport.diff_percent + "%",
-      "Issue: " + issue
-    ];
-    return lines.join("\n");
-  }
-
-  function copyText(text, button, note) {
-    function done() {
-      note.textContent = "Copied";
-      button.disabled = true;
-      setTimeout(function () { note.textContent = ""; button.disabled = false; }, 2500);
-    }
-    function textareaFallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); done(); }
-      catch (err) { note.textContent = "Copy failed — select the text manually"; }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, textareaFallback);
-    } else {
-      textareaFallback();
-    }
-  }
-
-  function viewportCard(page, viewport) {
-    var card = el("article", "viewport-card");
-    card.dataset.status = viewport.status || "";
-    card.dataset.viewport = viewport.viewport;
-
-    var head = el("div", "viewport-head");
-    head.appendChild(el("h3", null, viewport.name + " (" + viewport.viewport + ")"));
-    head.appendChild(badge(viewport.status || "in_progress"));
-    var dims = viewport.dimensions ? viewport.dimensions : "";
-    var metaText = "Iteration " + viewport.iteration + "  |  Diff " + viewport.diff_percent + "%" + (dims ? "  |  " + dims : "");
-    head.appendChild(el("span", "meta", metaText));
-    card.appendChild(head);
-
-    var images = el("div", "images");
-    images.appendChild(imageFigure("Base", viewport.base_image));
-    images.appendChild(imageFigure("Elementor", viewport.elementor_image));
-    images.appendChild(imageFigure("Diff", viewport.diff_image));
-    card.appendChild(images);
-
-    var issue = el("div", "issue");
-    issue.appendChild(el("label", null, "Report an issue on this screen"));
-    var select = document.createElement("select");
-    select.setAttribute("aria-label", "Screen with the issue");
-    page.viewports.forEach(function (vp) {
-      var option = document.createElement("option");
-      option.value = vp.viewport;
-      option.textContent = vp.name + " (" + vp.viewport + ")" + (vp.dimensions ? " " + vp.dimensions : "");
-      if (vp.viewport === viewport.viewport) { option.selected = true; }
-      select.appendChild(option);
-    });
-    issue.appendChild(select);
-    var textarea = document.createElement("textarea");
-    textarea.placeholder = "Describe what is wrong on this screen (for example: hero heading sits 24px too low on mobile)";
-    textarea.setAttribute("aria-label", "Issue description");
-    issue.appendChild(textarea);
-
-    var row = el("div", "issue-row");
-    var button = el("button", "copy-btn", "COPY issue report");
-    button.type = "button";
-    var note = el("span", "copied", "");
-    button.addEventListener("click", function () {
-      var chosenId = select.value;
-      var chosen = page.viewports.find(function (vp) { return vp.viewport === chosenId; }) || viewport;
-      var chosenWithIssue = {
-        viewport: chosen.viewport,
-        dimensions: chosen.dimensions,
-        iteration: chosen.iteration,
-        diff_percent: chosen.diff_percent,
-        issueInput: textarea
-      };
-      copyText(buildReportBlock(page, chosenWithIssue), button, note);
-    });
-    row.appendChild(button);
-    row.appendChild(note);
-    issue.appendChild(row);
-    card.appendChild(issue);
-    return card;
-  }
-
-  function pageSection(page) {
-    var section = el("section", "page");
-    section.id = "page-" + page.page_slug;
-    var heading = el("h2", null, page.page_slug);
-    heading.appendChild(el("span", "type", page.page_type || "page"));
-    section.appendChild(heading);
-
-    var links = el("p", "page-links");
-    links.appendChild(document.createTextNode("Base: "));
-    links.appendChild(link(page.base_url, page.base_url));
-    links.appendChild(document.createTextNode("  |  Elementor: "));
-    links.appendChild(link(page.elementor_url, page.elementor_url));
-    if (page.old_slug) {
-      links.appendChild(document.createTextNode("  |  Backup clone: "));
-      links.appendChild(el("code", null, page.old_slug));
-      if (page.backup_old_id) {
-        links.appendChild(document.createTextNode(" (id " + page.backup_old_id + ")"));
-      }
-    }
-    section.appendChild(links);
-
-    if (!page.viewports || page.viewports.length === 0) {
-      section.appendChild(el("p", "meta", "No viewport comparisons recorded yet for this page."));
-      return section;
-    }
-    page.viewports.forEach(function (viewport) {
-      section.appendChild(viewportCard(page, viewport));
-    });
-    return section;
-  }
-
-  function render(snapshot) {
-    var report = document.getElementById("report");
-    var nav = document.getElementById("page-nav");
-    var empty = document.getElementById("empty-state");
-    var generated = document.getElementById("generated-at");
-    if (snapshot.generated_at) { generated.textContent = snapshot.generated_at; }
-    if (!snapshot.pages || snapshot.pages.length === 0) {
-      empty.hidden = false;
-      return;
-    }
-    empty.hidden = true;
-    snapshot.pages.forEach(function (page) {
-      var navLink = link("#page-" + page.page_slug, page.page_slug);
-      nav.appendChild(navLink);
-      report.appendChild(pageSection(page));
-    });
-  }
-
-  function applyFilter(status) {
-    document.querySelectorAll(".filters button").forEach(function (btn) {
-      btn.classList.toggle("active", btn.dataset.filter === status);
-    });
-    document.querySelectorAll(".viewport-card").forEach(function (card) {
-      var show = status === "all" || card.dataset.status === status;
-      card.hidden = !show;
-    });
-    document.querySelectorAll("section.page").forEach(function (section) {
-      var visible = section.querySelectorAll(".viewport-card:not([hidden])").length;
-      var hasNote = section.querySelectorAll(".viewport-card").length === 0;
-      section.hidden = !hasNote && visible === 0;
-    });
-  }
-
-  document.querySelectorAll(".filters button").forEach(function (btn) {
-    btn.addEventListener("click", function () { applyFilter(btn.dataset.filter); });
-  });
-
-  render(loadSnapshot());
-})();
-</script>
-</body>
-</html>
-```
----
-
-### 4.13 Verified WordPress Backend Session Authentication Engine (`scripts/wp_session_auth.py`)
+Reads one element's browser-resolved styles from the base and Elementor pages (Playwright `getComputedStyle`), records the winning rule and the actual font file, and reports whether the Elementor element matches base. A fix counts only when the computed styles match.
 
 ```python
 #!/usr/bin/env python3
 """
-wp_session_auth.py — WordPress Backend Session Authentication & Bot-Bypass Engine.
-Authenticates against /wp-login.php using persistent requests.Session, extracts
-wpApiSettings REST nonce from /wp-admin/, and verifies administrator privileges.
+computed_style_reader.py — Base Computed-Style Reader.
+Reads the font the browser actually renders, the winning rule, and the
+technique base uses, so a fix copies base instead of guessing.
 """
 from __future__ import annotations
 
-import os
-import re
-import sys
 from dataclasses import dataclass
-from typing import Final, Optional
-import requests
+from typing import Final
 
-BROWSER_UA: Final[str] = (
-    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-)
 
-DEFAULT_HEADERS: Final[dict[str, str]] = {
-    "User-Agent": BROWSER_UA,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-}
-
-NONCE_PATTERN: Final[re.Pattern[str]] = re.compile(r'"nonce":"([a-f0-9]{10})"')
+class ComputedStyleConstants:
+    """Canonical computed-style property and script constants."""
+    FONT_FAMILY: Final[str] = "font-family"
+    FONT_WEIGHT: Final[str] = "font-weight"
+    FONT_SIZE: Final[str] = "font-size"
+    LINE_HEIGHT: Final[str] = "line-height"
+    DISPLAY: Final[str] = "display"
+    BACKGROUND_CLIP: Final[str] = "background-clip"
+    COLOR: Final[str] = "color"
+    JS_FONT_FAMILY: Final[str] = "fontFamily"
+    JS_FONT_WEIGHT: Final[str] = "fontWeight"
+    JS_FONT_SIZE: Final[str] = "fontSize"
+    JS_LINE_HEIGHT: Final[str] = "lineHeight"
+    JS_DISPLAY: Final[str] = "display"
+    JS_BACKGROUND_CLIP: Final[str] = "backgroundClip"
+    JS_COLOR: Final[str] = "color"
+    SCRIPT: Final[str] = (
+        "(selector) => {"
+        " const el = document.querySelector(selector);"
+        " if (!el) return null;"
+        " const cs = getComputedStyle(el);"
+        " return { fontFamily: cs.fontFamily, fontWeight: cs.fontWeight,"
+        " fontSize: cs.fontSize, lineHeight: cs.lineHeight,"
+        " display: cs.display, backgroundClip: cs.backgroundClip,"
+        " color: cs.color }; }"
+    )
 
 
 @dataclass(frozen=True)
-class AuthSession:
-    session: requests.Session
-    base_url: str
-    nonce: str
-    username: str
-    is_admin: bool
+class ComputedStyle:
+    """Browser-resolved styles for one element on one site."""
+    selector: str
+    font_family: str
+    font_weight: str
+    font_size: str
+    line_height: str
+    display: str
+    background_clip: str
+    color: str
+    winning_rule: str
+    font_file: str
+
+    def matches(self, other: ComputedStyle) -> bool:
+        """Return True when every computed value equals the other element's."""
+        return (
+            self.font_family == other.font_family
+            and self.font_weight == other.font_weight
+            and self.font_size == other.font_size
+            and self.line_height == other.line_height
+            and self.display == other.display
+            and self.background_clip == other.background_clip
+            and self.color == other.color
+        )
 
 
-def create_browser_session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update(DEFAULT_HEADERS)
-    return session
+def read_computed_style(page, selector: str) -> dict[str, str]:
+    """Read one element's computed styles from a live browser page."""
+    raw = page.evaluate(ComputedStyleConstants.SCRIPT, selector)
+    if raw is None:
+        raise ValueError(f"No element matches selector '{selector}'")
+    return raw
 
 
-def fetch_test_cookie(session: requests.Session, base_url: str) -> None:
-    login_url = f"{base_url.rstrip('/')}/wp-login.php"
-    session.get(login_url, timeout=30)
+def build_computed_style(selector: str, raw: dict[str, str], winning_rule: str, font_file: str) -> ComputedStyle:
+    """Build a ComputedStyle from raw browser values plus the winning rule."""
+    keys = ComputedStyleConstants
+    return ComputedStyle(
+        selector=selector,
+        font_family=raw[keys.JS_FONT_FAMILY],
+        font_weight=raw[keys.JS_FONT_WEIGHT],
+        font_size=raw[keys.JS_FONT_SIZE],
+        line_height=raw[keys.JS_LINE_HEIGHT],
+        display=raw[keys.JS_DISPLAY],
+        background_clip=raw[keys.JS_BACKGROUND_CLIP],
+        color=raw[keys.JS_COLOR],
+        winning_rule=winning_rule,
+        font_file=font_file,
+    )
 
 
-def post_login_form(session: requests.Session, base_url: str, user: str, pwd: str) -> requests.Response:
-    login_url = f"{base_url.rstrip('/')}/wp-login.php"
-    payload = {
-        "log": user,
-        "pwd": pwd,
-        "wp-submit": "Log In",
-        "redirect_to": f"{base_url.rstrip('/')}/wp-admin/",
-        "testcookie": "1",
-    }
-    return session.post(login_url, data=payload, allow_redirects=True, timeout=30)
-
-
-def extract_rest_nonce(session: requests.Session, base_url: str) -> str:
-    admin_url = f"{base_url.rstrip('/')}/wp-admin/"
-    resp = session.get(admin_url, timeout=30)
-    match = NONCE_PATTERN.search(resp.text)
-    if not match:
-        raise RuntimeError("Failed to extract wpApiSettings nonce from /wp-admin/")
-    return match.group(1)
-
-
-def verify_admin_privileges(session: requests.Session, base_url: str, nonce: str) -> bool:
-    endpoint = f"{base_url.rstrip('/')}/wp-json/wp/v2/users/me?context=edit"
-    resp = session.get(endpoint, headers={"X-WP-Nonce": nonce}, timeout=30)
-    if resp.status_code != 200:
-        return False
-    data = resp.json()
-    roles = data.get("roles", [])
-    return "administrator" in roles
-
-
-def authenticate_wordpress(base_url: str, user: str, pwd: str) -> AuthSession:
-    session = create_browser_session()
-    fetch_test_cookie(session, base_url)
-    post_login_form(session, base_url, user, pwd)
-    nonce = extract_rest_nonce(session, base_url)
-    is_admin = verify_admin_privileges(session, base_url, nonce)
-    if not is_admin:
-        raise PermissionError(f"User '{user}' does not have administrator role.")
-    print(f"✅ Backend Login Confirmed: Successfully authenticated to {base_url} as administrator.")
-    return AuthSession(session=session, base_url=base_url, nonce=nonce, username=user, is_admin=is_admin)
-
-
-if __name__ == "__main__":
-    if len(sys.argv) < 4:
-        print("Usage: wp_session_auth.py <base_url> <username> <password>")
-        sys.exit(1)
-    auth = authenticate_wordpress(sys.argv[1], sys.argv[2], sys.argv[3])
-    print(f"Nonce: {auth.nonce}, Admin: {auth.is_admin}")
+def build_rca_line(base: ComputedStyle, target: ComputedStyle) -> str:
+    """Return one RCA line: the winning rule on base vs the losing rule on target."""
+    return (
+        f"Base wins with '{base.winning_rule}' "
+        f"({base.font_family}, {base.display}); "
+        f"target loses with '{target.winning_rule}' "
+        f"({target.font_family}, {target.display})."
+    )
 ```
 
+### 4.12A Playwright Live Parity, Pseudo-Element, Timed Opacity & Hover Inspector (`scripts/playwright_inspector.py`)
 
----
-
-### 4.14 Discrepancy Logger & Progress Telemetry Engine (`scripts/discrepancy_logger.py`)
+Replaces static HTML fetching and legacy Selenium/WebDriver with **Playwright (`sync_playwright`, NEVER Selenium)** so every section is measured **after scrolling `.e-lazyloaded` into view**, across rest, hover (`::before`/`::after` + `--mx`/`--my`), inner gradient spans, and timed opacity loops:
 
 ```python
 #!/usr/bin/env python3
 """
-discrepancy_logger.py — Discrepancy Markdown Planner & Progress Telemetry Engine.
-Logs per-visit visual differences and planned Python AST/CSS remedies into
-checks/<slug>/discrepancies.md, and emits periodic 5-10 min progress telemetry.
+playwright_inspector.py — Playwright Multi-Layer Style, Hover & Timed Animation Probe.
+Scrolls incrementally for .e-lazyloaded hydration before sampling computed styles,
+pseudo-elements (::before/::after), inner gradient spans, and timed opacity cycles.
 """
 from __future__ import annotations
 
-import os
-from datetime import datetime
-from pathlib import Path
-from typing import Any, Dict, List
+import time
+from contextlib import contextmanager
+from typing import Any, Iterator
+
+JS_SCROLL_HYDRATE = """
+async () => {
+  const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+  for (let y = 0; y <= h; y += 400) {
+    window.scrollTo(0, y);
+    await new Promise(r => setTimeout(r, 140));
+  }
+  window.scrollTo(0, 0);
+  await new Promise(r => setTimeout(r, 250));
+  return { height: h, lazyLoaded: document.querySelectorAll('.e-lazyloaded').length };
+}
+"""
+
+JS_INSPECT_NODE_AND_PSEUDOS = """
+(selector) => {
+  const el = document.querySelector(selector);
+  if (!el) return null;
+  el.scrollIntoView({ behavior: 'instant', block: 'center' });
+  const cs = getComputedStyle(el);
+  const b = getComputedStyle(el, '::before');
+  const a = getComputedStyle(el, '::after');
+  const spans = [...el.querySelectorAll('span, em')].map(s => {
+    const ss = getComputedStyle(s);
+    return { text: (s.textContent || '').trim(), bgImg: ss.backgroundImage, bgClip: ss.backgroundClip || ss.webkitBackgroundClip, bgSize: ss.backgroundSize };
+  });
+  return {
+    rect: el.getBoundingClientRect().toJSON(),
+    self: { fontFamily: cs.fontFamily, fontSize: cs.fontSize, color: cs.color, opacity: cs.opacity, overflow: cs.overflow, backgroundImage: cs.backgroundImage },
+    before: { borderWidth: b.borderWidth, transform: b.transform, opacity: b.opacity, backgroundImage: b.backgroundImage },
+    after: { borderWidth: a.borderWidth, transform: a.transform, opacity: a.opacity, backgroundImage: a.backgroundImage },
+    spans
+  };
+}
+"""
 
 
-def emit_progress_telemetry(
-    page_slug: str,
-    iteration: int,
-    max_iterations: int,
-    passed_viewports: int,
-    total_viewports: int,
-    best_match_score: float,
-    active_action: str,
-) -> None:
-    """Emit concise 1-2 line status update for live monitoring."""
-    now_str = datetime.now().strftime("%H:%M:%S")
-    msg = (
-        f"[{now_str}] ⏳ Loop Progress: Page '{page_slug}' | "
-        f"Iteration {iteration}/{max_iterations} | "
-        f"{passed_viewports}/{total_viewports} viewports passed | "
-        f"Best Match: {best_match_score:.1f}% | "
-        f"Active: {active_action}"
-    )
-    print(msg, flush=True)
+@contextmanager
+def open_stealth_playwright_page(width: int = 1440, height: int = 900, is_headless: bool = True) -> Iterator[Any]:
+    """Open Chromium via Playwright with navigator.webdriver cleared for staging WAF parity."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as pw:
+        try:
+            browser = pw.chromium.launch(channel="chrome", headless=is_headless)
+        except Exception:
+            browser = pw.chromium.launch(headless=is_headless)
+        try:
+            ctx = browser.new_context(viewport={"width": width, "height": height})
+            ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            page = ctx.new_page()
+            yield page
+        finally:
+            browser.close()
 
 
-def log_discrepancy_plan(
-    page_slug: str,
-    iteration: int,
-    discrepancies: List[Dict[str, Any]],
-    planned_fixes: List[Dict[str, Any]],
-) -> Path:
-    """Write per-visit visual gaps and planned Elementor AST/CSS fixes to discrepancies.md."""
-    target_dir = Path("checks") / page_slug
-    target_dir.mkdir(parents=True, exist_ok=True)
-    comp_dir = Path("comparisons") / page_slug
-    comp_dir.mkdir(parents=True, exist_ok=True)
+def wait_and_hydrate_elementor_page(page: Any, url: str) -> dict[str, Any]:
+    """Load page via Playwright and scroll incrementally until Elementor .e-lazyloaded activates."""
+    page.goto(url, wait_until="domcontentloaded", timeout=30000)
+    page.wait_for_selector("h1, h2, section, .elementor", timeout=15000)
+    return page.evaluate(JS_SCROLL_HYDRATE)
 
-    lines = [
-        f"# Visual Discrepancy & Remediation Plan: `{page_slug}`",
-        "",
-        f"- **Page Slug:** `{page_slug}`",
-        f"- **Iteration:** `{iteration}`",
-        f"- **Generated At:** `{datetime.now().isoformat()}`",
-        "",
-        "## 1. Discrepancy Inventory per Viewport",
-    ]
 
-    for d in discrepancies:
-        lines.append(f"- **{d.get('viewport', 'Screen')}**: {d.get('description', 'Diff detected')} (Deviation: {d.get('diff_percent', 0.0):.2f}%)")
+def capture_full_page_playwright(url: str, out_png: str, width: int = 1440, height: int = 900) -> None:
+    """Hydrate page, hide sticky headers if needed, and capture full-page Playwright PNG."""
+    with open_stealth_playwright_page(width, height) as page:
+        wait_and_hydrate_elementor_page(page, url)
+        page.screenshot(path=out_png, full_page=True)
 
-    lines.extend([
-        "",
-        "## 2. Planned Remediation Actions (Python Script & CSS Changes)",
-    ])
 
-    for f in planned_fixes:
-        lines.append(f"- **Target Element:** `{f.get('element_id', 'container')}`")
-        lines.append(f"  - **Elementor AST Property:** `{f.get('property', 'setting')}` -> `{f.get('value', 'val')}`")
-        if f.get("css_rule"):
-            lines.append(f"  - **Scoped CSS Rule:** `{f.get('css_rule')}`")
-
-    lines.extend([
-        "",
-        "## 3. Elementor Modifiability Guarantee",
-        "- All planned modifications map directly to native Elementor Flexbox container controls, widget settings, or Elementor custom CSS.",
-        "- Zero raw HTML hacks outside of Elementor AST `_elementor_data`.",
-        "",
-    ])
-
-    content = "
-".join(lines)
-    for p in [target_dir / "discrepancies.md", comp_dir / "discrepancies.md"]:
-        with open(p, "w", encoding="utf-8", newline="
-") as fp:
-            fp.write(content)
-
-    print(f"📝 Discrepancy plan written to: {target_dir / 'discrepancies.md'}")
-    return target_dir / "discrepancies.md"
+def sample_timed_opacity(page: Any, row_selector: str, duration_ms: int = 10000, step_ms: int = 250) -> list[list[float]]:
+    """Sample opacity over time at 250ms cadence so timed highlights are never missed by static checks."""
+    samples: list[list[float]] = []
+    deadline = time.time() + (duration_ms / 1000.0)
+    while time.time() < deadline:
+        vals = page.evaluate("(sel) => [...document.querySelectorAll(sel)].map(n => parseFloat(getComputedStyle(n).opacity || '1'))", row_selector)
+        samples.append(vals)
+        time.sleep(step_ms / 1000.0)
+    return samples
 ```
 
+### 4.13 Four-Layer Deep Diff Engine (`scripts/deep_diff.py`)
+
+Runs the four diff layers for one page on one screen — browser pixels, live CSS, HTML structure, and JavaScript behaviour — and records every layer's finding with its root cause in the CSV `issue` / `notes` columns.
+
+```python
+#!/usr/bin/env python3
+"""
+deep_diff.py — Four-Layer Deep Diff Engine.
+Compares base vs Elementor on pixels, live CSS, HTML structure, and
+JavaScript behaviour, and records every finding with its root cause.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+from typing import Final
+
+
+class DiffLayer(str, Enum):
+    """The four diff layers, in evaluation order."""
+    PIXELS = "pixels"
+    LIVE_CSS = "live-css"
+    HTML = "html"
+    JAVASCRIPT = "javascript"
+
+
+class DeepDiffConstants:
+    """Canonical deep-diff constants."""
+    PASS_SCORE: Final[float] = 0.0
+    JS_TRIGGERS: Final[tuple[str, ...]] = ("hover", "click", "focus")
+    JS_TIMING_TOLERANCE_MS: Final[int] = 50
+
+
+@dataclass(frozen=True)
+class LayerFinding:
+    """One finding from one diff layer, with its root cause."""
+    layer: DiffLayer
+    page_slug: str
+    screen: str
+    is_match: bool
+    detail: str
+    root_cause: str
+
+    def to_issue_text(self) -> str:
+        """Return the CSV issue text for this finding."""
+        return f"[{self.layer.value}] {self.detail} Root cause: {self.root_cause}"
+
+
+def is_layer_pass(findings: list[LayerFinding], layer: DiffLayer) -> bool:
+    """Return True when every finding in one layer matches."""
+    layer_findings = [item for item in findings if item.layer == layer]
+    return all(item.is_match for item in layer_findings)
+
+
+def is_page_pass(findings: list[LayerFinding]) -> bool:
+    """Return True when all four layers pass for the page."""
+    return all(is_layer_pass(findings, layer) for layer in DiffLayer)
+
+
+def build_js_comparison(page_slug: str, screen: str, interaction: str, base_ms: int, target_ms: int) -> LayerFinding:
+    """Compare one JS interaction's timing between base and target."""
+    tolerance = DeepDiffConstants.JS_TIMING_TOLERANCE_MS
+    has_matching_timing = abs(base_ms - target_ms) <= tolerance
+    detail = f"JS '{interaction}' timing base {base_ms}ms vs target {target_ms}ms"
+    cause = "timing matches" if has_matching_timing else "timing differs"
+    return LayerFinding(
+        layer=DiffLayer.JAVASCRIPT,
+        page_slug=page_slug,
+        screen=screen,
+        is_match=has_matching_timing,
+        detail=detail,
+        root_cause=cause,
+    )
+```
+
+### 4.14 Screenshot-Capture Gate (`scripts/capture_gate.py`)
+
+Proves screenshot capture works with a real screenshot from the target site before the loop starts. Detects proxy / tunnel failure and reports the capture path that works, so the loop never iterates blind on missing or stale screenshots.
+
+```python
+#!/usr/bin/env python3
+"""
+capture_gate.py — Screenshot-Capture Gate.
+Proves a real screenshot can be captured from the target site before the
+loop starts, and reports which capture path works.
+"""
+from __future__ import annotations
+
+from enum import Enum
+from pathlib import Path
+from typing import Final
+
+
+class CapturePath(str, Enum):
+    """The capture paths the gate tries, in order."""
+    LOCAL_BROWSER = "local-browser"
+    CLOUD_BROWSER = "cloud-browser"
+    LOCAL_COPY = "local-copy"
+
+
+class CaptureGateConstants:
+    """Canonical capture-gate constants."""
+    FOLDER_DEFAULT: Final[str] = "05-elementor-fix"
+    PROOF_FILE: Final[str] = "capture-proof.png"
+    TUNNEL_ERROR: Final[str] = "ERR_TUNNEL_CONNECTION_FAILED"
+    MIN_PROOF_BYTES: Final[int] = 1024
+
+
+def is_real_screenshot(path: Path) -> bool:
+    """Return True when the proof file is a real, non-empty screenshot."""
+    if path.exists() is False:
+        return False
+    return path.stat().st_size >= CaptureGateConstants.MIN_PROOF_BYTES
+
+
+def build_proof_path(fix_folder: str, page_slug: str) -> Path:
+    """Return the proof-screenshot path for one page."""
+    folder = Path(fix_folder or CaptureGateConstants.FOLDER_DEFAULT)
+    return folder / page_slug / CaptureGateConstants.PROOF_FILE
+
+
+def is_tunnel_failure(error_text: str) -> bool:
+    """Return True when the error text names the proxy / tunnel failure."""
+    return CaptureGateConstants.TUNNEL_ERROR in error_text
+
+
+def pick_fallback_path(failed_path: CapturePath) -> CapturePath:
+    """Return the next capture path after one path fails."""
+    order = list(CapturePath)
+    failed_index = order.index(failed_path)
+    if failed_index + 1 >= len(order):
+        return failed_path
+    return order[failed_index + 1]
+
+
+def prove_playwright_capture_gate(url: str, fix_folder: str, page_slug: str) -> Path:
+    """Prove Playwright captures a real non-empty PNG from target URL before loop iteration begins."""
+    from playwright.sync_api import sync_playwright
+
+    proof_path = build_proof_path(fix_folder, page_slug)
+    proof_path.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=True)
+        try:
+            ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+            ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            page = ctx.new_page()
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            page.wait_for_selector("h1, h2, section, .elementor", timeout=15000)
+            page.screenshot(path=str(proof_path), full_page=False)
+        finally:
+            browser.close()
+    if is_real_screenshot(proof_path) is False:
+        raise RuntimeError(f"Capture gate failed: empty or missing proof screenshot at {proof_path}")
+    return proof_path
+```
+
+### 4.15 DOM Section & Layout Inspection (`scripts/html_section_query.py`)
+
+Inspect rendered HTML structure and header/section CSS classes from the base website (`GET` read-only) and cache structured JSON under `data/sections/<slug>.json`. (Named-module reference: the full module lives in the companion gist, §3A; the contract below is canonical.)
+
+```python
+#!/usr/bin/env python3
+"""
+html_section_query.py — DOM Section & Layout Inspector.
+Reads rendered HTML from the read-only base site, extracts section and
+header/menu structure with CSS classes, and caches it as JSON.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Final
+
+
+class SectionQueryConstants:
+    """Canonical section-cache constants."""
+    CACHE_DIR: Final[str] = "data/sections"
+    FILE_SUFFIX: Final[str] = ".json"
+
+
+def get_cache_path(page_slug: str) -> Path:
+    """Return the JSON cache path for one page slug."""
+    cache_dir = Path(SectionQueryConstants.CACHE_DIR)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    return cache_dir / f"{page_slug}{SectionQueryConstants.FILE_SUFFIX}"
+
+
+def build_section_record(page_slug: str, sections: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build the cache record for one inspected page."""
+    return {"page_slug": page_slug, "sections": sections}
+
+
+def save_section_cache(page_slug: str, sections: list[dict[str, Any]]) -> Path:
+    """Save the inspected section structure to the JSON cache."""
+    cache_path = get_cache_path(page_slug)
+    record = build_section_record(page_slug, sections)
+    with open(cache_path, "w", encoding=EncodingConstants.UTF8) as handle:
+        json.dump(record, handle, indent=2)
+    return cache_path
+
+
+def load_section_cache(page_slug: str) -> dict[str, Any]:
+    """Load the cached section structure for one page slug."""
+    cache_path = get_cache_path(page_slug)
+    with open(cache_path, "r", encoding=EncodingConstants.UTF8) as handle:
+        return json.load(handle)
+```
+
+### 4.16 Elementor AST Modifier & Validator (`scripts/elementor_component_modifier.py`)
+
+Patch Flexbox containers and widget settings inside `_elementor_data`, always running `validate_elementor_ast()` before posting the mutated AST and after editing. A failed AST check stops the run before any write (§1A.3).
+
+```python
+#!/usr/bin/env python3
+"""
+elementor_component_modifier.py — Elementor AST Modifier & Validator.
+Patches _elementor_data containers and widget settings, validating the
+AST before every REST post so a corrupt edit never reaches the site.
+"""
+from __future__ import annotations
+
+from typing import Any, Final
+
+
+class AstConstants:
+    """Canonical Elementor AST key constants."""
+    ELEMENTS: Final[str] = "elements"
+    SETTINGS: Final[str] = "settings"
+    WIDGET_TYPE: Final[str] = "widgetType"
+
+
+def is_valid_element(node: Any) -> bool:
+    """Return True when one AST node has the required shape."""
+    has_dict = isinstance(node, dict)
+    if has_dict is False:
+        return False
+    has_elements = AstConstants.ELEMENTS in node
+    has_settings = AstConstants.SETTINGS in node
+    return has_elements and has_settings
+
+
+def validate_elementor_ast(ast: Any) -> bool:
+    """Return True only when every node in the AST has the required shape."""
+    has_list = isinstance(ast, list)
+    if has_list is False:
+        return False
+    return all(is_valid_element(node) for node in ast)
+
+
+def apply_ast_patch_safely(ast: list[dict[str, Any]], patch: dict[str, Any]) -> list[dict[str, Any]]:
+    """Apply one patch to the AST only when the result still validates."""
+    has_valid_input = validate_elementor_ast(ast)
+    if has_valid_input is False:
+        raise ValueError("Refusing to patch: input AST failed validation.")
+    patched = [dict(node, **patch) for node in ast]
+    has_valid_output = validate_elementor_ast(patched)
+    if has_valid_output is False:
+        raise ValueError("Refusing to post: patched AST failed validation.")
+    return patched
+```
 
 ---
 
-### 4.15 Page CSS Manager Engine (`scripts/page_css_manager.py`)
+### 4.17 Production Field-Tested Elementor RCAs, Decision Rules & Winning Examples
 
-Standalone Python utility to generate scoped, page-specific CSS rules without `!important`.
+> Synthesized from real 51+ page Elementor parity passes (`99%–99.4%+` pixel & interactive match) so any AI agent diagnoses the true root cause in 1 pass instead of guessing blindly.
 
-```python
-"""Page CSS Manager — Page-class specificity targeting with zero !important."""
-from __future__ import annotations
+#### A. Decision Framework (Follow in Strict Order Before Writing Backend Edits)
 
-import re
-from typing import Mapping
+1. **Decision 1 — Prototype in Live Playwright DOM First, Commit Second:** Never edit `_elementor_data` or global Code Snippets blindly on guesses. Attach semantic section/component classes (`.sec-hero`, `.card-award`), inject a temporary `<style id="live-prototype">` tag inside Playwright, prove computed styles + bounding boxes + hover transforms + scroll animations match Base, log every edit to `reports/mutation_stacks/`, and **only then** persist classes (`css_classes` for containers, `_css_classes` for widgets) and CSS to the snippet/backend.
+2. **Decision 2 — Always Scroll & Wait for `.e-lazyloaded` Before Measuring (`RCA-18`):** Elementor enforces `.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded) * { background-image: none !important }`. Any gradient or background read BEFORE scrolling the container into view falsely reads `"none"` even after a valid CSS fix is deployed. Always run `JS_SCROLL_HYDRATE` in Playwright first.
+3. **Decision 3 — Sample the Exact DOM Node & CSS Property Where the Effect Lives (`RCA-17`, `RCA-1`, `RCA-69-01`):**
+   - Heading gradients live on **inner `<span>` / `<em>` nodes** (`backgroundImage`, `backgroundClip`), never on `getComputedStyle(h2).color`. Select spans by text content, never index `[0]` (an outer wrapper span paints behind an inner `<em>` overhang if `:has(> em)` skips the wrapper — `RCA-20`).
+   - Timed highlights/shimmers live on **`opacity` + `::before`/`::after` + inset-0 overlay layers**, not static `li.backgroundColor` (`RCA-1`). Sample over `>= 10s` at `250ms` + a 4s hover phase to test pause-on-hover.
+   - Footer/section borders often live on the **first full-width inner `.e-con`** rather than `<footer class="...">` itself (`RCA-69-01`). Pixel-check the edge row before stacking a duplicate border.
+   - If Base appears wrong vs canonical React/HTML source on 1 legacy page (`RCA-69-02`), NEVER push a breaking change across 80 healthy pages to match 1 stale base page — document as `base-stale`.
 
+#### B. Concrete Root Causes, Failed Guesses & Winning Elementor Fixes
 
-class PageCssManager:
-    """Constructs and validates scoped CSS rules targeting WordPress body classes."""
+| Defect Pattern | Why First Fixes Failed (Root Cause) | Winning Fix Example |
+| :--- | :--- | :--- |
+| **Invisible `1px` / `2px` Card Border Sweeps** (`card-hover`) | Elementor `.e-con::before` inherits `border: 1px solid #e2e8f0` with `box-sizing: border-box`; a `1px` top border on all sides consumes 100% of the box, leaving `0px` for `background: linear-gradient(...)`. | Explicitly reset `border: 0 !important; outline: 0 !important; box-shadow: none !important; margin: 0 !important;` on `.e-con::before`, keeping `isolation: isolate` on card & `z-index: 2` on `.e-con > .e-con-inner`. |
+| **Broken Gradient Heading Shimmer** (`RCA-17`, `#23`, `#37`) | (1) Global styles `.elementor-heading-title span { background: linear-gradient(135deg,...)!important }` override `<span>`; (2) `background:` shorthand resets `background-size` to `auto`; (3) `!important` on `background-position` stops `@keyframes`. | Use `<em class="shared-gradient-text">` (or style both wrapper span & `em`), use `background-image:` (never shorthand `background:`) + `background-size: 200% 100% !important`, and animate `200% 0 -> -200% 0` without `!important` on `background-position`. |
+| **Full-Bleed Hero Boxed to `~1200px`** (`RCA-1`) | Astra theme `.ast-container` caps width with side gutters even when Elementor container is full width. | Set Astra post meta `ast-site-content-layout: page-builder` or page-scoped `.ast-container { max-width: 100% !important; width: 100% !important; padding: 0 !important; }`. |
+| **Inflated Card Heights / Switch Rows** | `.e-con > .e-con-inner` injects `28px`/`80px` default padding, and `h4`/`p` inherit `1.5em` bottom margin. | Reset `.e-con > .e-con-inner { padding: 0 !important; }`, zero out heading/text margins inside compact cards, pin bottom card links via `margin-top: auto`. |
+| **Button Text Hidden by Hover Fill** (`PR-005`) | Sliding `::before` `scaleY(1)` fill sits above button background with higher/equal stacking or `z-index: -1` puts it behind opaque button body. | Put `isolation: isolate` on anchor, `z-index: 1` on `::before` fill (`transform-origin: bottom center`), and `position: relative; z-index: 2` on `.elementor-button-text`. |
+| **Code Snippets SPA Dropping Edits + Stale CSS** (`PR-010`) | CodeMirror 6 / React 18 SPA ignores DOM text injection on `Save Changes`; clearing SpeedyCache alone leaves compiled `/uploads/elementor/css/*.css` stale. | Deploy via authenticated REST `POST /wp-json/code-snippets/v1/snippets/<id>` (`X-WP-Nonce`) + execute **Atomic Dual-Purge** (`elementor_clear_cache` AJAX / `#elementor-clear-cache-submit` + `speedycache_delete_cache`). |
+| **Menu Fade Stalling + Dashed Arrow Artifacts** | CSS `:hover + display: none` snaps shut instead of fading, and mouse crossing gap drops hover; PNG workflow arrows pixelate. | Use JS hover-intent + invisible `::before` hover bridge (`0.4s` fade), and replace arrow PNGs with inline `<svg>` linear-gradient paths driven by scroll `--wf-op`/`--wf-scale` + `prefers-reduced-motion`. |
+| **Sticky Header Offset / AST Key Mismatch** (`RCA-19`) | Elementor sticky header height only resolves at runtime (`~72px`); `_elementor_data` containers store classes in `css_classes` while widgets use `_css_classes`. | Measure live sticky height in Playwright to set hero negative offset, always inspect `st.get("css_classes") or st.get("_css_classes")`, and use key `html` (not `editor`) on HTML widgets. |
 
-    TOTAL_BAN_PATTERN = re.compile(r"!\s*important", re.IGNORECASE)
-
-    @classmethod
-    def assert_zero_important(cls, css_text: str) -> None:
-        """Assert that CSS text contains zero occurrences of !important."""
-        if cls.TOTAL_BAN_PATTERN.search(css_text):
-            raise ValueError("Strict CSS Rule Violation: '!important' is strictly forbidden.")
-
-    @classmethod
-    def build_page_selector(cls, page_id: int | str, selector: str, is_home: bool = False) -> str:
-        """Prefix selector with body page-class to elevate specificity naturally."""
-        prefix = "body.home" if is_home else f"body.page-id-{page_id}"
-        clean_selector = selector.strip()
-        if clean_selector.startswith("body"):
-            return clean_selector
-        return f"{prefix} {clean_selector}"
-
-    @classmethod
-    def generate_scoped_css(
-        cls,
-        page_id: int | str,
-        selector: str,
-        properties: Mapping[str, str],
-        is_home: bool = False,
-    ) -> str:
-        """Generate a scoped CSS declaration block with zero !important."""
-        scoped_selector = cls.build_page_selector(page_id, selector, is_home=is_home)
-        props_body = "\n".join(f"  {k}: {v};" for k, v in sorted(properties.items()))
-        block = f"{scoped_selector} {{\n{props_body}\n}}"
-        cls.assert_zero_important(block)
-        return block
-
-    @classmethod
-    def group_by_color_token(
-        cls,
-        page_id: int | str,
-        section_selector: str,
-        color_rules: Mapping[str, Mapping[str, str]],
-        is_home: bool = False,
-    ) -> str:
-        """Group section CSS rules by semantic color token."""
-        blocks: list[str] = []
-        for color_token, rules in color_rules.items():
-            comment = f"/* Color Token Group: {color_token} */"
-            scoped_block = cls.generate_scoped_css(
-                page_id=page_id,
-                selector=section_selector,
-                properties=rules,
-                is_home=is_home,
-            )
-            blocks.append(f"{comment}\n{scoped_block}")
-        return "\n\n".join(blocks)
-```
+> **Page-Isolation Invariant:** Scope every CSS rule under `body.page-id-<ID> .elementor-<ID>` and prefix section tokens with `data-id` so fixing a `18px` stat label in Section 12 never halves a `36px` hero KPI in Section 2.
 
 ---
 
@@ -2593,17 +1953,20 @@ class PageCssManager:
 
 | Criterion | Points | Verification Standard |
 | :--- | :---: | :--- |
-| **Prerequisites Gate** | 10 | Explicit confirmation of Python prompt and WP actions prompt learning (50 steps). |
-| **URL & Scope Ingestion** | 10 | Operator explicitly asked for and provided both original and target website URLs. |
-| **RSA SQLite Credential Vault** | 10 | Credentials encrypted via RSA public key in `data/config.db`; automatically decrypted and reused on demand once 1st is successful. |
-| **Local Filesystem CSS & Backups** | 10 | CSS saved in `css/`; post/single page backups saved in `backups/<site>/<page>/before/` & `after/`. |
-| **Multi-Screen Matrix (`screens.json`)** | 10 | Complete JSON schema defining 6+ viewport sizes (Desktop, Tablet V/H, Mobile Landing/Tab/Landscape). |
-| **Iterative Comparison Loop (100–300)** | 10 | Active loop running up to 300 iterations, computing pixel-by-pixel visual diffs until 100% fidelity. |
-| **Zero Git Bloat & Screenshot Rotation** | 10 | `.gitignore` active; previous turn screenshots automatically purged each iteration. |
+| **Prerequisites Gate** | 5 | Explicit confirmation of Python prompt and WP actions prompt learning (50 steps). |
+| **Ownership & Read-Only Guard** | 5 | First-party ownership confirmed (our own websites); base site write-locked (`GET` + screenshots only, `ReadOnlySiteClient(is_read_only=True)`). |
+| **URL & Scope Ingestion** | 5 | Operator explicitly asked for and provided both original and target website URLs. |
+| **RSA Credential Vault (`credentials.db`)** | 5 | Credentials RSA-OAEP SHA-256 encrypted in `credentials.db`; `.gitignore` asserted before the vault is created; automatically reused once 1st is successful. |
+| **Local Filesystem CSS & Backups** | 10 | CSS saved in `css/`; post/single page backups saved in `backups/<site>/<page>/before/` & `after/` as a SECONDARY safety net (the PUBLIC `-old` clone is authoritative); `validate_elementor_ast()` runs before every `_elementor_data` post. |
+| **Multi-Screen Matrix (`screens.json`)** | 10 | Complete JSON schema defining 9 viewport sizes with kebab-case ids (Desktop, Tablet V/H, Mobile Landing/Tab/Landscape). |
+| **Iterative Comparison Loop (hundreds until 100%)** | 5 | Active loop running HUNDREDS of iterations until diff is 0% on EVERY screen; homepage first when no slug is given; restarts if the cap is hit below 100%. |
+| **Side-by-Side All-Screens Comparison** | 10 | Base vs Elementor compared side by side per screen per page every iteration; never a single-screen or single-page check. |
+| **Public Invariant + -Old Clone Backup** | 10 | Every modified/created page `status` `publish` and Elementor-visible; PUBLIC `-old` clone (slug + `-old`, title `<Title> - Old Backup`) created before the first mutation; original modified in place with its slug unchanged. |
+| **CSV Tracking + Checking Folder + Viewer** | 10 | One CSV row per page per screen in `05-elementor-fix/elementor-comparison.csv` (15 columns), updated every iteration; checking folder holds `base.png`, `elementor-before.png`, `elementor-after.png` per page per screen; `comparison-viewer.html` current, with per-row issue field, status selector, and copy button. |
+| **Base-Truth Investigation + Four-Layer Deep Diff + Capture Gate** | 10 | Every fix preceded by a base computed-style read (winning rule + actual font + exact technique identified); diff covers pixels, live CSS, HTML, and JS behaviour on every page on every screen; capture proven with a real screenshot before the loop starts. |
+| **Zero Git Bloat & Screenshot Rotation** | 5 | `.gitignore` active; transient screenshots purged each iteration; `05-elementor-fix/` never purged. |
+| **Conversation Ledger & Telemetry** | 5 | Sequential descriptive conversation files with `conversations/README.md` ledger (`File Path`, `Type`, `Lines Read`, `Timestamp UTC`, `Architectural Insight`); 5-minute emoji updates as in-run output only. |
 | **AI Memory & Struggle Point RCA** | 5 | Complete retrospective documented in `.ai-memory/` recording struggles, root causes, and solutions. |
-| **Clone-Backup (`<slug>-old`)** | 10 | Clone created before first mutation (title `<Title> - Old`, slug `<slug>-old`, `draft`); id + slug in `checks/tracking.csv` + `backups.json`; original modified in place, slug unchanged; revert order followed. |
-| **Public Visibility** | 5 | Working page `status == "publish"` asserted by fresh `GET` after every mutation; new pages created `publish`; `-old` clone + draft backup stay `draft`. |
-| **CSV Tracking & HTML Report** | 10 | `checks/tracking.csv` append-only, one row per (page, viewport, iteration); `checks/<slug>/<viewport>/` latest triple kept; `checks/report.html` regenerated every iteration with side-by-side views, issue selector, and a working COPY button. |
 | **Total** | **100** | **Ready for autonomous copy-paste execution anywhere.** |
 
 ---
@@ -2613,37 +1976,49 @@ class PageCssManager:
 Before executing any network requests or modifying Elementor widgets, the AI MUST explicitly query the user in the following exact format:
 
 ```text
-================================================================================
-FORMAT FOR ASKING TO THE OPERATOR (COPY-PASTE READY)
-================================================================================
-Base Website URL:
-Base Website Username:
-Base Website Password:
+Format for asking to the user
 
-Elementor Website URL:
-Elementor Website Username:
-Elementor Website Password:
+(base website, readonly)
+url:
 
-Can you log into the admin panel? (yes/no):
-================================================================================
+user:
+
+password:
+
+
+(elementor website, target and modify)
+url:
+
+user:
+
+password:
 ```
 
 ### Parameter Contract, Security & Credential Vault Rules:
 1. **Base Website (Read-Only Benchmark):**
    - **`url`**: Fully qualified URL of the reference website/page.
    - **`user`**: WordPress username for the base site.
-   - **`app-password`**: WordPress Application Password for the base site (provided on its own line).
-   - **Invariant:** Strictly read-only (`GET` calls only). The AI must NEVER execute `POST`, `PUT`, or `DELETE` requests against the base website. Used solely to inspect layout, capture reference screenshots, and extract media assets.
+   - **`password`**: WordPress user password for the base site, used ONLY for session login via `/wp-login.php` (cookie session + `X-WP-Nonce`). Application Passwords are NOT accepted: an Application Password cannot log in via the interactive `/wp-login.php` web form.
+   - **Invariant:** Strictly read-only (`GET` calls only). The AI must NEVER execute `POST`, `PUT`, or `DELETE` requests against the base website. Used solely to inspect layout, capture reference screenshots, and extract media assets. The base client is read-only guarded (`ReadOnlySiteClient(is_read_only=True)`).
 2. **Elementor Website (Target & Modify):**
    - **`url`**: Fully qualified URL of the target WordPress/Elementor site undergoing modification.
    - **`user`**: WordPress username for the target site.
-   - **`app-password`**: WordPress Application Password for the target site (provided on its own line).
-   - **Invariant:** Target of modifications. The AI MUST create an isolated draft backup (`<Title> - Backup [Timestamp]`) recorded in `backups.json` AND a filesystem snapshot in `backups/<site_slug>/<page_slug>-<page_id>/before/` BEFORE modifying any post, page, or postmeta. After every mutation the AI asserts the working page is public (`status == "publish"` by fresh `GET`, fixing up with a `POST` if needed) — see directive 11. The `<slug>-old` clone and the draft backup stay `draft`.
-3. **RSA SQLite Credential Storage & Autonomous Retrieval Flow:**
-   - On the first successful connection to the sites, the credentials are encrypted using the RSA algorithm via `scripts/rsa_credential_vault.py`.
-   - The RSA public key encrypts the password into Base64 ciphertext and stores it in local SQLite database `data/config.db` in table `Credentials`.
-   - **Autonomous On-Demand Decryption & Retrieval Invariant:** On all future loops, iterations, and subsequent pages, the AI imports `RsaCredentialVault` or runs `python scripts/rsa_credential_vault.py get --role <role>` to decrypt the password using the RSA private key in memory. The user is NEVER prompted for credentials twice.
+   - **`password`**: WordPress user password for the target site, used ONLY for session login via `/wp-login.php` (cookie session + `X-WP-Nonce`). A user password gets `401 rest_not_logged_in` on REST HTTP Basic Auth, so session login is the method — never Basic Auth with the user password, never an Application Password.
+   - **Invariant:** Target of modifications. The AI MUST create a PUBLIC "-old" clone backup (slug + `-old`, title `<Title> - Old Backup`, `status` `publish`) recorded in `backups.json` AND in `elementor-comparison.csv`, AND a filesystem snapshot in `backups/<site_slug>/<page_slug>-<page_id>/before/` (secondary safety net only), BEFORE modifying any post, page, or postmeta. The ORIGINAL is then modified in place — its slug NEVER changes — and stays PUBLIC (`status` `publish`, Elementor-visible). NEVER create a draft backup.
+3. **RSA Credential Storage & Reuse Flow:**
+   - On the first successful connection to the sites, the passwords are RSA-OAEP SHA-256 encrypted with the vault in §4.2 and saved into local SQLite database `credentials.db` in table `Credentials`, only after `assert_gitignore_protects_secrets()` confirms `.gitignore` protects the vault and key material.
+   - On all future loops, iterations, and subsequent pages, credentials are automatically loaded from `credentials.db` without repeatedly prompting the user.
 
-### Slug Default & Homepage Rule:
-- If the operator provides no page/post slug, the AI starts with the homepage first — resolved via the front-page setting (`page_on_front` / `show_on_front`), falling back to the page with slug `home`, then to the site root URL `/`. If resolution fails, the AI halts and asks the operator; it never guesses a slug.
-- The loop then runs to 100% (every viewport ≤ 0.5% diff) on the homepage before moving to the next page, fixing only through the Python REST scripts (see directive 12).
+### Page Order, Tracking & Reporting Contract (v1.1.0):
+
+4. **Homepage Default & Page Order:**
+   - If the operator gives NO specific slug for the base and Elementor sites, start with the HOMEPAGE first, bring it to 100% on ALL screens, then proceed page by page (sitemap / navigation order).
+   - NEVER declare the run done until EVERY page reaches diff 0% on EVERY screen.
+5. **CSV Tracking:**
+   - Every page on every screen is tracked in `<elementor-fix-folder>/elementor-comparison.csv` (default `05-elementor-fix/elementor-comparison.csv`), one row per page per screen, updated every iteration (see §1A.4).
+6. **Checking Folder:**
+   - Screenshots live per page per screen in `<elementor-fix-folder>/<page-slug>/<screen>/` as `base.png`, `elementor-before.png`, and `elementor-after.png` (see §1A.5). This folder is NEVER purged.
+7. **Summary Viewer:**
+   - `01-prompts/34-wordpress-modification/03-elementor-comparison-viewer.html` is copied to `<elementor-fix-folder>/comparison-viewer.html` (default `05-elementor-fix/comparison-viewer.html`), filled from the CSV, and kept current (see §1A.6). The operator opens it locally (`file://`) and pastes back per-row reports; the agent acts on them by slug, screen, and issue text in the next iteration.
+8. **Default Slug Resolution Order:**
+   - Use the operator-provided slug first; else resolve the homepage via `page_on_front`, then slug `home`, then `/`; if none resolves, pause cleanly and ask the site owner rather than guessing a slug. (Complements Ambiguity 11: when the front page has no slug, the CSV records `homepage`.)

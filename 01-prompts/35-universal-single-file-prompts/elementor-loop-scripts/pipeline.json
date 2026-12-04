@@ -1,0 +1,45 @@
+{
+  "data": {
+    "id": "ourWebsiteParityPipeline",
+    "type": "transformationPipeline",
+    "attributes": {
+      "pipelineName": "Our Elementor Website Parity Pipeline",
+      "isCacheEnabled": true,
+      "steps": [
+        {
+          "id": "step01HeaderMenuAlignment",
+          "type": "pipelineStep",
+          "attributes": {
+            "modulePath": "scripts.transformations.header_menu_alignment",
+            "className": "HeaderMenuAlignmentTransform",
+            "isEnabled": true,
+            "description": "Aligns desktop header mega-menu width, viewport centering, and single-line nav links",
+            "actionType": "align_menu"
+          }
+        },
+        {
+          "id": "step02HeroLayoutParity",
+          "type": "pipelineStep",
+          "attributes": {
+            "modulePath": "scripts.transformations.hero_layout_parity",
+            "className": "HeroLayoutParityTransform",
+            "isEnabled": true,
+            "description": "Applies Elementor Flexbox container direction, gap, and button casing rules",
+            "actionType": "modify_ast"
+          }
+        },
+        {
+          "id": "step03ColorTokenCss",
+          "type": "pipelineStep",
+          "attributes": {
+            "modulePath": "scripts.transformations.color_token_grouping",
+            "className": "ColorTokenGroupingTransform",
+            "isEnabled": true,
+            "description": "Adds color-token grouped body-class CSS rules without !important",
+            "actionType": "modify_css"
+          }
+        }
+      ]
+    }
+  }
+}

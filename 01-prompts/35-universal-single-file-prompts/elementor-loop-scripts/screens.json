@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "description": "Multi-viewport screen dimensions matrix for visual comparison on our Elementor website",
+  "viewports": [
+    {"id": "desktop4k", "category": "desktop", "name": "Desktop 4K Ultra-Wide", "width": 3840, "height": 2160, "deviceScaleFactor": 1, "isMobile": false, "hasTouch": false},
+    {"id": "desktopFhd", "category": "desktop", "name": "Desktop Full HD (Standard)", "width": 1920, "height": 1080, "deviceScaleFactor": 1, "isMobile": false, "hasTouch": false},
+    {"id": "desktopLaptop", "category": "desktop", "name": "Laptop / MacBook Standard", "width": 1440, "height": 900, "deviceScaleFactor": 2, "isMobile": false, "hasTouch": false},
+    {"id": "tabletLandscape", "category": "tablet", "name": "Tablet Landscape (iPad Pro)", "width": 1024, "height": 768, "deviceScaleFactor": 2, "isMobile": true, "hasTouch": true},
+    {"id": "tabletPortrait", "category": "tablet", "name": "Tablet Portrait Vertical", "width": 768, "height": 1024, "deviceScaleFactor": 2, "isMobile": true, "hasTouch": true},
+    {"id": "mobileLandscape", "category": "mobile", "name": "Mobile Landscape View", "width": 844, "height": 390, "deviceScaleFactor": 3, "isMobile": true, "hasTouch": true},
+    {"id": "mobileLarge", "category": "mobile", "name": "Mobile Large Phablet", "width": 428, "height": 926, "deviceScaleFactor": 3, "isMobile": true, "hasTouch": true},
+    {"id": "mobileStandard", "category": "mobile", "name": "Mobile Standard", "width": 390, "height": 844, "deviceScaleFactor": 3, "isMobile": true, "hasTouch": true},
+    {"id": "mobileSmall", "category": "mobile", "name": "Mobile Compact", "width": 320, "height": 568, "deviceScaleFactor": 2, "isMobile": true, "hasTouch": true}
+  ]
+}

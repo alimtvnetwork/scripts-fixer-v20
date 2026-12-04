@@ -1,6 +1,6 @@
 # Follow UI/UX Design System Specification & Component Assembly
 
-> **Prompt Version:** 2.2.0
+> **Prompt Version:** 2.4.0
 > **Trigger keywords:** `ui-ux`, `follow-design-system`, `build-website`, `precision-mega-menu`, `design-tokens`, `button-system`, `blog-system`
 
 **/goal** Autonomously construct production-grade marketing websites, blogs, dashboards, navigation systems, precision mega menus, buttons, and responsive sections by strictly following the grounded design specifications without inventing a single value or hallucinating aesthetics.
@@ -18,7 +18,7 @@ AI agents MUST sequentially ingest these specification files:
 3. `02-spec/07-design-system/04-typography.md` — Fluid type scale (`clamp()`), Ubuntu headings, Poppins body, JetBrains Mono eyebrows.
 4. `02-spec/07-design-system/05-spacing-layout.md` — Content max width (`1280px`), responsive gutters, vertical section rhythms.
 5. `02-spec/07-design-system/10-header-navigation.md` — 72px sticky glass header, 12px scroll threshold, safe-region pointer physics (`pad = 14px`, 220ms debounce), `SlideSwapLabel` nav links, sticky-safe mobile drawer.
-6. `02-spec/07-design-system/11-button-system.md` — 6 Button variants (`primary`, `solid`, `outline`, `glass`, `ghost`, `link`), 4 sizes (`sm: 36px`, `md: 44px`, `lg: 52px`, `icon: 44px`), magnetic cursor physics (`strength: 0.22`), `.shine-sweep`, `.pointer-fill`, capsule pills.
+6. `02-spec/07-design-system/11-button-system.md` — 6 Button variants (`primary`, `solid`, `outline`, `glass`, `ghost`, `link`), 4 sizes (`sm: 36px`, `md: 44px`, `lg: 52px`, `icon: 44px`). Hover is color, border, opacity, or shadow for 300ms. No shine sweep, no lift, no scale.
 7. `02-spec/07-design-system/16-theme-catalogue-and-palettes.md` — Multi-theme catalog, semantic color token mappings, contrast verification.
 8. `02-spec/07-design-system/21-css3-animations-and-interactions.md` — Hardware-accelerated CSS3 keyframes, marquees, accordions, neon borders.
 9. `02-spec/07-design-system/25-page-assembly.md` — Site and blog shells, copy length constraints.
@@ -27,6 +27,13 @@ AI agents MUST sequentially ingest these specification files:
 12. `02-spec/07-design-system/37-image-specifications.md` — Infographics, social banners, YouTube thumbnails, safe zones, and aspect ratio standards.
 13. `02-spec/07-design-system/38-card-and-pricing-components.md` — 3-tier pricing table matrix, featured badges, floating editorial sections.
 14. `02-spec/07-design-system/41-homepage-and-blog-sections.md` — 15 Flagship homepage sections and complete blog editorial templates.
+15. `02-spec/07-design-system/51-neuromarketing-highlight-and-mind-map.md` — Additive highlight chip `#ffda46`, ink `#181208`, three-line headline, and thin-border mind map. Do not skip files 1–14.
+16. `02-spec/07-design-system/54-weak-ai-build-checklist.md` — Additive. Execute Part A and Part B. Hover, quota bar, and design logger live in `53-hover-progress-and-design-logger.md`. Do not skip files 1–15.
+17. `02-spec/07-design-system/55-small-card-groups.md` — Additive. Peer cards are `1`, `2`, or `4`. `3` is a decision trio only. Return the completion report in `01-prompts/10-ui-and-design/13-small-card-groups-and-completion.md`.
+18. `02-spec/07-design-system/56-input-hover-and-strict-avoid.md` — Additive. Form input, small label, solid green button. Hover does not move the control. Return the report in `01-prompts/10-ui-and-design/14-input-hover-strict-avoid.md`.
+19. `02-spec/07-design-system/57-builder-record.md` — Additive. Content-builder click record: before, after, history, breadcrumb, source file. File `36` stays.
+20. `02-spec/07-design-system/58-fact-panel-call-pair-and-slider.md` — Additive. Four facts in two rows of two, one headline phrase, joined call pair, Awansoft slider. Return the report in `01-prompts/10-ui-and-design/16-fact-panel-and-slider.md`.
+21. `02-spec/07-design-system/59-strictly-avoid.md` — Additive ban list for cards, neuromarketing, contrast, hover, CSS3, the call pair, and the slider. Files `46` through `58` stay the contracts.
 
 ---
 
@@ -65,15 +72,15 @@ When authoring header navigation, enforce these exact mechanics:
 
 Every interactive button MUST implement one of the specified variants from `11-button-system.md`:
 
-1. **`primary`:** `bg-[image:var(--gradient-accent)] text-white shadow-[var(--shadow-card)]`. Carries active `.shine-sweep` angled 45-degree sheen on hover/focus.
-2. **`solid`:** `bg-brand-primary text-white shadow-[var(--shadow-card)]`. Active `.shine-sweep` on hover.
-3. **`outline`:** `border border-border bg-transparent text-foreground`. Carries active `.pointer-fill` filling smoothly from cursor entry angle.
-4. **`glass`:** `bg-[image:var(--gradient-card-dark)] text-on-dark backdrop-blur-md`. Carries active `.gradient-ring` border mask.
-5. **`ghost`:** Zero-chrome utility, `hover:bg-muted`.
+1. **`primary`:** `bg-primary text-primary-foreground hover:bg-primary/90`.
+2. **`solid`:** `bg-primary text-primary-foreground`.
+3. **`outline`:** `border border-border bg-transparent text-foreground`.
+4. **`glass`:** `bg-plane-elevated/60 text-foreground backdrop-blur-xl`.
+5. **`ghost`:** Zero-chrome utility, `hover:bg-accent`.
 6. **`link`:** Text anchor, `hover:underline underline-offset-4 px-0`.
-7. **`ShineButton` (Header High-Conversion CTA):** Near-black pill (`bg-night`) with continuous 45-degree linear sheen sweep (`@keyframes shine`) and an orbiting 8-particle floating spark constellation (`hidden md:block`, `@keyframes spark-float`). Inverse variant: white pill on dark imagery.
+7. **Still controls:** No sheen sweep, no spark orbit, no lift, and no `scale(0.98)`.
 8. **Sizing:** Strictly `sm: 36px` (`h-9 px-4 text-[13px]`), `md: 44px` (`h-11 px-5 text-sm`), `lg: 52px` (`h-13 px-7 text-[15px]`), `icon: 44px` (`size-11 px-0`).
-9. **Magnetic Physics:** Primary hero CTAs wrap in `<Magnetic strength={0.22}>`.
+9. **Hover:** 300ms on color, border, opacity, or shadow. The control does not move.
 10. **Capsule Pill Buttons:** Follow tokenized `--capsule-gold`, `--capsule-ember`, and near-black gradient text (`0 0% 4%`) for WCAG 2.2 AA contrast.
 
 ---

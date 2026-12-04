@@ -155,7 +155,7 @@ If sources conflict, follow stricter one and record under `Conflicts:` in ledger
 
 ## 2. Core Operational Rules (Cite by ID)
 
-- **R1 Zero Builds or Test Suites (TOTAL BAN).** NEVER run `go build`, `npm run build`, `vite build`, `go test ./...`, `pytest`, `npm test`, or `03-ai-scripts/06-cicd-local-runner.py`. CI verifies builds and suites. Routine turns must never waste time on heavy compilation/tests. Only explicit user command lifts this.
+- **R1 Zero Builds or Test Suites (TOTAL BAN).** NEVER run `go build`, `npm run build`, `vite build`, `go test ./...`, `pytest`, `npm test`, or `03-ai-scripts/06-cicd-local-runner.py`. Verify builds and suites locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable. Routine turns must never waste time on heavy compilation/tests. Only explicit user command lifts this.
 - **R2 Targeted Checks Only.** Run only fast, file-scoped checks on specifically modified files (see Section 10). A check scanning 0 files is a **FAIL**.
 - **R3 Evidence or It Did Not Happen.** Every `DONE`, `PASS`, or "verified" claim MUST cite a concrete file path, git diffstat, or command exit code (`exit 0`). Vague assurances are auto-rejected.
 - **R4 Never Invent Commands, Flags, or Paths.** Verify commands with a harmless call (`gitmap lf readme.md`), not `--help`. Use documented fallbacks and log in ledger.
@@ -678,6 +678,7 @@ To maximize execution velocity and prevent idle worker slots during Phase 2 and 
 - [ ] NO SUBAGENT GIT EXECUTION: Worker git ban enforced.
 - [ ] NO TEST RUNNING (TOTAL BAN): Zero tests run during routine turns.
 - [ ] NO BUILD CHECKING (TOTAL BAN): Zero build runs.
+- [ ] LOCAL BUILD & TEST VERIFICATION (R1): Testing and verification: build and test LOCALLY. Do NOT rely on CI/CD checking. Check CI/CD ONLY when BOTH conditions hold: (1) CI/CD is working, AND (2) CI/CD is public. If either condition fails, verify locally and treat CI/CD as unavailable.
 - [ ] NO RAW GIT COMMITS: Staged, committed, and pushed exclusively via GitMap (`gitmap cpf "<module> - <summary>"`).
 - [ ] MANDATORY COMPLETION INVARIANT: Remote push verified before completion.
 - [ ] NO RG, RIPGREP, OR RAW SHELL SEARCHES: GitMap high-speed search primacy enforced.

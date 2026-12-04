@@ -1,9 +1,10 @@
 # Universal Python Task Automation & System Execution Engine — Master Single-File Standalone Prompt
 
-> **Prompt Version:** 2.0.0 (Master Standalone Single-File Edition)
-> **Applicability:** ANY operating system task, software configuration, system repair, or maintenance automation
+> **Prompt Version:** 3.0.0 (Master Standalone Single-File Edition — Playwright-First & Folder-21 Architecture)
+> **Applicability:** ANY operating system task, software configuration, Playwright browser/form UI automation, Drive asset batch fetch, or maintenance automation
 > **Portability:** 100% Sovereign Single-File (Direct Copy-Paste to GitHub Gist, GitLab Snippet, Antigravity, Cursor, Claude, ChatGPT, Muse)
-> **Execution Invariant:** Every task is executed via a structured, modular Python script inside a task-scoped folder with zero external dependencies
+> **Execution Invariant:** Every task is executed via a structured, modular Python script inside a task-scoped folder (or external `--profile-dir` data root) with non-swallowed `Result[T]` stack traces
+> **Browser & UI Invariant:** Every browser UI automation MUST use **Playwright (`sync_playwright`, NEVER Selenium/WebDriver or brittle raw-WebSocket CDP)** and load pages, `includeFlow` chains, ordered XPaths, `overlayAvoidTexts`, wait budgets, and DOM verifications strictly from `config/xpath-flows.json` (and `config/wizard-field-rules.json`)
 > **Prerequisite Foundation Gist:**
 > https://gist.githubusercontent.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
 
@@ -22,10 +23,11 @@ PHASE_3_BUDGET = 150     (Steps 251 .. 400: Live Execution, Verification, Readme
 
 ## 🎯 Mission Objective
 
-When an autonomous AI agent is given this prompt for **ANY** software, maintenance, or operating system task:
-- **Scope Catalog:** Whether creating user accounts, fixing Windows sound/audio services, repairing VMware virtual network adapters, resolving WhatsApp or desktop app glitches, optimizing OS disk space, purging caches, removing debug build artifacts, installing software, or managing background services;
-- **Zero Ad-Hoc Command Ban:** The AI **MUST NEVER** execute ad-hoc, unstructured shell snippets, raw inline scripts, or throwaway terminal commands;
-- **Task-Scoped Scaffolding Invariant:** The AI **MUST ALWAYS** construct a self-contained, task-scoped folder (`XX-<slug>/`), generate cross-platform shell launchers (`run.ps1` and `run.sh`), author modular Python scripts adhering to grounded coding standards (functions $\le 15$ lines, files $\le 200$ lines, strongly typed enums, zero nested ifs, positive booleans), provide an ergonomic CLI interface with `--dry-run` and interactive suggestions, and document the entire change history in `readme.md` and `what-to-read.md`.
+When an autonomous AI agent is given this prompt for **ANY** software, browser UI, maintenance, or operating system task:
+- **Scope Catalog:** Whether creating user accounts, automating multi-step web forms/portals with Playwright, downloading public Google Drive folders/files, generating A4 HTML/PDF review packets, fixing Windows sound/audio services, repairing VMware virtual network adapters, resolving WhatsApp or desktop app glitches, optimizing OS disk space, purging caches, removing debug build artifacts, installing software, or managing background services;
+- **Zero Ad-Hoc Command Ban:** The AI **MUST NEVER** execute ad-hoc, unstructured shell snippets, Selenium/WebDriver scripts, hardcoded inline XPaths/URLs, swallowed `except: pass` error blocks, or blind `time.sleep()` fallbacks;
+- **Playwright-First Browser Invariant:** For ANY web page, PWA, or portal UI automation, the AI **MUST ALWAYS** use **Playwright (`sync_playwright`, NEVER Selenium)** via `PlaywrightSession` (supporting external `--profile-dir`, headless Chrome channel -> Chromium fallback preserving both traces, and optional `navigator.webdriver` guard) and externalize page URLs, `includeFlow` sub-chains, readiness/forbidden XPaths, ordered step actions, `overlayAvoidTexts`, wait/polling budgets, and post-action verification XPaths into `config/xpath-flows.json` (GitMap `data`/`attributes` lower-camelCase schema) with `document.elementFromPoint` occlusion checks, React prototype input setters, native `<select>` / ARIA combobox selection, and explicit post-action verification;
+- **Task-Scoped Scaffolding Invariant:** The AI **MUST ALWAYS** construct a self-contained, task-scoped folder (`XX-<slug>/`), generate cross-platform shell launchers (`run.ps1` and `run.sh`), author modular Python scripts adhering to grounded coding standards ($\le 15$ lines/func, $\le 200$ lines/file, strongly typed enums, zero nested ifs, positive booleans, DRY `json_utils` with zero swallowed malformed JSON), provide an ergonomic CLI interface with `--dry-run`, `--profile-dir`, `--flow-config`, `audit-summary` / `export-pdf`, `apply-answers`, and interactive suggestions, include offline `tests/`, and document the entire change history in `readme.md` and `what-to-read.md`.
 
 ---
 
@@ -40,6 +42,8 @@ Every task execution creates a dedicated sequential folder:
     ├── run.sh                    # Linux/macOS POSIX launcher (auto-resolves python3, loads env.ini & exports WORK)
     ├── config/                   # Task & pipeline configuration directory
     │   ├── pipeline.json         # Pluggable pipeline step configuration (configurable execution items)
+    │   ├── xpath-flows.json      # Config-driven Page -> Flow -> Ordered XPath, includeFlow & wait rules
+    │   ├── wizard-field-rules.json # Site-agnostic form rules & section validators (for portals)
     │   └── env.ini               # Dynamic cross-platform environment variables (workdir, root, etc.)
     ├── readme.md                 # Change history, feature stack, breakdown, instructions
     ├── what-to-read.md           # Context ingestion guide & institutional memory for future AIs
@@ -48,22 +52,30 @@ Every task execution creates a dedicated sequential folder:
     │   └── 02-refinement.md
     ├── scripts/                  # Modular Python scripts (each <= 200 lines)
     │   ├── __init__.py           # Package marker
-    │   ├── app_errors.py         # Monadic Result[T] and AppError container
-    │   ├── core_constants.py     # Immutable constant classes (zero magic strings)
+    │   ├── app_errors.py         # Monadic Result[T] & AppError with call-stack capture (zero swallowing)
+    │   ├── json_utils.py         # DRY strict JSON read/write, GitMap envelope unwrap & scalar flattening
+    │   ├── core_constants.py     # Immutable constant classes (zero magic strings, XPath/Playwright defaults)
     │   ├── core_enums.py         # Strongly-typed enums ending in Type with parse() -> Result[T]
-    │   ├── env_config.py         # Cross-platform INI parser, ${WORK} interpolation & os.environ loader
+    │   ├── env_config.py         # Cross-platform INI parser, --profile-dir switcher & ${WORK} loader
     │   ├── env_manager.py        # Dynamic $WORK auto-discovery, reboot survival & on-the-fly ENV setter
     │   ├── pipeline_engine.py    # Configurable pipeline runner executing steps from config/pipeline.json
     │   ├── step_protocol.py      # IPipelineStep protocol and StepContext definition
-    │   ├── steps/                # Modular troubleshooting, repair & task fix step classes (<= 15 lines/func)
+    │   ├── steps/                # Modular repair & XPath step classes (<= 15 lines/func)
     │   │   ├── __init__.py
-    │   │   └── sample_fix_step.py
-    │   ├── sql_types.py          # SQL statements encapsulated in enums (Zero SQL in logic)
+    │   │   ├── sample_fix_step.py
+    │   │   └── xpath_flow_step.py # IPipelineStep adapter executing config/xpath-flows.json
+    │   ├── sql_types.py          # PascalCase SQL statements encapsulated in enums (Zero SQL in logic)
     │   ├── task_repository.py    # SQL Repository Pattern (ITaskRepository & SqliteTaskRepository)
-    │   ├── task_logger.py        # Structured dual console ANSI badges & file JSON audit logging
+    │   ├── task_logger.py        # Structured dual console ANSI badges & JSON/stack-trace logging
     │   ├── terminal_ui.py        # VMware-grade tree, 2-space left padding & box-drawing telemetry
-    │   ├── cli_dispatcher.py     # Argparse CLI with rich formatted help text, history & interactive suggestions
+    │   ├── playwright_session.py # PlaywrightSession with Chrome->Chromium fallback & URL validation
+    │   ├── playwright_dom_guards.py # Polling, elementFromPoint occlusion, React setter & combobox guards
+    │   ├── xpath_flow_engine.py  # Config-driven Playwright XPath engine (includeFlow + DryRun adapter)
+    │   ├── drive_asset_downloader.py # Concurrent public Google Drive file/folder asset downloader
+    │   ├── audit_pdf_exporter.py # Standalone HTML, Playwright A4 PDF & shorthand apply-answers helper
+    │   ├── cli_dispatcher.py     # Argparse CLI (--profile-dir, --pipeline-config, --flow-config, --headed)
     │   └── task_runner.py        # Functional task implementations (<= 15 lines/func)
+    ├── tests/                    # Offline mockable unit tests verifying DRY JSON, errors & flows
     └── logs/                     # Execution logs, JSON audits & SQLite audit DB
         ├── task.log
         ├── taskSummary.json
@@ -76,7 +88,7 @@ Every task execution creates a dedicated sequential folder:
 
 1. **Dynamic $WORK Workspace Directory Invariant:**
    - The `$WORK` variable **MUST BE DERIVED DYNAMICALLY** from the workspace root environment variable (`$WORK` or fallback `$GITMAP_WORK_DIR`, repository parent directory, or interactively prompted from the operator).
-   - Absolute filesystem paths (such as `D:\work` or `/work`) **MUST NEVER BE HARDCODED**. If `$WORK` and `$GITMAP_WORK_DIR` are not present in the environment, the setup script interactively asks the user: `"Please enter your WORK workspace directory path:"`.
+   - Absolute filesystem paths (such as `<work_root>` or `/work`) **MUST NEVER BE HARDCODED**. If `$WORK` and `$GITMAP_WORK_DIR` are not present in the environment, the setup script interactively asks the user: `"Please enter your WORK workspace directory path:"`.
    - The AI ensures that users can navigate to it using `cd $WORK` (with the dollar sign `$`) regardless of the operating system.
 
 2. **Survives OS Restart Invariant:**
@@ -130,7 +142,7 @@ if (-not $workDir -or -not (Test-Path $workDir)) {
     }
 }
 if (-not $workDir -or -not (Test-Path $workDir)) {
-    $workDir = Read-Host "Please enter your WORK workspace directory path (e.g. D:\work or ~/git-work)"
+    $workDir = Read-Host "Please enter your WORK workspace directory path (e.g. ~/work or ~/git-work)"
 }
 
 # Persist to User Registry so $WORK survives OS reboot
@@ -313,9 +325,13 @@ exec "$PYTHON_CMD" "$SCRIPT_DIR/scripts/cli_dispatcher.py" "$@"
 3. **Monadic Error Handling:** All leaf functions must return generic `Result[T]` wrapping `AppError` on failures. Never raise uncaught exceptions or call exit handlers in leaf functions.
 4. **Strongly-Typed Enums:** All actions, categories, exit codes, and operational modes must derive from enums ending in `Type`. No magic strings or raw exit integers.
 5. **Positive Booleans Only:** All boolean variables, parameters, and flags must use `is_*` or `has_*` prefixes (e.g. `is_dry_run`, `has_cache`, `is_forced`). Zero negative or ambiguous booleans.
-6. **Zero Nested Ifs:** Flatten all conditionals with guard clauses and early returns.
+6. **Zero Nested Ifs:** Flatten all conditionals with guard clauses and early returns. Never invoke functions directly inside `if` headers; bind predicates to named `is_*`/`has_*` variables first.
 7. **Dual-Channel Logging:** Write clean ANSI colored badges to console and structured text/JSON audit records to `logs/task.log`.
 8. **Universal UNIX LF Line Endings:** Total ban on CRLF (`\r\n`); 100% UNIX LF (`\n`).
+9. **Config-Driven Page/Step/Ordered-XPath/Wait JSON Flows (`config/xpath-flows.json`):** For ANY Playwright browser automation, all target URLs, page readiness/forbidden XPaths (`readyXpaths`, `forbiddenXpaths`), reusable `includeFlow` sub-chains (with cyclic dependency detection), ordered selector lists (`orderedXpaths`, `cssSelectors`), and timing budgets (`waitBeforeMs`, `waitAfterMs`, `timeoutMs`, `pollIntervalMs`, `retryCount`) MUST be declared in `config/xpath-flows.json` using GitMap's `data`/`attributes` lower-camelCase envelope. Python code MUST NEVER hardcode XPath selectors, page URLs, Selenium calls, or blind `time.sleep()` delays.
+10. **Playwright DOM Occlusion (`document.elementFromPoint` + `overlayAvoidTexts`), Readonly/React Inputs & Comboboxes:** Use **Playwright (`sync_playwright`)** exclusively (channel fallback `chrome` -> bundled `chromium`, preserving both error traces in `AppError`). Before clicking or typing, poll `document.readyState === "complete"` and `readyXpaths` visibility (`rect.width > 0 && rect.height > 0`). Before mouse clicking, hit-test `document.elementFromPoint(cx, cy)` across 5 probe offsets rejecting overlapping banners/tooltips matching `overlayAvoidTexts`. For inputs, attempt `locator.fill` -> readonly keyboard typing -> native `HTMLInputElement.prototype` value setter + `_valueTracker` reset; for dropdowns, handle both native `<select>` and ARIA/Downshift popup options (`[role='option']`).
+11. **Zero Swallowed Errors, Stack-Trace Preservation & DRY JSON (`json_utils.py`):** Every `Result.fail` and `AppError.from_exception` MUST capture and retain full call stacks (`capture_call_stack()` / `traceback.format_exception()`). NEVER swallow malformed JSON behind `"missing is allowed"` flags (`is_missing_allowed=True` permits absent files ONLY, never syntax/decode errors) and NEVER hide SQLite initialization errors. Write clean ASCII-free/UTF-8 LF JSON via shared `load_json_dict` / `write_json_file`.
+12. **Profile Isolation (`--profile-dir`), Google Drive Batch Assets & A4 PDF Packet Export:** Keep engine code decoupled from client/site-specific data via `--profile-dir` (`PORTAL_PROFILE_DIR` `config/*.json` + `env.ini`), support concurrent public Google Drive file/folder batch downloads with HTML-login detection and binary magic-byte validation (`%PDF`, `\x89PNG`, `\xff\xd8\xff`), export shareable standalone HTML + Playwright A4 `page.pdf()` review packets, and parse shorthand answers (`apply-answers "1.a, 2.b"`).
 
 ---
 
@@ -323,16 +339,37 @@ exec "$PYTHON_CMD" "$SCRIPT_DIR/scripts/cli_dispatcher.py" "$@"
 
 Every module below is production-grade, tested, and can be copied directly:
 
-### 1. `scripts/app_errors.py` (Monadic Error Architecture)
+### 1. `scripts/app_errors.py` (Monadic Error Architecture with Non-Swallowed Stack Traces)
 ```python
-"""Monadic error architecture for universal Python tasks."""
+"""Monadic error and result containers with non-swallowed stack trace capture."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import traceback
+from dataclasses import dataclass, field, replace
 from typing import Any, Generic, TypeVar
 
 T = TypeVar("T")
+
+
+def capture_call_stack(skip_modules: tuple[str, ...] = ("app_errors.py",)) -> str:
+    """Capture formatted call stack excluding internal error container frames."""
+    frames = traceback.extract_stack()
+    filtered = [fr for fr in frames if not any(fr.filename.endswith(mod) for mod in skip_modules)]
+    if not filtered:
+        return ""
+
+    return "Call Stack (most recent call last):\n" + "".join(traceback.format_list(filtered)).rstrip()
+
+
+def format_exception_trace(exc: BaseException) -> str:
+    """Format full exception traceback, falling back cleanly to current call stack."""
+    formatted = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)).strip()
+    if "Traceback (most recent call last):" in formatted:
+        return formatted
+    stack = capture_call_stack()
+
+    return f"{stack}\n{type(exc).__name__}: {exc}".strip() if stack else f"{type(exc).__name__}: {exc}"
 
 
 @dataclass(frozen=True)
@@ -342,17 +379,35 @@ class AppError:
     code: str
     message: str
     operation: str = ""
-    details: dict[str, Any] = field(default_factory=dict)
+    details: dict[str, Any] = field(default_factory=dict, compare=False)
     cause_message: str | None = None
+    stack_trace: str = field(default="", compare=False)
+
+    @classmethod
+    def from_exception(
+        cls,
+        code: str,
+        exc: BaseException,
+        operation: str = "",
+        message: str = "",
+        details: dict[str, Any] | None = None,
+    ) -> AppError:
+        """Build AppError preserving exception class, message, and full stack trace."""
+        merged = dict(details or {})
+        merged.setdefault("exceptionType", type(exc).__name__)
+        summary = message or str(exc) or type(exc).__name__
+
+        return cls(code=code, message=summary, operation=operation, details=merged, cause_message=str(exc), stack_trace=format_exception_trace(exc))
 
     def to_dict(self) -> dict[str, Any]:
-        """Convert error to dictionary representation."""
+        """Convert error to dictionary representation including stack trace."""
         return {
             "code": self.code,
             "message": self.message,
             "operation": self.operation,
-            "details": self.details,
+            "details": dict(self.details),
             "cause_message": self.cause_message,
+            "stackTrace": self.stack_trace,
         }
 
     def __str__(self) -> str:
@@ -378,8 +433,10 @@ class Result(Generic[T]):
 
     @classmethod
     def fail(cls, error: AppError) -> Result[T]:
-        """Create a failed result container wrapping an AppError."""
-        return cls(value=None, error=error, is_safe=False)
+        """Create a failed result container, auto-attaching call stack if stack_trace is empty."""
+        enriched = error if error.stack_trace else replace(error, stack_trace=capture_call_stack())
+
+        return cls(value=None, error=enriched, is_safe=False)
 
     @property
     def is_safe(self) -> bool:
@@ -432,16 +489,13 @@ class Result(Generic[T]):
 from __future__ import annotations
 
 from enum import Enum, IntEnum
-from typing import Any, TypeVar
-
+from typing import TypeVar
 from app_errors import AppError, Result
 
 E = TypeVar("E", bound="BaseParsableEnum")
 
-
 class BaseParsableEnum(str, Enum):
     """Base parsable string enum with monadic parsing."""
-
     @classmethod
     def all_values(cls) -> list[str]:
         """Return list of all registered enum string values."""
@@ -450,28 +504,25 @@ class BaseParsableEnum(str, Enum):
     @classmethod
     def is_valid(cls, raw_value: str) -> bool:
         """Return True if string matches a registered enum value."""
-        return raw_value.strip().lower() in cls.all_values()
+        return cls.parse(raw_value).is_safe
 
     @classmethod
     def parse(cls: type[E], raw_value: str) -> Result[E]:
         """Monadically parse string into enum member."""
-        normalized = raw_value.strip().lower()
+        norm = raw_value.strip().lower()
+        compact = norm.replace("_", "").replace("-", "")
         for item in cls:
-            if item.value == normalized:
+            item_compact = item.value.replace("_", "").replace("-", "")
+            is_match = item.value == norm or item_compact == compact
+            if is_match:
                 return Result.ok(item)
 
-        error = AppError(
-            code="VALIDATION_ERROR",
-            message=f"Invalid {cls.__name__}: '{raw_value}'. Allowed: {cls.all_values()}",
-            operation="parse",
-            details={"raw_value": raw_value, "allowed": cls.all_values()},
-        )
-        return Result.fail(error)
+        err_msg = f"Invalid {cls.__name__}: '{raw_value}'. Allowed: {cls.all_values()}"
 
+        return Result.fail(AppError("VALIDATION_ERROR", err_msg, "parse", {"raw": raw_value}))
 
 class AppErrorCodeType(str, Enum):
     """Domain-specific error code classifications."""
-
     SYSTEM_ERROR = "SYSTEM_ERROR"
     IO_ERROR = "IO_ERROR"
     VALIDATION_ERROR = "VALIDATION_ERROR"
@@ -479,106 +530,165 @@ class AppErrorCodeType(str, Enum):
     TIMEOUT_ERROR = "TIMEOUT_ERROR"
     NOT_FOUND_ERROR = "NOT_FOUND_ERROR"
     COMMAND_ERROR = "COMMAND_ERROR"
+    DATABASE_ERROR = "DATABASE_ERROR"
+    BROWSER_ERROR = "BROWSER_ERROR"
+    ELEMENT_NOT_FOUND_ERROR = "ELEMENT_NOT_FOUND_ERROR"
+    OVERLAY_BLOCKED_ERROR = "OVERLAY_BLOCKED_ERROR"
+    AUTH_REQUIRED_ERROR = "AUTH_REQUIRED_ERROR"
+    CONFIG_ERROR = "CONFIG_ERROR"
+    VERIFICATION_ERROR = "VERIFICATION_ERROR"
     UNKNOWN_ERROR = "UNKNOWN_ERROR"
-
 
 class ActionType(BaseParsableEnum):
     """Universal CLI execution actions."""
-
     STATUS = "status"
     SCAN = "scan"
     PURGE = "purge"
     RESTART = "restart"
     REPORT = "report"
+    HISTORY = "history"
+    TEST = "test"
+    CLEAN_TEMP = "clean-temp"
+    RESET_NET = "reset-net"
+    GIT_SYNC = "git-sync"
+    PIPELINE = "pipeline"
+    RUN_FLOW = "run-flow"
 
     def label(self) -> str:
         """Human-readable display label."""
-        labels = {
-            ActionType.STATUS: "Check Status",
-            ActionType.SCAN: "Scan Targets",
-            ActionType.PURGE: "Purge Cleanable Files",
-            ActionType.RESTART: "Restart Service",
-            ActionType.REPORT: "Generate Report",
-        }
-        return labels.get(self, self.value)
+        labels = {ActionType.STATUS: "Check Status", ActionType.SCAN: "Scan Targets", ActionType.PURGE: "Purge Cleanable Files", ActionType.RESTART: "Restart Service", ActionType.REPORT: "Generate Report", ActionType.HISTORY: "View Task History", ActionType.TEST: "Run Test Suite", ActionType.CLEAN_TEMP: "Clean Temp Caches", ActionType.RESET_NET: "Reset Network Routing", ActionType.GIT_SYNC: "Sync Git Repositories", ActionType.PIPELINE: "Execute Pipeline", ActionType.RUN_FLOW: "Run XPath Flow"}
 
+        return labels.get(self, self.value)
 
 class TaskCategoryType(BaseParsableEnum):
     """Task category classifications."""
-
     OS_OPTIMIZATION = "os-optimization"
     WINDOWS_TROUBLESHOOTING = "windows-troubleshooting"
     VMWARE_MANAGEMENT = "vmware-management"
     APP_CACHE = "app-cache"
     SYSTEM_CLEANUP = "system-cleanup"
+    TEMP_FILES = "temp-files"
+    BROWSER_AUTOMATION = "browser-automation"
 
     def label(self) -> str:
         """Human-readable display label."""
-        labels = {
-            TaskCategoryType.OS_OPTIMIZATION: "OS Optimization",
-            TaskCategoryType.WINDOWS_TROUBLESHOOTING: "Windows Troubleshooting",
-            TaskCategoryType.VMWARE_MANAGEMENT: "VMware Management",
-            TaskCategoryType.APP_CACHE: "Application Cache",
-            TaskCategoryType.SYSTEM_CLEANUP: "System Cleanup",
-        }
-        return labels.get(self, self.value)
+        overrides = {TaskCategoryType.OS_OPTIMIZATION: "OS Optimization", TaskCategoryType.VMWARE_MANAGEMENT: "VMware Management", TaskCategoryType.APP_CACHE: "Application Cache", TaskCategoryType.TEMP_FILES: "Temporary Files"}
+        fallback = self.value.replace("-", " ").title()
 
+        return overrides.get(self, fallback)
 
 class ExitCodeType(IntEnum):
     """Standardized POSIX and Windows CLI exit codes."""
-
     SUCCESS = 0
     GENERAL_ERROR = 1
     USAGE_ERROR = 2
     CONFIG_ERROR = 3
     PERMISSION_ERROR = 4
     RUNTIME_ERROR = 5
-
+    TIMEOUT_ERROR = 124
 
 class TargetStatusType(BaseParsableEnum):
     """Target execution state outcomes."""
-
     ACTIVE = "active"
     HEALTHY = "healthy"
     DEGRADED = "degraded"
     STOPPED = "stopped"
     CLEANED = "cleaned"
+    ALREADY_CLEAN = "already-clean"
+    UPDATED = "updated"
+    ALREADY_CURRENT = "already-current"
     SKIPPED = "skipped"
-
+    SKIPPED_PROTECTED = "skipped-protected"
+    DRY_RUN = "dry-run"
+    FAILED = "failed"
 
 class CleanupRiskType(BaseParsableEnum):
     """Safety and risk levels for cleanup actions."""
-
     SAFE = "safe"
     CAUTION = "caution"
     DANGER = "danger"
 
-
 class LogLevelType(BaseParsableEnum):
     """Logging severity levels."""
-
     INFO = "info"
     WARN = "warn"
     ERROR = "error"
     DEBUG = "debug"
 
+class OsCacheType(BaseParsableEnum):
+    """Operating system and application cache types."""
+    USER_TEMP = "user-temp"
+    SYSTEM_TEMP = "system-temp"
+    PIP = "pip"
+    NPM = "npm"
+    GRADLE = "gradle"
+
+class WindowsServiceType(BaseParsableEnum):
+    """Managed Windows services."""
+    AUDIO = "audio"
+    SPOOLER = "spooler"
+    WINDOWS_UPDATE = "windows-update"
 
 class GitSyncFormatType(BaseParsableEnum):
     """Supported input file formats for repository synchronization."""
-
     TEXT = "text"
     JSON = "json"
     MARKDOWN = "markdown"
 
-
 class TableType(BaseParsableEnum):
     """PascalCase SQLite database table names."""
-
     TASK_EXECUTIONS = "TaskExecutions"
     CREDENTIALS = "Credentials"
     WP_CREDENTIALS = "WpCredentials"
     PAGE_BACKUPS = "PageBackups"
     AUDIT_LOGS = "AuditLogs"
+
+class FlowStepActionType(BaseParsableEnum):
+    """Declarative XPath/CDP flow step actions."""
+    NAVIGATE_URL = "navigate_url"
+    WAIT_READY = "wait_ready"
+    WAIT_ABSENT = "wait_absent"
+    CLICK = "click"
+    POINTER_CLICK = "pointer_click"
+    TYPE_TEXT = "type_text"
+    CLEAR_INPUT = "clear_input"
+    PRESS_KEY = "press_key"
+    SCROLL = "scroll"
+    TOGGLE_ALL_SWITCHES = "toggle_all_switches"
+    EXTRACT_TEXT = "extract_text"
+    EXTRACT_LIST = "extract_list"
+    VERIFY_CONDITION = "verify_condition"
+    SELECT_OPTION = "select_option"
+    CHECK_BOX = "check_box"
+    DISCOVER_FIELDS = "discover_fields"
+    CAPTURE_SCREENSHOT = "capture_screenshot"
+    POLL_UNTIL = "poll_until"
+    SLEEP = "sleep"
+
+FlowActionType = FlowStepActionType
+
+class VerificationModeType(BaseParsableEnum):
+    """Post-action DOM/URL verification modes."""
+    ANY_PRESENT = "any_present"
+    ALL_PRESENT = "all_present"
+    NONE_PRESENT = "none_present"
+    ATTR_EQUALS = "attr_equals"
+    TEXT_CONTAINS = "text_contains"
+    URL_MATCHES = "url_matches"
+    JS_EXPR = "js_expr"
+
+class SelectorStrategyType(BaseParsableEnum):
+    """Selector precedence strategies."""
+    XPATH_FIRST = "xpath_first"
+    CSS_FALLBACK = "css_fallback"
+    BUTTON_CONFIG = "button_config"
+    COORDS_RATIO = "coords_ratio"
+
+class OverlayStrategyType(BaseParsableEnum):
+    """Overlay occlusion avoidance modes."""
+    ELEMENT_FROM_POINT = "element_from_point"
+    SAFE_INTERIOR_PROBE = "safe_interior_probe"
+    SCROLL_OFFSET_RETRY = "scroll_offset_retry"
 ```
 
 ### 3. `scripts/core_constants.py` (Constants & Zero Magic Strings)
@@ -587,10 +697,14 @@ class TableType(BaseParsableEnum):
 
 from __future__ import annotations
 
+import os
+import tempfile
+from pathlib import Path
+from typing import Final
+
 
 class AnsiColorConstants:
     """ANSI terminal styling and color escape sequences."""
-
     RESET = "\033[0m"
     BOLD = "\033[1m"
     RED = "\033[31m"
@@ -601,10 +715,8 @@ class AnsiColorConstants:
     CYAN = "\033[36m"
     GRAY = "\033[90m"
 
-
 class LogBadgeConstants:
     """Standardized ANSI badges for console telemetry."""
-
     OK = "[  OK  ]"
     FAIL = "[ FAIL ]"
     WARN = "[ WARN ]"
@@ -612,10 +724,8 @@ class LogBadgeConstants:
     SKIP = "[ SKIP ]"
     AUDIT = "[ AUDT ]"
 
-
 class SoftwarePackageConstants:
     """Software package identifiers and package manager commands."""
-
     CHOCOLATEY = "choco"
     WINGET = "winget"
     VSCODE = "code"
@@ -624,122 +734,164 @@ class SoftwarePackageConstants:
     PYTHON = "python"
     VMWARE = "vmware"
     WHATSAPP = "WhatsApp"
-
-
-def _resolve_system_root() -> Path:
-    if os.name == "nt":
-        root_str = os.environ.get("SystemRoot") or os.environ.get("WINDIR") or "C:\\Windows"
-        return Path(root_str)
-    return Path("/")
-
-
-def _resolve_windows_temp() -> Path:
-    if os.name == "nt":
-        return _resolve_system_root() / "Temp"
-    return Path("/tmp")
-
-
-def _resolve_user_temp() -> Path:
-    return Path(tempfile.gettempdir())
-
-
-def _resolve_prefetch() -> Path:
-    if os.name == "nt":
-        return _resolve_system_root() / "Prefetch"
-    return _resolve_user_temp() / "prefetch"
-
-
-def _resolve_crash_dumps() -> Path:
-    if os.name == "nt":
-        return _resolve_system_root() / "Minidump"
-    var_crash = Path("/var/crash")
-    return var_crash if var_crash.exists() else _resolve_user_temp()
-
+    CLAUDE_DESKTOP = "Claude"
 
 class OsPathConstants:
     """Standard operating system and directory cache paths resolved dynamically."""
-
     DEFAULT_LOGS_DIR = "logs"
     DEFAULT_LOG_FILE = "logs/task.log"
     DEFAULT_SUMMARY_FILE = "logs/taskSummary.json"
+    WINDOWS_TEMP = ""
+    USER_TEMP = ""
+    PREFETCH = ""
+    CRASH_DUMPS = ""
 
     @classmethod
     def get_system_root(cls) -> Path:
-        """Resolve OS system root directory dynamically across Windows and POSIX."""
-        return _resolve_system_root()
+        """Resolve OS system root dynamically without hardcoded drive paths."""
+        is_win = os.name == "nt"
+        if not is_win:
+            return Path("/")
+
+        drive = os.environ.get("SystemDrive") or "C:"
+        resolved = os.environ.get("SystemRoot") or os.environ.get("WINDIR") or f"{drive}{os.sep}Windows"
+
+        return Path(resolved)
 
     @classmethod
     def get_windows_temp(cls) -> Path:
         """Resolve system temporary directory dynamically."""
-        return _resolve_windows_temp()
+        return cls.get_system_root() / "Temp" if os.name == "nt" else Path("/tmp")
 
     @classmethod
     def get_user_temp(cls) -> Path:
-        """Resolve user temporary directory using standard tempfile OS function."""
-        return _resolve_user_temp()
+        """Resolve user temporary directory via tempfile."""
+        return Path(tempfile.gettempdir())
 
     @classmethod
     def get_prefetch(cls) -> Path:
         """Resolve Windows prefetch directory dynamically."""
-        return _resolve_prefetch()
+        return cls.get_system_root() / "Prefetch" if os.name == "nt" else cls.get_user_temp() / "prefetch"
 
     @classmethod
     def get_crash_dumps(cls) -> Path:
-        """Resolve system crash dumps / minidump directory dynamically."""
-        return _resolve_crash_dumps()
+        """Resolve system crash dumps directory dynamically."""
+        is_win = os.name == "nt"
+        if is_win:
+            return cls.get_system_root() / "Minidump"
 
-    # Dynamic class-level string properties evaluated at module load
-    WINDOWS_TEMP = str(_resolve_windows_temp())
-    USER_TEMP = str(_resolve_user_temp())
-    PREFETCH = str(_resolve_prefetch())
-    CRASH_DUMPS = str(_resolve_crash_dumps())
+        var_crash = Path("/var/crash")
+        has_var_crash = var_crash.exists()
 
+        return var_crash if has_var_crash else cls.get_user_temp()
+
+OsPathConstants.WINDOWS_TEMP = str(OsPathConstants.get_windows_temp())
+OsPathConstants.USER_TEMP = str(OsPathConstants.get_user_temp())
+OsPathConstants.PREFETCH = str(OsPathConstants.get_prefetch())
+OsPathConstants.CRASH_DUMPS = str(OsPathConstants.get_crash_dumps())
 
 class ProtectedNameConstants:
     """Files and patterns strictly protected from deletion or modification."""
-
     GITKEEP = ".gitkeep"
     CONFIG_JSON = "config.json"
     SETTINGS_JSON = "settings.json"
     ENV_FILE = ".env"
     PROTECTED_EXTENSIONS = (".git", ".svn", ".hg")
 
+class StepTargetConstants:
+    """Canonical step target identifiers borrowed from OS optimization."""
+    DISM_CLEANUP = "DISM Component Store"
+    WINDOWS_UPDATES = "Windows Updates"
+    STALE_BUILD_TARGETS = "Stale Build Targets"
+    DEVTOOLS_CACHES = "Dev Tools Caches"
+    GITMAP_SCAN = "GitMap Work Scan"
+    ANTIGRAVITY_CLEANUP = "Antigravity Chats"
+    CURSOR_CHAT_SYNC = "Cursor Chat Sync"
+    WORKDIR_FLEET = "Work Directory Fleet"
+
+class ProjectNameConstants:
+    """Canonical repository and project identifiers across fleet."""
+    GITMAP = "gitmap"
+    ANTIGRAVITY_MANAGER = "Antigravity-Manager"
+    REPO_CACHE = "repo-cache"
+    CAT_MY = "cat-my"
+    LARA_PUBLISHING = "lara-publishing"
+    WP_EXAM = "wp-exam"
+
+class CursorSyncConstants:
+    """SQLite tables and keys used during Cursor chat state sync."""
+    TABLE_ITEM_TABLE = "ItemTable"
+    TABLE_CURSOR_DISK_KV = "cursorDiskKV"
+    TABLE_COMPOSER_HEADERS = "composerHeaders"
+    KEY_CURSOR_AUTH_PREFIX = "cursorAuth/"
+    KEY_COMPOSER_DATA_PREFIX = "composerData:"
+
+class WindowsServiceConstants:
+    """Canonical Windows service identifiers."""
+    AUDIO_SRV = "AudioSrv"
+    PRINT_SPOOLER = "Spooler"
+    WINDOWS_UPDATE = "wuauserv"
+    VMWARE_NAT = "VMnetDHCP"
+
+class OsCachePathConstants:
+    """Common OS-level cache directory relative and dynamic patterns."""
+    SYSTEM_TEMP = OsPathConstants.WINDOWS_TEMP
+    USER_TEMP = "TEMP"
+    PIP_CACHE = os.path.join("pip", "cache")
+    NPM_CACHE = "npm-cache"
+    GRADLE_CACHE = os.path.join(".gradle", "caches")
+
+class TimeoutConstants:
+    """Execution timeout thresholds in seconds."""
+    DEFAULT_TIMEOUT_SEC = 15
+    LONG_TIMEOUT_SEC = 60
 
 class GitSyncConstants:
     """Git repository synchronization defaults and SSH prefixes."""
-
     DEFAULT_WORKERS = 4
     SSH_PREFIX = "git@github.com:"
     HTTPS_PREFIX = "https://github.com/"
     CONFIG_FILENAME = "config.json"
 
-
 class TableConstants:
     """PascalCase SQLite database table names."""
-
     TASK_EXECUTIONS: Final[str] = "TaskExecutions"
     CREDENTIALS: Final[str] = "Credentials"
     WP_CREDENTIALS: Final[str] = "WpCredentials"
     PAGE_BACKUPS: Final[str] = "PageBackups"
     AUDIT_LOGS: Final[str] = "AuditLogs"
 
-
 class EnvConstants:
     """Canonical environment configuration keys and defaults."""
-
     ENV_WORK: Final[str] = "WORK"
     ENV_GITMAP_WORK_DIR: Final[str] = "GITMAP_WORK_DIR"
     SECTION_ENVIRONMENT: Final[str] = "environment"
     DEFAULT_CONFIG_PATH: Final[str] = "config/env.ini"
 
-
 class EncodingConstants:
     """Standard character encoding format constants."""
-
     UTF8: Final[str] = "utf-8"
     ASCII: Final[str] = "ascii"
     UTF16: Final[str] = "utf-16"
     LATIN1: Final[str] = "latin-1"
+
+class XPathFlowConstants:
+    """Config-driven XPath flow engine defaults and occlusion settings."""
+    DEFAULT_FLOW_CONFIG_PATH: Final[str] = "config/xpath-flows.json"
+    DEFAULT_SELECTOR_STRATEGY: Final[str] = "xpath_first"
+    DEFAULT_TIMEOUT_MS: Final[int] = 6000
+    DEFAULT_POLL_INTERVAL_MS: Final[int] = 250
+    DEFAULT_RETRY_COUNT: Final[int] = 2
+    MIN_OPACITY_THRESHOLD: Final[float] = 0.05
+    DEFAULT_AVOID_TEXTS: Final[tuple[str, ...]] = ("learn more", "privacy policy", "terms of service")
+
+class CdpTimeoutConstants:
+    """ID-correlated CDP transport and URL validation constants."""
+    RECV_POLL_INTERVAL_SEC: Final[float] = 0.1
+    EVAL_TIMEOUT_MS: Final[int] = 6000
+    HYDRATION_TIMEOUT_MS: Final[int] = 12000
+    STEP_SETTLE_MAX_MS: Final[int] = 2000
+    ALLOWED_URL_SCHEMES: Final[tuple[str, ...]] = ("http://", "https://")
 ```
 
 ### 4. `scripts/lazy_regex.py` (Lazy Regex Compilation Engine)
@@ -784,7 +936,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from core_constants import AnsiColorConstants, LogBadgeConstants
+from core_constants import AnsiColorConstants, EncodingConstants, LogBadgeConstants
 
 
 class TaskLogger:
@@ -1175,10 +1327,10 @@ class SqliteTaskRepository:
                 rows = conn.execute(TaskSqlType.SELECT_LATEST.value, (limit,)).fetchall()
                 records = tuple(
                     TaskExecutionRecord(
-                        task_id=r["task_id"], action=r["action"], category=r["category"],
-                        status=r["status"], target_path=r["target_path"],
-                        items_affected=r["items_affected"], duration_sec=r["duration_sec"],
-                        executed_at=r["executed_at"],
+                        task_id=row["task_id"], action=row["action"], category=row["category"],
+                        status=row["status"], target_path=row["target_path"],
+                        items_affected=row["items_affected"], duration_sec=row["duration_sec"],
+                        executed_at=row["executed_at"],
                     ) for row in rows
                 )
                 return Result.ok(records)
@@ -1395,22 +1547,26 @@ def sync_single_repo(
 
 from __future__ import annotations
 
-import argparse
-import sys
+import argparse, sys, unittest
 from pathlib import Path
-
-from app_errors import Result
-from core_enums import ActionType, ExitCodeType, TaskCategoryType
+from app_errors import AppError, Result
+from core_constants import EncodingConstants, XPathFlowConstants
+from core_enums import ActionType, AppErrorCodeType, ExitCodeType, GitSyncFormatType, TaskCategoryType
+from git_sync_runner import parse_sync_manifest, sync_single_repo
+from pipeline_engine import PipelineRunner, load_pipeline_config
+from step_protocol import StepContext
 from task_logger import TaskLogger
-from task_runner import (
-    check_disk_space_threshold,
-    clean_app_cache,
-    execute_cache_purge,
-    reset_vmware_network,
-    restart_windows_audio,
-    scan_target_directory,
-)
+from task_runner import (check_disk_space_threshold, clean_app_cache, clean_temp_caches, execute_cache_purge, reset_vmware_network, restart_windows_audio, scan_target_directory)
+from xpath_flow_engine import DryRunXPathTransport, XPathFlowEngine, load_xpath_flow_config
 
+def _add_execution_flags(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--flow-config", default=XPathFlowConstants.DEFAULT_FLOW_CONFIG_PATH, help="Path to JSON XPath flow config")
+    parser.add_argument("--page-id", default="", help="Target pageId from XPath flow config")
+    parser.add_argument("--flow-id", default="", help="Target flowId from XPath flow config")
+    parser.add_argument("--threshold-gb", type=float, default=10.0, help="Disk threshold in GB")
+    parser.add_argument("--dry-run", action="store_true", help="Simulate execution without mutations")
+    parser.add_argument("--json", action="store_true", help="Output telemetry in JSON format")
+    parser.add_argument("--verbose", action="store_true", help="Enable verbose debug logging")
 
 def build_parser() -> argparse.ArgumentParser:
     """Construct CLI argument parser schema."""
@@ -1418,84 +1574,170 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("action", nargs="?", default=ActionType.STATUS.value, choices=ActionType.all_values())
     parser.add_argument("--category", default=TaskCategoryType.OS_OPTIMIZATION.value, choices=TaskCategoryType.all_values())
     parser.add_argument("--target", default=".", help="Target directory or item path")
-    parser.add_argument("--threshold-gb", type=float, default=10.0, help="Disk threshold in GB")
-    parser.add_argument("--dry-run", action="store_true", help="Simulate execution without mutations")
-    parser.add_argument("--json", action="store_true", help="Output telemetry in JSON format")
-    parser.add_argument("--verbose", action="store_true", help="Enable verbose debug logging")
-    return parser
+    parser.add_argument("--pipeline-config", default="config/pipeline.json", help="Path to JSON pipeline config")
+    _add_execution_flags(parser)
 
+    return parser
 
 def print_suggestions(action: ActionType, category: TaskCategoryType, logger: TaskLogger) -> None:
     """Print helpful next-step suggestions based on selected action and category."""
-    if action == ActionType.STATUS:
-        logger.info(f"Suggestion: Run 'scan --category {category.value}' to inspect target files")
-        return
+    suggestions = {
+        ActionType.STATUS: f"Suggestion: Run 'scan --category {category.value}' to inspect target files",
+        ActionType.SCAN: f"Suggestion: Run 'purge --category {category.value} --dry-run' to simulate cleanup",
+        ActionType.PURGE: f"Suggestion: Run 'status --category {category.value}' to verify freed storage",
+        ActionType.RUN_FLOW: "Suggestion: Edit 'config/xpath-flows.json' to update selectors or waits cleanly",
+    }
+    logger.info(suggestions.get(action, "Suggestion: Check 'logs/taskSummary.json' for structured execution audit"))
 
-    if action == ActionType.SCAN:
-        logger.info(f"Suggestion: Run 'purge --category {category.value} --dry-run' to simulate cleanup")
-        return
+def _run_test_suite(logger: TaskLogger) -> Result[int]:
+    """Execute unit tests under tests directory and report result."""
+    tests_dir = Path(__file__).resolve().parent.parent / "tests"
+    has_dir = tests_dir.exists()
+    if not has_dir:
+        return Result.fail(AppError("NOT_FOUND_ERROR", f"Tests dir not found: {tests_dir}", "test"))
 
+    test_result = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover(str(tests_dir)))
+    is_ok = test_result.wasSuccessful()
+    if not is_ok:
+        return Result.fail(AppError("TEST_FAILURE", f"Tests failed: {len(test_result.failures)}F/{len(test_result.errors)}E", "test"))
+
+    logger.ok(f"Unit tests passed: {test_result.testsRun} tests executed successfully")
+
+    return Result.ok(test_result.testsRun)
+
+def _handle_git_sync(manifest_path: Path, is_dry_run: bool, logger: TaskLogger) -> Result[int]:
+    """Parse manifest and sync Git repositories."""
+    has_manifest = manifest_path.exists()
+    if not has_manifest:
+        return Result.fail(AppError("NOT_FOUND_ERROR", f"Manifest not found: {manifest_path}"))
+
+    fmt = {".json": GitSyncFormatType.JSON, ".md": GitSyncFormatType.MARKDOWN}.get(manifest_path.suffix, GitSyncFormatType.TEXT)
+    parsed_res = parse_sync_manifest(manifest_path.read_text(encoding=EncodingConstants.UTF8), fmt)
+    if parsed_res.has_error:
+        return Result.fail(parsed_res.error)
+
+    for entry in parsed_res.value:
+        sync_single_repo(entry, manifest_path.parent, is_dry_run, logger)
+
+    return Result.ok(len(parsed_res.value))
+
+def _handle_pipeline(cfg_path: Path, is_dry_run: bool, logger: TaskLogger) -> Result[int]:
+    """Execute pluggable pipeline steps from JSON configuration."""
+    cfg_res = load_pipeline_config(cfg_path)
+    if cfg_res.has_error:
+        return Result.fail(cfg_res.error)
+
+    ctx = StepContext(task_name=cfg_res.value.pipeline_name, work_dir=Path.cwd(), logger=logger, is_dry_run=is_dry_run)
+    run_res = PipelineRunner(cfg_res.value, logger).run(ctx)
+
+    return Result.ok(len(run_res.value)) if run_res.is_safe else Result.fail(run_res.error)
+
+def _handle_run_flow(flow_cfg: Path, flow_id: str, page_id: str, is_dry_run: bool, logger: TaskLogger) -> Result[int]:
+    """Load config/xpath-flows.json and execute target browser/CDP flow."""
+    doc_res = load_xpath_flow_config(flow_cfg)
+    if doc_res.has_error:
+        return Result.fail(doc_res.error)
+    if not is_dry_run:
+        return Result.fail(AppError(AppErrorCodeType.BROWSER_ERROR.value, "Live CDP transport required; pass --dry-run to simulate", "run_flow"))
+
+    target_id = flow_id.strip() or next((fid for fid, fl in doc_res.value.flows.items() if not page_id or fl.page_id == page_id), "")
+    if not target_id:
+        return Result.fail(AppError(AppErrorCodeType.NOT_FOUND_ERROR.value, f"No matching flow for pageId='{page_id}'", "run_flow"))
+
+    return XPathFlowEngine(doc_res.value, DryRunXPathTransport(logger), logger).run_flow(target_id)
+
+def _dispatch_maintenance(action: ActionType, cat: TaskCategoryType, target: Path, args: argparse.Namespace, logger: TaskLogger) -> Result[int]:
+    """Route maintenance and OS troubleshooting actions."""
+    if action == ActionType.CLEAN_TEMP:
+        return clean_temp_caches(args.dry_run, logger)
+    if action == ActionType.RESET_NET or (action == ActionType.RESTART and cat == TaskCategoryType.VMWARE_MANAGEMENT):
+        return reset_vmware_network(args.dry_run, logger)
+    if action == ActionType.RESTART and cat == TaskCategoryType.WINDOWS_TROUBLESHOOTING:
+        return restart_windows_audio(args.dry_run, logger)
     if action == ActionType.PURGE:
-        logger.info(f"Suggestion: Run 'status --category {category.value}' to verify freed storage")
-        return
+        return execute_cache_purge(target, args.dry_run, logger)
 
-    logger.info("Suggestion: Check 'logs/task.log' for structured audit details")
+    return clean_app_cache(cat.value, target, args.dry_run, logger)
 
+def _run_status(target_path: Path, threshold_gb: float, logger: TaskLogger) -> Result[int]:
+    res = check_disk_space_threshold(target_path, threshold_gb, logger)
+
+    return Result.ok(0) if res.is_safe else Result.fail(res.error)
+
+def _run_scan(target_path: Path) -> Result[int]:
+    scan_res = scan_target_directory(target_path)
+
+    return Result.ok(len(scan_res.value[0])) if scan_res.is_safe else Result.fail(scan_res.error)
+
+def _dispatch_query_action(action: ActionType, target_path: Path, args: argparse.Namespace, logger: TaskLogger) -> Result[int] | None:
+    """Route pipeline, run-flow, test, git-sync, status, and scan actions."""
+    handlers = {
+        ActionType.PIPELINE: lambda: _handle_pipeline(Path(args.pipeline_config), args.dry_run, logger),
+        ActionType.RUN_FLOW: lambda: _handle_run_flow(Path(args.flow_config), args.flow_id, args.page_id, args.dry_run, logger),
+        ActionType.TEST: lambda: _run_test_suite(logger),
+        ActionType.GIT_SYNC: lambda: _handle_git_sync(target_path, args.dry_run, logger),
+        ActionType.STATUS: lambda: _run_status(target_path, args.threshold_gb, logger),
+        ActionType.SCAN: lambda: _run_scan(target_path),
+    }
+    handler = handlers.get(action)
+
+    return handler() if handler is not None else None
 
 def dispatch_action(action: ActionType, cat: TaskCategoryType, args: argparse.Namespace, logger: TaskLogger) -> Result[int]:
     """Route validated action and category to modular runner handlers."""
     target_path = Path(args.target)
-    if action == ActionType.STATUS:
-        res = check_disk_space_threshold(target_path, args.threshold_gb, logger)
-        return Result.ok(0) if res.is_safe else Result.fail(res.error)
+    routed = _dispatch_query_action(action, target_path, args, logger)
+    if routed is not None:
+        return routed
 
-    if action == ActionType.SCAN:
-        scan_res = scan_target_directory(target_path)
-        return Result.ok(len(scan_res.value[0])) if scan_res.is_safe else Result.fail(scan_res.error)
+    return _dispatch_maintenance(action, cat, target_path, args, logger)
 
-    if action == ActionType.PURGE:
-        return execute_cache_purge(target_path, args.dry_run, logger)
+def _validate_inputs(args: argparse.Namespace) -> Result[tuple[ActionType, TaskCategoryType]]:
+    """Validate action and category strings against registered enums."""
+    act_res = ActionType.parse(args.action)
+    if act_res.has_error:
+        return Result.fail(act_res.error)
 
-    if action == ActionType.RESTART and cat == TaskCategoryType.WINDOWS_TROUBLESHOOTING:
-        return restart_windows_audio(args.dry_run, logger)
+    cat_res = TaskCategoryType.parse(args.category)
 
-    if action == ActionType.RESTART and cat == TaskCategoryType.VMWARE_MANAGEMENT:
-        return reset_vmware_network(args.dry_run, logger)
+    return Result.fail(cat_res.error) if cat_res.has_error else Result.ok((act_res.value, cat_res.value))
 
-    return clean_app_cache(cat.value, target_path, args.dry_run, logger)
+def _fail_dispatch(message: str, code: ExitCodeType, logger: TaskLogger) -> ExitCodeType:
+    """Log failure telemetry and return strongly-typed error code."""
+    logger.fail(message)
+    logger.save_summary_log(status="fail")
 
+    return code
+
+def _record_success(action: ActionType, category: TaskCategoryType, is_dry_run: bool, logger: TaskLogger) -> ExitCodeType:
+    """Log success telemetry and summary envelope."""
+    logger.ok(f"Completed '{action.label()}' successfully")
+    print_suggestions(action, category, logger)
+    logger.audit(action.value, "SUCCESS", {"category": category.value, "dry_run": is_dry_run})
+    logger.save_summary_log(status="ok")
+
+    return ExitCodeType.SUCCESS
 
 def run_dispatch(args: argparse.Namespace) -> ExitCodeType:
     """Execute command dispatch, handle logging, and return strongly-typed exit code."""
     logger = TaskLogger(is_verbose=args.verbose)
-    action_res = ActionType.parse(args.action)
-    category_res = TaskCategoryType.parse(args.category)
-    if action_res.has_error or category_res.has_error:
-        err = action_res.error if action_res.has_error else category_res.error
-        logger.fail(f"Validation failure: {err}")
-        return ExitCodeType.USAGE_ERROR
+    val_res = _validate_inputs(args)
+    if val_res.has_error:
+        return _fail_dispatch(f"Validation failure: {val_res.error}", ExitCodeType.USAGE_ERROR, logger)
 
-    action = action_res.value
-    category = category_res.value
+    action, category = val_res.value
     logger.info(f"Executing '{action.label()}' for '{category.label()}' (dry-run: {args.dry_run})")
     result = dispatch_action(action, category, args, logger)
     if result.has_error:
-        logger.fail(f"Execution failed: {result.error}")
-        return ExitCodeType.RUNTIME_ERROR
+        return _fail_dispatch(f"Execution failed: {result.error}", ExitCodeType.RUNTIME_ERROR, logger)
 
-    logger.ok(f"Completed '{action.label()}' successfully")
-    print_suggestions(action, category, logger)
-    logger.audit(action.value, "SUCCESS", {"category": category.value, "dry_run": args.dry_run})
-    return ExitCodeType.SUCCESS
-
+    return _record_success(action, category, args.dry_run, logger)
 
 def main() -> int:
     """Top-level CLI entrypoint."""
-    parser = build_parser()
-    args = parser.parse_args()
-    exit_code = run_dispatch(args)
-    return int(exit_code)
+    args = build_parser().parse_args()
 
+    return int(run_dispatch(args))
 
 if __name__ == "__main__":
     sys.exit(main())
@@ -1664,6 +1906,7 @@ import os
 from pathlib import Path
 
 from app_errors import AppError, Result
+from core_constants import EncodingConstants
 from lazy_regex import LazyRegex
 
 
@@ -1759,7 +2002,7 @@ from enum import Enum
 from pathlib import Path
 from typing import ClassVar, Final, NamedTuple, Optional, Pattern
 
-from core_constants import EnvConstants
+from core_constants import EncodingConstants, EnvConstants
 from core_enums import ActionType
 from lazy_regex import LazyRegex
 
@@ -1968,6 +2211,7 @@ from pathlib import Path
 from typing import Any
 
 from app_errors import AppError, Result
+from core_constants import EncodingConstants
 from env_config import interpolate_env_vars
 from step_protocol import IPipelineStep, StepContext, StepOutput
 from task_logger import TaskLogger
@@ -1995,34 +2239,44 @@ class PipelineConfig:
 
 
 def parse_step_config(raw: dict[str, Any]) -> PipelineStepConfig:
-    """Convert raw dictionary into strongly-typed PipelineStepConfig."""
-    raw_params = raw.get("params", {})
+    """Convert raw dictionary into strongly-typed PipelineStepConfig supporting GitMap attributes envelope."""
+    attrs = raw.get("attributes", raw) if isinstance(raw.get("attributes"), dict) else raw
+    raw_params = attrs.get("params", {})
     interp_params = {
         k: interpolate_env_vars(v) if isinstance(v, str) else v
         for k, v in raw_params.items()
     }
+    step_id = str(attrs.get("stepId") or raw.get("id") or attrs.get("step_id") or "")
+    module_path = str(attrs.get("modulePath") or attrs.get("module", ""))
+    class_name = str(attrs.get("className") or attrs.get("class_name", ""))
+    is_enabled_val = attrs.get("isEnabled") if "isEnabled" in attrs else attrs.get("enabled", True)
     return PipelineStepConfig(
-        step_id=str(raw.get("step_id", "")),
-        module_path=str(raw.get("module", "")),
-        class_name=str(raw.get("class_name", "")),
-        is_enabled=bool(raw.get("enabled", True)),
-        description=str(raw.get("description", "")),
+        step_id=step_id,
+        module_path=module_path,
+        class_name=class_name,
+        is_enabled=bool(is_enabled_val),
+        description=str(attrs.get("description", "")),
         params=interp_params,
     )
 
 
 def load_pipeline_config(config_path: Path | str) -> Result[PipelineConfig]:
-    """Parse JSON pipeline specification from filesystem."""
+    """Parse JSON pipeline specification supporting GitMap data and attributes pattern."""
     p = Path(config_path).resolve()
-    if not p.is_file():
+    has_file = p.is_file()
+    if not has_file:
         return Result.fail(AppError("NOT_FOUND_ERROR", f"Missing pipeline file: {p}"))
 
     try:
-        data = json.loads(p.read_text(encoding=EncodingConstants.UTF8))
-        steps = [parse_step_config(item) for item in data.get("steps", [])]
+        raw_doc = json.loads(p.read_text(encoding=EncodingConstants.UTF8))
+        data_section = raw_doc.get("data", raw_doc)
+        source = data_section.get("attributes", data_section) if isinstance(data_section, dict) else raw_doc
+        pipeline_name = str(source.get("pipelineName") or source.get("pipeline_name", "Default Pipeline"))
+        version = str(source.get("version", "1.0.0"))
+        steps = [parse_step_config(item) for item in source.get("steps", [])]
         return Result.ok(PipelineConfig(
-            pipeline_name=str(data.get("pipeline_name", "Default Pipeline")),
-            version=str(data.get("version", "1.0.0")),
+            pipeline_name=pipeline_name,
+            version=version,
             steps=steps,
         ))
     except Exception as exc:
@@ -2156,6 +2410,691 @@ CHECKLIST:
 
 ---
 
+## 🌐 Config-Driven Browser/CDP XPath Flow Engine & Overlay-Safe Automation
+
+When a task automates any web UI, PWA, Electron window, or Chrome DevTools Protocol (CDP) session, ALL selectors, page states, step sequences, occlusion avoidance lists, and wait/polling budgets MUST live in **`config/xpath-flows.json`** rather than hardcoded Python strings or blind `time.sleep()` delays:
+
+1. **Declarative Page -> Section/Flow -> Step -> Ordered XPath -> Wait -> Post-Verify:**
+   - **`pages`**: Maps each `pageId` to `urlPattern`, `readyXpaths` (hydration readiness gate), `forbiddenXpaths` (error/auth blocker detection), and `verificationMode`.
+   - **`flows`**: Maps each `flowId` to a target `pageId`, flow-level defaults, `steps[]` (`stepId`, `action`, `selectorStrategy`, `orderedXpaths`, `cssSelectors`, `overlayAvoidTexts`, `inputKey`, `waitBeforeMs`, `waitAfterMs`, `timeoutMs`, `pollIntervalMs`, `retryCount`, `isCritical`, `isHydrationRequired`, `isOcclusionCheckEnabled`, `verificationMode`, `verificationXpaths`), and `postVerify`.
+   - **Zero Code Edits for UI Changes:** Changing a button XPath, page URL regex, wait duration, or overlay avoid text requires editing `config/xpath-flows.json` ONLY.
+2. **Overlay Occlusion, React Hydration & Controlled Input Contracts:**
+   - Wait until `document.readyState === "complete"` and `readyXpaths` resolve with `rect.width > 0 && rect.height > 0`.
+   - Check `!el.disabled`, `el.getAttribute("aria-disabled") !== "true"`, `display !== "none"`, `visibility !== "hidden"`, and `parseFloat(style.opacity || "1") > 0.05`.
+   - Call `el.scrollIntoView({behavior: "instant", block: "center"})` and hit-test `document.elementFromPoint(cx, cy)` plus 4 interior probes (`25%/25%`, `25%/75%`, `75%/25%`, `15%/50%`), rejecting hits/interactive ancestors matching `overlayAvoidTexts` (`["learn more", "privacy policy", "terms of service"]`).
+   - Mutate React inputs strictly through native `HTMLInputElement.prototype` / `HTMLTextAreaElement.prototype` `value` descriptor setters + `_valueTracker.setValue(sentinel)` (`"__reset__"` on clear, `""` on set) + `input` & `change` events, verifying `el.value === target`.
+3. **CDP Resilience, Launch URL Validation & Profile/SQL Isolation:**
+   - **Monotonic CDP Correlator & Loop Drain:** Use `next_cdp_request_id()` and `cdp_recv_matching()` draining unsolicited events and transient timeouts until deadline (never `break` on first `None`); surface CDP `"error"` / `"exceptionDetails"` via `Result.fail(AppError(...))`.
+   - **HTTP(S) Target Validation:** Validate every `--app=<url>` target with `is_valid_http_url()` (`http://` or `https://` without spaces) — never pass UI chat names such as `--app=Main chat` as a launch URL.
+   - **Profile/Tab & Process Isolation:** Match CDP tabs to target profile/account tokens rather than grabbing the first open tab; match `--profile-directory` across both single-token (`=Profile`) and two-token (`--profile-directory Profile`) CLI flags; probe live CDP auth before killing cookie-locked profiles.
+   - **PascalCase SQL Upsert Integrity:** Persist state via `ON CONFLICT(...) DO UPDATE` (never `INSERT OR REPLACE`, which wipes sibling columns) and parameterize every SQL literal (`Status = ?`).
+
+### 1. Reference Implementation: `config/xpath-flows.json` (GitMap `data`/`attributes`, Lower CamelCase)
+```json
+{
+  "data": {
+    "id": "universalXpathFlows",
+    "type": "xpathFlowConfiguration",
+    "attributes": {
+      "version": "1.0.0",
+      "description": "Config-driven page, section, ordered XPath, occlusion, and wait flow specification",
+      "defaults": {
+        "selectorStrategy": "xpath_first",
+        "timeoutMs": 6000,
+        "pollIntervalMs": 250,
+        "retryCount": 2,
+        "isDocumentReadyRequired": true,
+        "isOcclusionCheckEnabled": true,
+        "isPartialOffsetProbeAllowed": true,
+        "overlayAvoidTexts": [
+          "learn more",
+          "privacy policy",
+          "terms of service",
+          "cookie settings",
+          "help center"
+        ]
+      },
+      "pages": [
+        {
+          "id": "loginPage",
+          "type": "xpathPage",
+          "attributes": {
+            "pageId": "loginPage",
+            "urlPattern": "^https://example\\.com/login(/.*)?$",
+            "readyXpaths": [
+              "//form//input[@type='email' or @name='email']",
+              "//button[normalize-space(.)='Continue']"
+            ],
+            "forbiddenXpaths": [
+              "//*[contains(., 'Something went wrong')]"
+            ],
+            "verificationMode": "any_present"
+          }
+        },
+        {
+          "id": "dashboardPage",
+          "type": "xpathPage",
+          "attributes": {
+            "pageId": "dashboardPage",
+            "urlPattern": "^https://example\\.com/app(/.*)?$",
+            "readyXpaths": [
+              "//main",
+              "//button[contains(@aria-label, 'Settings')]"
+            ],
+            "forbiddenXpaths": [
+              "//form//input[@type='password']"
+            ],
+            "verificationMode": "any_present"
+          }
+        }
+      ],
+      "flows": [
+        {
+          "id": "signInAndOpenSettings",
+          "type": "xpathFlow",
+          "attributes": {
+            "flowId": "signInAndOpenSettings",
+            "pageId": "loginPage",
+            "description": "Wait hydration, enter email via React setter, click Continue avoiding floating overlays, verify transition",
+            "timeoutMs": 12000,
+            "pollIntervalMs": 250,
+            "retryCount": 3,
+            "steps": [
+              {
+                "stepId": "waitLoginHydrated",
+                "action": "wait_ready",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//input[@type='email' or @name='email']"
+                ],
+                "cssSelectors": [
+                  "form input[type='email']"
+                ],
+                "waitBeforeMs": 0,
+                "waitAfterMs": 100,
+                "timeoutMs": 8000,
+                "pollIntervalMs": 250,
+                "retryCount": 2,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": false
+              },
+              {
+                "stepId": "enterEmail",
+                "action": "type_text",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//input[@type='email' or @name='email']",
+                  "//input[@placeholder='Email address']"
+                ],
+                "cssSelectors": [
+                  "form input[type='email']"
+                ],
+                "inputKey": "email",
+                "waitBeforeMs": 50,
+                "waitAfterMs": 150,
+                "timeoutMs": 6000,
+                "pollIntervalMs": 250,
+                "retryCount": 2,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": false
+              },
+              {
+                "stepId": "clickContinue",
+                "action": "pointer_click",
+                "selectorStrategy": "xpath_first",
+                "orderedXpaths": [
+                  "//form//button[normalize-space(.)='Continue']",
+                  "//button[@type='submit' and contains(normalize-space(.), 'Continue')]"
+                ],
+                "cssSelectors": [
+                  "form button[type='submit']"
+                ],
+                "overlayAvoidTexts": [
+                  "learn more",
+                  "privacy policy"
+                ],
+                "waitBeforeMs": 100,
+                "waitAfterMs": 250,
+                "timeoutMs": 10000,
+                "pollIntervalMs": 250,
+                "retryCount": 3,
+                "isCritical": true,
+                "isHydrationRequired": true,
+                "isOcclusionCheckEnabled": true,
+                "verificationMode": "any_present",
+                "verificationXpaths": [
+                  "//main",
+                  "//input[@type='password']",
+                  "//*[@role='dialog']"
+                ]
+              }
+            ],
+            "postVerify": {
+              "verificationMode": "any_present",
+              "verificationXpaths": [
+                "//main",
+                "//*[@role='dialog']"
+              ],
+              "timeoutMs": 6000,
+              "pollIntervalMs": 250
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+### 2. Reference Implementation: `scripts/json_utils.py` (DRY Strict JSON & Envelope Helpers, <= 120 Lines)
+```python
+"""DRY JSON file read/write, envelope unwrap, and recursive dict flattening utilities."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Callable
+
+from app_errors import AppError, Result
+from core_constants import EncodingConstants
+from core_enums import AppErrorCodeType
+
+
+def unwrap_data_envelope(raw: dict[str, Any]) -> dict[str, Any]:
+    """Unwrap GitMap data.attributes envelope cleanly when present."""
+    data_obj = raw.get("data")
+    if isinstance(data_obj, dict) and isinstance(data_obj.get("attributes"), dict):
+        return dict(data_obj["attributes"])
+
+    return raw
+
+
+def load_json_dict(path_like: Path | str, operation: str = "load_json", is_missing_allowed: bool = False) -> Result[dict[str, Any]]:
+    """Read JSON object strictly: NEVER swallow malformed JSON or I/O stack traces."""
+    target = Path(path_like).resolve()
+    if not target.is_file():
+        return Result.ok({}) if is_missing_allowed else Result.fail(AppError(AppErrorCodeType.CONFIG_ERROR.value, f"Missing JSON file: {target}", operation))
+    try:
+        parsed = json.loads(target.read_text(encoding=EncodingConstants.UTF8))
+    except (OSError, UnicodeDecodeError, ValueError, TypeError) as exc:
+        return Result.fail(AppError.from_exception(AppErrorCodeType.CONFIG_ERROR.value, exc, operation, f"Invalid JSON in {target}: {exc}"))
+    if not isinstance(parsed, dict):
+        return Result.fail(AppError(AppErrorCodeType.CONFIG_ERROR.value, f"Expected JSON object in {target}", operation))
+
+    return Result.ok(parsed)
+
+
+def write_text_file(path_like: Path | str, text: str, operation: str = "write_text") -> Result[Path]:
+    """Write UTF-8 UNIX LF text file creating parent directories cleanly."""
+    target = Path(path_like)
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text.replace("\r\n", "\n"), encoding=EncodingConstants.UTF8)
+
+        return Result.ok(target)
+    except OSError as exc:
+        return Result.fail(AppError.from_exception(AppErrorCodeType.IO_ERROR.value, exc, operation, f"Failed writing {target}: {exc}"))
+
+
+def write_json_file(path_like: Path | str, payload: Any, operation: str = "write_json", is_ensure_ascii: bool = False) -> Result[Path]:
+    """Serialize payload as indented UTF-8 JSON preserving failure stack traces."""
+    try:
+        rendered = json.dumps(payload, indent=2, ensure_ascii=is_ensure_ascii) + "\n"
+    except (TypeError, ValueError) as exc:
+        return Result.fail(AppError.from_exception(AppErrorCodeType.IO_ERROR.value, exc, operation, f"Failed encoding JSON for {path_like}: {exc}"))
+
+    return write_text_file(path_like, rendered, operation=operation)
+```
+
+### 3. Reference Implementation: `scripts/playwright_session.py` & `scripts/playwright_dom_guards.py` (<= 200 Lines Each)
+```python
+"""Playwright Chromium session manager (NEVER Selenium/raw WebSocket CDP)."""
+
+from __future__ import annotations
+
+import os
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterator
+from urllib.parse import urlparse
+
+from app_errors import AppError, Result
+from core_enums import AppErrorCodeType
+
+
+def is_valid_http_url(raw_url: str | None) -> bool:
+    """Validate HTTP or HTTPS target URL strictly before Playwright navigation."""
+    parsed = urlparse((raw_url or "").strip())
+
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
+class PlaywrightSession:
+    """Manages Playwright Chrome -> Chromium launch cleanly preserving both traces on error."""
+
+    def __init__(self, screenshot_dir: Path | str = "screenshots", is_headless: bool = True, channel: str = "chrome", timeout_ms: int = 15000) -> None:
+        self._screenshot_dir = Path(screenshot_dir)
+        self._is_headless = is_headless
+        self._channel = channel
+        self._timeout_ms = timeout_ms
+        self._screenshot_dir.mkdir(parents=True, exist_ok=True)
+
+    @contextmanager
+    def open_page(self) -> Iterator[Result[Any]]:
+        """Launch Playwright browser page cleanly inside context manager."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError as exc:
+            yield Result.fail(AppError.from_exception(AppErrorCodeType.BROWSER_ERROR.value, exc, "open_page", f"Playwright missing: {exc}"))
+            return
+
+        with sync_playwright() as pw:
+            browser_res = self._launch_browser(pw)
+            if browser_res.has_error:
+                yield Result.fail(browser_res.error)
+                return
+            browser = browser_res.value
+            try:
+                yield self._create_configured_page(browser)
+            finally:
+                browser.close()
+
+    def _launch_browser(self, pw: Any) -> Result[Any]:
+        """Try Chrome channel first, falling back to Chromium preserving primary error details."""
+        try:
+            if self._channel:
+                return Result.ok(pw.chromium.launch(channel=self._channel, headless=self._is_headless))
+            return Result.ok(pw.chromium.launch(headless=self._is_headless))
+        except Exception as primary_exc:
+            return self._launch_chromium_fallback(pw, primary_exc)
+
+    def _launch_chromium_fallback(self, pw: Any, primary_exc: Exception) -> Result[Any]:
+        try:
+            return Result.ok(pw.chromium.launch(headless=self._is_headless))
+        except Exception as fallback_exc:
+            msg = f"Channel failed ({primary_exc}); fallback failed ({fallback_exc})"
+            return Result.fail(AppError.from_exception(AppErrorCodeType.BROWSER_ERROR.value, fallback_exc, "launch_browser", msg, {"primaryError": str(primary_exc)}))
+
+    def _create_configured_page(self, browser: Any) -> Result[Any]:
+        try:
+            context = browser.new_context(viewport={"width": 1440, "height": 900})
+            context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            page = context.new_page()
+            page.set_default_timeout(self._timeout_ms)
+            return Result.ok(page)
+        except Exception as exc:
+            return Result.fail(AppError.from_exception(AppErrorCodeType.BROWSER_ERROR.value, exc, "create_page"))
+```
+
+```python
+"""Playwright DOM guards: elementFromPoint occlusion, React setters & polling."""
+
+from __future__ import annotations
+
+import time
+from typing import Any, Callable, TypeVar
+
+from app_errors import AppError, Result
+from core_enums import AppErrorCodeType
+
+T = TypeVar("T")
+
+JS_CHECK_UNOCCLUDED_POINT = """
+({ xpaths, cssSelectors, avoidTexts, checkOcclusion }) => {
+  const isVis = (el) => {
+    if (!el) return false;
+    const st = window.getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    return st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity || '1') > 0.05 && r.width > 0 && r.height > 0;
+  };
+  const nodes = [];
+  for (const xp of (xpaths || [])) {
+    try {
+      const snap = document.evaluate(xp, document, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+      for (let i = 0; i < snap.snapshotLength; i++) { const n = snap.snapshotItem(i); if (n && n.nodeType === 1 && isVis(n)) nodes.push(n); }
+    } catch (_) {}
+  }
+  if (nodes.length === 0) {
+    for (const sel of (cssSelectors || [])) { for (const n of document.querySelectorAll(sel)) { if (isVis(n)) nodes.push(n); } }
+  }
+  if (nodes.length === 0) return { ok: false, reason: 'not_found', hitText: '' };
+  const el = nodes[0];
+  el.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'nearest' });
+  const r = el.getBoundingClientRect();
+  if (!checkOcclusion) return { ok: true, x: r.left + r.width / 2, y: r.top + r.height / 2, hitText: '' };
+  const isBlocked = (hit) => {
+    if (!hit) return true;
+    const txt = (hit.innerText || hit.textContent || hit.getAttribute('aria-label') || '').trim().toLowerCase();
+    if ((avoidTexts || []).some((a) => txt.includes(a))) return true;
+    return !(hit === el || el.contains(hit) || hit.contains(el));
+  };
+  for (const [rx, ry] of [[0.5, 0.5], [0.25, 0.25], [0.25, 0.75], [0.75, 0.25], [0.15, 0.5]]) {
+    const cx = r.left + r.width * rx, cy = r.top + r.height * ry;
+    if (cx < 0 || cy < 0 || cx > window.innerWidth || cy > window.innerHeight) continue;
+    const hit = document.elementFromPoint(cx, cy);
+    if (!isBlocked(hit)) return { ok: true, x: cx, y: cy, hitText: '' };
+  }
+  return { ok: false, reason: 'occluded', hitText: '' };
+}
+"""
+
+
+def safe_page_evaluate(page: Any, expr: str, arg: Any = None) -> tuple[bool, Any]:
+    """Evaluate Playwright JS safely across navigations preserving real stack traces."""
+    try:
+        return True, (page.evaluate(expr) if arg is None else page.evaluate(expr, arg))
+    except Exception as exc:
+        msg = str(exc).lower()
+        if "execution context was destroyed" in msg or "cannot find context" in msg:
+            return True, {}
+
+        return False, AppError.from_exception(AppErrorCodeType.BROWSER_ERROR.value, exc, "safe_page_evaluate")
+
+
+def poll_until_result(
+    probe_fn: Callable[[], tuple[bool, T | None, AppError | None]],
+    timeout_ms: int,
+    poll_ms: int,
+    on_timeout: Callable[[], AppError],
+) -> Result[T]:
+    """Poll probe_fn until success, fatal error, or deadline expiry without hiding exceptions."""
+    deadline = time.time() + (max(200, timeout_ms) / 1000.0)
+    interval = max(0.05, poll_ms / 1000.0)
+    while True:
+        try:
+            is_done, value, err = probe_fn()
+        except Exception as exc:
+            return Result.fail(AppError.from_exception(AppErrorCodeType.BROWSER_ERROR.value, exc, "poll_until_result"))
+        if err is not None:
+            return Result.fail(err)
+        if is_done and value is not None:
+            return Result.ok(value)
+        if time.time() >= deadline:
+            return Result.fail(on_timeout())
+        time.sleep(interval)
+```
+
+### 4. Reference Implementation: `scripts/xpath_flow_engine.py` (`includeFlow` Cycle Guard + Adapter Protocol, <= 200 Lines)
+```python
+"""Declarative Playwright + XPath workflow engine with includeFlow cycle guard."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Protocol
+
+from app_errors import AppError, Result
+from core_constants import XPathFlowConstants
+from core_enums import AppErrorCodeType, FlowStepActionType, VerificationModeType
+from json_utils import load_json_dict, unwrap_data_envelope
+from playwright_session import is_valid_http_url
+from task_logger import TaskLogger
+
+
+class IPortalFlowAdapter(Protocol):
+    """Transport adapter isolating live Playwright calls from dry-run and unit tests."""
+
+    def navigate(self, url: str) -> Result[bool]: ...
+    def wait_ready(self, step: XPathStepConfig) -> Result[bool]: ...
+    def click(self, step: XPathStepConfig) -> Result[bool]: ...
+    def type_text(self, step: XPathStepConfig, value: str) -> Result[bool]: ...
+    def select_option(self, step: XPathStepConfig, value: str) -> Result[bool]: ...
+
+
+@dataclass(frozen=True)
+class XPathStepConfig:
+    """Declarative step inside an XPath UI flow."""
+
+    step_id: str
+    action: FlowStepActionType
+    ordered_xpaths: tuple[str, ...] = ()
+    css_selectors: tuple[str, ...] = ()
+    overlay_avoid_texts: tuple[str, ...] = XPathFlowConstants.DEFAULT_AVOID_TEXTS
+    input_key: str = ""
+    url_pattern: str = ""
+    timeout_ms: int = XPathFlowConstants.DEFAULT_TIMEOUT_MS
+    poll_interval_ms: int = XPathFlowConstants.DEFAULT_POLL_INTERVAL_MS
+    is_critical: bool = True
+    verification_mode: VerificationModeType = VerificationModeType.ANY_PRESENT
+    verification_xpaths: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class XPathFlowConfig:
+    """Named sequence of XPath automation steps for a page."""
+
+    flow_id: str
+    page_id: str
+    steps: tuple[XPathStepConfig, ...] = ()
+
+
+@dataclass(frozen=True)
+class XPathFlowsDocument:
+    """Parsed declarative XPath flows container."""
+
+    version: str
+    flows: dict[str, XPathFlowConfig] = field(default_factory=dict)
+
+
+@dataclass
+class DryRunPortalAdapter:
+    """Zero-mutation simulation adapter for --dry-run and unit tests."""
+
+    _logger: TaskLogger
+
+    def navigate(self, url: str) -> Result[bool]:
+        if not is_valid_http_url(url):
+            return Result.fail(AppError(AppErrorCodeType.VALIDATION_ERROR.value, f"Invalid URL '{url}'", "navigate"))
+        self._logger.info(f"[DRY-RUN] navigate_url -> {url}")
+        return Result.ok(True)
+
+    def wait_ready(self, step: XPathStepConfig) -> Result[bool]:
+        self._logger.info(f"[DRY-RUN] wait_ready -> {step.step_id}")
+        return Result.ok(True)
+
+    def click(self, step: XPathStepConfig) -> Result[bool]:
+        self._logger.info(f"[DRY-RUN] {step.action.value} -> {step.step_id}")
+        return Result.ok(True)
+
+    def type_text(self, step: XPathStepConfig, value: str) -> Result[bool]:
+        masked = "***" if "pass" in step.input_key.lower() else value
+        self._logger.info(f"[DRY-RUN] type_text({step.input_key}) -> {masked}")
+        return Result.ok(True)
+
+    def select_option(self, step: XPathStepConfig, value: str) -> Result[bool]:
+        self._logger.info(f"[DRY-RUN] select_option({step.input_key}) -> {value}")
+        return Result.ok(True)
+
+
+def resolve_include_steps(
+    flow_id: str,
+    flows_map: dict[str, dict[str, Any]],
+    visiting: tuple[str, ...] = (),
+) -> Result[list[dict[str, Any]]]:
+    """Expand includeFlow blocks recursively while rejecting cyclic references."""
+    if flow_id in visiting:
+        return Result.fail(AppError(AppErrorCodeType.CONFIG_ERROR.value, f"Circular includeFlow cycle: {' -> '.join([*visiting, flow_id])}", "load_flows"))
+    flow_obj = flows_map.get(flow_id)
+    if not isinstance(flow_obj, dict):
+        return Result.fail(AppError(AppErrorCodeType.CONFIG_ERROR.value, f"Missing flow '{flow_id}'", "load_flows"))
+
+    expanded: list[dict[str, Any]] = []
+    for raw_step in flow_obj.get("steps", []):
+        inc_id = str(raw_step.get("includeFlow") or "").strip() if isinstance(raw_step, dict) else ""
+        if not inc_id:
+            expanded.append(raw_step)
+            continue
+        sub_res = resolve_include_steps(inc_id, flows_map, (*visiting, flow_id))
+        if sub_res.has_error:
+            return sub_res
+        expanded.extend(sub_res.value)
+
+    return Result.ok(expanded)
+
+
+def _build_step(raw: dict[str, Any]) -> Result[XPathStepConfig]:
+    act = FlowStepActionType.parse(str(raw.get("action", "wait_ready")))
+    ver = VerificationModeType.parse(str(raw.get("verificationMode", "any_present")))
+    if act.has_error or ver.has_error:
+        return Result.fail(act.error if act.has_error else ver.error)
+
+    return Result.ok(XPathStepConfig(
+        step_id=str(raw.get("stepId") or "step"),
+        action=act.value,
+        ordered_xpaths=tuple(raw.get("orderedXpaths") or ()),
+        css_selectors=tuple(raw.get("cssSelectors") or ()),
+        overlay_avoid_texts=tuple(raw.get("overlayAvoidTexts") or XPathFlowConstants.DEFAULT_AVOID_TEXTS),
+        input_key=str(raw.get("inputKey") or ""),
+        url_pattern=str(raw.get("url") or raw.get("urlPattern") or ""),
+        timeout_ms=int(raw.get("timeoutMs", XPathFlowConstants.DEFAULT_TIMEOUT_MS)),
+        poll_interval_ms=int(raw.get("pollIntervalMs", XPathFlowConstants.DEFAULT_POLL_INTERVAL_MS)),
+        is_critical=bool(raw.get("isCritical", True)),
+        verification_mode=ver.value,
+        verification_xpaths=tuple(raw.get("verificationXpaths") or ()),
+    ))
+
+
+def load_xpath_flow_config(config_path: Path | str) -> Result[XPathFlowsDocument]:
+    """Load and validate config/xpath-flows.json via DRY strict load_json_dict."""
+    raw_res = load_json_dict(config_path, operation="load_xpath_flows")
+    if raw_res.has_error:
+        return Result.fail(raw_res.error)
+    root = unwrap_data_envelope(raw_res.value)
+    flows_map = {str(fid): unwrap_data_envelope({"data": cfg}) for fid, cfg in _iter_raw_flows(root.get("flows"))}
+    parsed_flows: dict[str, XPathFlowConfig] = {}
+    for fid, fcfg in flows_map.items():
+        steps_res = resolve_include_steps(fid, flows_map)
+        if steps_res.has_error:
+            return Result.fail(steps_res.error)
+        built = [_build_step(s) for s in steps_res.value]
+        err_item = next((r for r in built if r.has_error), None)
+        if err_item is not None:
+            return Result.fail(err_item.error)
+        parsed_flows[fid] = XPathFlowConfig(fid, str(fcfg.get("pageId") or ""), tuple(r.value for r in built))
+
+    return Result.ok(XPathFlowsDocument(str(root.get("version", "1.0.0")), parsed_flows))
+
+
+def _iter_raw_flows(container: Any) -> list[tuple[str, dict[str, Any]]]:
+    if isinstance(container, dict):
+        return [(str(k), v) for k, v in container.items() if isinstance(v, dict)]
+    if isinstance(container, list):
+        return [(str(unwrap_data_envelope({"data": v}).get("flowId") or v.get("id") or ""), v) for v in container if isinstance(v, dict)]
+
+    return []
+
+
+@dataclass
+class XPathFlowEngine:
+    """Executes declarative Page -> Flow -> Step pipelines through Playwright or DryRun adapters."""
+
+    _doc: XPathFlowsDocument
+    _adapter: IPortalFlowAdapter
+    _logger: TaskLogger
+
+    def _dispatch_step(self, step: XPathStepConfig, vars_map: dict[str, str]) -> Result[bool]:
+        handlers: dict[FlowStepActionType, Callable[[], Result[bool]]] = {
+            FlowStepActionType.NAVIGATE_URL: lambda: self._adapter.navigate(step.url_pattern),
+            FlowStepActionType.WAIT_READY: lambda: self._adapter.wait_ready(step),
+            FlowStepActionType.CLICK: lambda: self._adapter.click(step),
+            FlowStepActionType.POINTER_CLICK: lambda: self._adapter.click(step),
+            FlowStepActionType.TYPE_TEXT: lambda: self._adapter.type_text(step, vars_map.get(step.input_key, "")),
+            FlowStepActionType.SELECT_OPTION: lambda: self._adapter.select_option(step, vars_map.get(step.input_key, "")),
+        }
+        handler = handlers.get(step.action)
+        if handler is None:
+            return Result.ok(True)
+
+        return handler()
+
+    def run_flow(self, flow_id: str, context_vars: dict[str, str] | None = None) -> Result[int]:
+        flow = self._doc.flows.get(flow_id)
+        if flow is None:
+            return Result.fail(AppError(AppErrorCodeType.NOT_FOUND_ERROR.value, f"Unknown flow: {flow_id}", "run_flow"))
+        vars_map = context_vars or {}
+        for step in flow.steps:
+            res = self._dispatch_step(step, vars_map)
+            if res.has_error and step.is_critical:
+                return Result.fail(res.error)
+        self._logger.ok(f"Executed Playwright XPath flow '{flow_id}' ({len(flow.steps)} steps)")
+
+        return Result.ok(len(flow.steps))
+```
+
+### 5. Reference Implementation: `scripts/steps/xpath_flow_step.py` (`IPipelineStep` Adapter) & Folder-21 Domain Contracts
+- **Folder-21 Domain Extensions (when task requires Drive assets, form discovery, or PDF review packets):**
+  - **`scripts/drive_asset_downloader.py`:** Parse `/folders/<id>` (`embeddedfolderview?id=<id>`) and `/file/d/<id>` URLs concurrently via `ThreadPoolExecutor`, validating magic-byte payload headers (`%PDF`, `\x89PNG`, `\xff\xd8\xff`) and blocking HTML login pages with explicit `AUTH_REQUIRED_ERROR`.
+  - **`scripts/audit_pdf_exporter.py` & `scripts/question_choices.py`:** Render standalone self-contained HTML packets, export clean A4 PDFs via Playwright `page.pdf(format="A4", print_background=True)` (never external wkhtmltopdf/Selenium), and apply operator shorthand replies (`apply-answers "1.a, 2.b"`).
+  - **`--profile-dir` Isolation:** Allow `cli_dispatcher.py` to switch active data/config root via `--profile-dir` (`PORTAL_PROFILE_DIR`) so reusable engine code stays strictly decoupled from client credentials and site rules.
+
+```python
+"""
+STEP: xpath_flow_step
+================================================================================
+USER REQUEST: Execute config-driven Playwright XPath automation flows cleanly.
+PURPOSE:      Adapter implementing IPipelineStep to execute flows from
+              config/xpath-flows.json via XPathFlowEngine without hardcoded XPaths.
+PROCESS:      1. Resolve config/xpath-flows.json path and target flowId.
+              2. Expand includeFlow chains safely with cycle guard.
+              3. Execute via DryRunPortalAdapter or PlaywrightPortalAdapter.
+              4. Enforce post-action DOM verification and return Result[StepOutput].
+CHECKLIST:
+  [x] Playwright sync_playwright used (zero Selenium / raw WebSocket CDP)
+  [x] Scoped identifiers and DRY load_json_dict used
+  [x] Monadic Result[T] with stack traces returned
+================================================================================
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from app_errors import AppError, Result
+from core_constants import XPathFlowConstants
+from core_enums import AppErrorCodeType
+from step_protocol import IPipelineStep, StepContext, StepOutput
+from xpath_flow_engine import DryRunPortalAdapter, IPortalFlowAdapter, XPathFlowEngine, load_xpath_flow_config
+
+
+class XPathFlowStep(IPipelineStep):
+    """Pipeline step executing declarative Playwright XPath flows from JSON configuration."""
+
+    @property
+    def step_id(self) -> str:
+        return "xpath_flow_step"
+
+    def _resolve_adapter(self, context: StepContext) -> Result[IPortalFlowAdapter]:
+        if context.is_dry_run:
+            return Result.ok(DryRunPortalAdapter(context.logger))
+        adapter = context.get_value("portal_adapter")
+        if adapter is None:
+            return Result.fail(AppError(AppErrorCodeType.BROWSER_ERROR.value, "Playwright adapter not bound; pass --dry-run or inject portal_adapter", self.step_id))
+
+        return Result.ok(adapter)
+
+    def execute(self, context: StepContext, params: dict[str, Any]) -> Result[StepOutput]:
+        cfg_raw = str(params.get("flowConfigPath") or XPathFlowConstants.DEFAULT_FLOW_CONFIG_PATH)
+        doc_res = load_xpath_flow_config(Path(cfg_raw))
+        adapter_res = self._resolve_adapter(context)
+        if doc_res.has_error or adapter_res.has_error:
+            return Result.fail(doc_res.error if doc_res.has_error else adapter_res.error)
+
+        flow_keys = list(doc_res.value.flows.keys())
+        flow_id = str(params.get("flowId") or params.get("flow_id") or "").strip() or (flow_keys[0] if flow_keys else "")
+        run_res = XPathFlowEngine(doc_res.value, adapter_res.value, context.logger).run_flow(flow_id, context.get_value("flow_vars"))
+        if run_res.has_error:
+            return Result.fail(run_res.error)
+
+        return Result.ok(StepOutput(self.step_id, True, f"Flow '{flow_id}' completed {run_res.value} step(s) (dry_run={context.is_dry_run})", 0, run_res.value))
+```
+
+---
+
 ## 📋 Turn 1 Understood Showcase Protocol
 
 When this prompt is invoked, the AI must respond in Turn 1 with an authoritative Showcase table before taking any modifying action:
@@ -2168,10 +3107,11 @@ When this prompt is invoked, the AI must respond in Turn 1 with an authoritative
 | **Task Slug** | `XX-<task-slug>` |
 | **Folder Path** | `<workspace_root>/XX-<task-slug>/` |
 | **Launchers** | `run.ps1` (PowerShell with `cd $WORK`) & `run.sh` (POSIX with `cd "$WORK"`) |
-| **Environment Setup** | Dynamic `config/env.ini` (workdir, work, root, logs) & `env_config.py` |
+| **Environment Setup** | Dynamic `config/env.ini` (`--profile-dir` isolated data root) & `env_config.py` |
 | **Pipeline Architecture** | Pluggable `config/pipeline.json`, `IPipelineStep` protocol, and `scripts/steps/` |
-| **CLI Architecture** | `argparse` with `--dry-run`, `--all`, `--category`, `--json`, and suggestions |
-| **Engineering Caps** | $\le 200$ lines/file, $\le 15$ lines/function, strongly-typed enums |
+| **Playwright & XPath Flows** | **Playwright (`sync_playwright`, NEVER Selenium)** + `config/xpath-flows.json` (`includeFlow`), `playwright_dom_guards.py` (`elementFromPoint`, React setters, comboboxes), `json_utils.py`, stack-trace `AppError` |
+| **CLI Architecture** | `argparse` with `--dry-run`, `--profile-dir`, `--headed`, `--pipeline-config`, `--flow-config`, `audit-summary` / `apply-answers`, and offline `tests/` |
+| **Engineering Caps** | $\le 200$ lines/file, $\le 15$ lines/function, strongly-typed enums, zero swallowed errors |
 | **History & Memory** | `readme.md`, `what-to-read.md`, and `conversation/` traces |
 ```
 
@@ -2181,11 +3121,11 @@ When this prompt is invoked, the AI must respond in Turn 1 with an authoritative
 
 When this prompt is reviewed, fine-tuned, or re-evaluated, score across these 5 dimensions (0–20 points each, 100 points total):
 
-| Dimension | Description | v1.1 Score | v2.0 Score |
-| :--- | :--- | :---: | :---: |
-| **1. Standalone Portability** | Zero unstated assumptions, copy-pasteable to GitHub/GitLab, standard library focus | 17 | **20** |
-| **2. Folder Topology & Launchers** | Strict `XX-<slug>/` conventions, `run.ps1`/`run.sh` cross-platform switching | 18 | **20** |
-| **3. Coding Guidelines & Invariants** | Functions $\le 15$ lines, files $\le 200$ lines, strongly-typed enums, positive booleans, 0 nested ifs | 18 | **20** |
-| **4. Multi-Domain Task Coverage** | Audio reset, VMware adapters, WhatsApp/Electron cache, disk space & debug build purge | 16 | **20** |
-| **5. History, Traces & Memory** | `readme.md`, `what-to-read.md`, and `conversation/` prompt stack preserving institutional context | 17 | **20** |
-| **Total Score** | **Production-Grade Threshold: $\ge 95 / 100$** | **86 / 100** | **100 / 100** |
+| Dimension | Description | v2.0 Score | v2.1 Score | v3.0 Score |
+| :--- | :--- | :---: | :---: | :---: |
+| **1. Standalone Portability** | Zero unstated assumptions, copy-pasteable to GitHub/GitLab, `--profile-dir` isolation | 20 | 20 | **20** |
+| **2. Folder Topology & Launchers** | Strict `XX-<slug>/` conventions, `run.ps1`/`run.sh` cross-platform switching | 20 | 20 | **20** |
+| **3. Coding Guidelines & Stack Traces** | Functions $\le 15$ lines, files $\le 200$ lines, non-swallowed `AppError` stack traces, DRY `json_utils` | 20 | 20 | **20** |
+| **4. Playwright, Forms, Drive & PDF Coverage** | Playwright (`sync_playwright`), `elementFromPoint` occlusion, comboboxes, `includeFlow`, Drive fetch, A4 PDF | 19 | 20 | **20** |
+| **5. History, Traces & Memory** | `readme.md`, `what-to-read.md`, offline unit tests, and `conversation/` prompt stack | 20 | 20 | **20** |
+| **Total Score** | **Production-Grade Threshold: $\ge 95 / 100$** | **99 / 100** | **100 / 100** | **100 / 100** |

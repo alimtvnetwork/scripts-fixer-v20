@@ -1,8 +1,8 @@
 # `.ai-memory/` Folder Structure Guide
 
 **Version:** 5.0.0 (7-Domain Lean Architecture)
-**Updated:** 2026-11-25
-**Source of Truth Anchor:** GitHub (`alimtvnetwork/coding-guidelines-v24`)
+**Updated:** 2026-12-01
+**Source of Truth Anchor:** GitHub (`alimtvnetwork/gitmap-v28`) (`gitmap` Root SSOT)
 
 ---
 
@@ -32,16 +32,18 @@ The `.ai-memory/` directory is the **canonical persistent memory cortex** for al
 │   ├── new/                #    Active bugs & in-flight investigations
 │   ├── resolved/           #    Remediated root cause analyses
 │   └── README.md           #    RCA index & 4-part RCA engineering standard
-├── avoid/                  # 3. Grounded Non-Negotiable Bans (00-default.md, 01-04)
+├── avoid/                  # 3. Grounded Non-Negotiable Bans (00-default.md, 01-06)
 │   ├── 00-default.md       #    Root baseline invariants (LF, IDE settings, push mandate)
 │   ├── 01-code-and-style.md#    Code style, boolean prefixes, function sizing, zero nesting
 │   ├── 02-git-and-commits.md#   Git protocols, semantic verbs, URL rewriting, release rules
 │   ├── 03-shell-and-execution.md# Native GitMap vs ps/pwsh, temp isolation, test bounds
 │   ├── 04-privacy-and-credentials.md# 3-slot email security, credential isolation
+│   ├── 05-form-hover-avoid.md#  Form input radius, small labels, zero hover lift/glow
+│   ├── 06-design-system-avoid.md# Contrast floor, card groups, neuromarketing & slider bans
 │   └── README.md           #    Avoid domain catalog & index
 ├── learned/                # 4. Learn Memory: flat sequential knowledge
 │   ├── default-memory.md   #    Baseline project governance & core invariants
-│   ├── readme.md           #    Sequential index of all knowledge records
+│   ├── readme.md           #    Sequential index of all knowledge records (01-32)
 │   └── *.md                #    Flat sequential domain models & lessons (01-*, 02-*, etc.)
 ├── plans/                  # 5. Task Execution & Planning Backlog
 │   ├── pending/            #    Queued implementation roadmaps (XX-<slug>.md)
@@ -51,11 +53,16 @@ The `.ai-memory/` directory is the **canonical persistent memory cortex** for al
 │   ├── suggestions/        #    Autonomous AI proposals staged for review
 │   │   ├── 01-legacy-suggestions.md
 │   │   └── README.md
+│   ├── review/             #    Roadmaps & dockets staged for human review
 │   └── readme.md           #    Plan index & progress tracker
 ├── research/               # 6. Technical Exploration & Spike Guidelines
 │   └── README.md           #    Research rules, spike lifecycle & graduation protocol
-└── screenshots/            # 7. UI/UX Verification & Ground Truth Imagery
-    └── *.png               #    Visual ground truth telemetry for specifications and RCAs
+├── screenshots/            # 7. UI/UX Verification & Ground Truth Imagery
+│   ├── .gitkeep            #    Sample placeholder provisioned on downstream sync targets
+│   └── *.png               #    Repo-local ground truth telemetry (never copied across repos)
+└── templates/              # Shared <!-- gitmap-local --> headers for downstream sync
+    ├── what-to-read.md     #    Shared Global Contract header
+    └── strictly-avoid.md   #    Shared Core Invariants header
 ```
 
 ---
@@ -74,9 +81,10 @@ The `.ai-memory/` directory is the **canonical persistent memory cortex** for al
 
 ### `learned/` — Learn Memory (Flat Sequential Knowledge)
 
-Stores domain models, architectural patterns, lessons learned, and session summaries in a clean, flat sequential series.
+Stores domain models, architectural patterns, lessons learned, session summaries, and chronological chat history ledgers in a clean, flat sequential series:
 - **`default-memory.md`** — Baseline project invariants and core governance.
-- **`readme.md`** — Canonical sequential index of all learned records (`01-*` through `30-*`).
+- **`readme.md`** — Canonical sequential index of all learned records (`01-*`..`<NN>-*`).
+- **Session Chat History Records (`<NN>-chat-history-<YYYY-MM-DD>-<slug>.md` or session summary sections):** Persist chronological user prompts given, short discussion and key AI response summaries, files read per task, and files modified/created/deleted per task using strictly relative git paths.
 - Files are strictly flat `.md` documents with numeric sequence prefixes. Subdirectories inside `learned/` are prohibited.
 
 ### `plans/` & `plans/suggestions/` — Task & Suggestion Lifecycle

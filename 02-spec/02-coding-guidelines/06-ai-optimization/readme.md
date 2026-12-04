@@ -39,6 +39,8 @@ AI-specific guidelines designed to prevent hallucination and ensure AI-generated
 | 08 | [09-agent-memory-lifecycle.md](./09-agent-memory-lifecycle.md) | Agent memory transitions, TTL cleanups, deduplication, and spec supremacy |
 | 09 | [10-anti-pattern-replacements.md](./10-anti-pattern-replacements.md) | Mandatory substitutions banning curl, wget, single-stream downloads, and filesystem grepping |
 | 10 | [11-heatmap-telemetry-and-url-caching.md](./11-heatmap-telemetry-and-url-caching.md) | 3-tier heatmap telemetry topology, URL Split-DB caching, 10-split segmented downloading, and LLM training |
+| 11 | [12-commit-provenance-and-tracking.md](./12-commit-provenance-and-tracking.md) | Commit provenance flags, ambient fallback, and `gitmap commit info` |
+| 12 | [13-smallest-complete-change.md](./13-smallest-complete-change.md) | Smallest complete change. Do not install Ponytail. Do not delete error handling or spec sentences |
 
 ---
 

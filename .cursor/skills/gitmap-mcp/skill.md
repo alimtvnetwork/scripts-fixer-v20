@@ -11,7 +11,7 @@ description: >-
 The GitMap native MCP server (`cli/cmdmcp/`) exposes the GitMap CLI to AI
 agents over JSON-RPC 2.0. This skill is the single place that describes how
 to start it, what it offers, and how to extend it. It mirrors the server as
-of task 316 (70 tools).
+of task 316 (80 tools).
 
 ## 1. Serve-first rule (mandatory)
 
@@ -30,7 +30,7 @@ workspace; raw terminal commands are the fallback, not the default.
 - `gitmap mcp stop` (alias `kill`) — terminates the server, cleans runtime state.
 - `gitmap mcp tools` (alias `list`) — **the source of truth for the tool list
   and count.** Never hard-code a tool count in docs or prompts; counts rot.
-  (70 tools as of task 316 — verify live with `gitmap mcp tools`.)
+  (80 tools as of task 316 — verify live with `gitmap mcp tools`.)
 - `gitmap mcp install` — prints client configuration stanzas for Claude
   Desktop, Cursor, and Google Antigravity. It does NOT write client config.
 - `gitmap mcp inject --agy` (aliases: `gitmap mcp add`, `gitmap agy mcp add`) —
@@ -92,7 +92,7 @@ workspace; raw terminal commands are the fallback, not the default.
   `prompts/list`.
 - `clone` / `pe` need `gh` auth. Do not add tools that bypass auth.
 
-## 3. Tool inventory by group (70 tools)
+## 3. Tool inventory by group (80 tools)
 
 Every tool description embeds 2–6 copy-paste-ready JSON argument examples —
 that is where the AI examples live. `gitmap_help` (`index` / `search` /
@@ -107,16 +107,20 @@ curated multi-tool chains (§6).
   `gitmap_cluster`, `gitmap_screenshot`, `gitmap_rights_status`,
   `gitmap_scan`, `gitmap_ls`
 - **Agents** — `gitmap_heatmap`, `gitmap_agent`, `gitmap_dev_team`
-- **Diagnostics** — `gitmap_pipeline`, `gitmap_pipeline_errors`,
-  `gitmap_lines`, `gitmap_doctor`, `gitmap_plans`
+- **Diagnostics** — `gitmap_pipeline`, `gitmap_pipeline_errors`, `gitmap_errors`,
+  `gitmap_lines`, `gitmap_doctor`, `gitmap_plans`, `gitmap_bug_record`,
+  `gitmap_cloudstrike`
 - **Management** — `gitmap_status`, `gitmap_pull`, `gitmap_user`, `gitmap_agy`,
   `gitmap_agy_instances`, `gitmap_agy_running_prompts`,
   `gitmap_agy_running_projects`, `gitmap_agy_prompt_counts`,
   `gitmap_agy_fast_forward`, `gitmap_agy_backup`, `gitmap_agy_restore`,
+  `gitmap_agy_db`, `gitmap_agy_onthefly`, `gitmap_agy_proto`,
   `gitmap_templates`
-- **Database** — `gitmap_db`, `gitmap_db_rest`
+- **Database** — `gitmap_db`, `gitmap_db_rest`, `gitmap_mermaid_db`,
+  `gitmap_sync_db_mermaid`
 - **Repo** — `gitmap_repo`, `gitmap_cg`, `gitmap_install`, `gitmap_commit`,
-  `gitmap_release`, `gitmap_spec`, `gitmap_history`, `gitmap_stats`
+  `gitmap_release`, `gitmap_spec`, `gitmap_history`, `gitmap_stats`,
+  `gitmap_make_private`, `gitmap_make_public`
 - **Execution** — `gitmap_ps`, `gitmap_py`, `gitmap_node`, `gitmap_cargo`,
   `gitmap_run`, `gitmap_build`
 - **SSH** — `gitmap_ssh`
@@ -126,8 +130,18 @@ curated multi-tool chains (§6).
 - **Socket / conflicts** — `gitmap_socket_status`, `gitmap_conflicts_list`,
   `gitmap_conflicts_inspect`, `gitmap_conflicts_resolve`
 - **OS** — `gitmap_os`, `gitmap_os_cache`
-- **Meta-help** — `gitmap_help`
+- **Unified Automation Surface (538 / 539)** — `gitmap_muse` (`muse`), `gitmap_vmware` (`vmware`), `gitmap_cursor` (`cursor`), `gitmap_agy` (`agy`), `gitmap_os` (`os`), `gitmap_cloudstrike` (`cloudstrike`)
+- **Meta-help** — `gitmap_help`, `gitmap_version`
 - **Agy prompts** — `gitmap_agy_prompts`
+
+### 3.2 Unified Automation Tools (`Spec 538` / `Spec 539`)
+Mutating actions across these tools default safely to `isDryRun = true` unless explicitly overridden with `"execute": "true"` / `"isExecute": true` / `"dry_run": "false"`. Unknown actions return fuzzy `"Did you mean:"` suggestions.
+- `gitmap_muse` (`muse`): `status`, `ls`, `quota`, `verify-shortcuts`, `doctor`, `inject`, `pa`, `send-ssh`, `poll-ssh`, `register-ssh`, `sync-permissions`, `harvest-websites`, `approve`, `login`, `onboard`, `pin`, `heal`, `add-account`
+- `gitmap_vmware` (`vmware`): `status`, `ls`, `audit`, `verify`, `history`, `orchestrate`, `provision-all`, `clone`, `compact`, `archive`, `vdisk`, `repair`, `full-fix` (replaces `manage-vm.ps1` cleanly in Go)
+- `gitmap_cursor` (`cursor`): `list`, `extract`, `memorize`, `pending`, `tree`, `verify`, `export`, `transition`, `serve`, `fetch`, `repair`, `prune`, `cred-sync`, `analytics` — supports `tool`/`source` (`cursor`, `antigravity`, `devin`, `copilot`, `all`) and `format` (`bundle`, `markdown`, `json`, `sqlite`, `zip`, `devin-jsonl`, `copilot-json`), e.g. `{"action": "analytics", "tool": "all"}`, `{"action": "transition", "fromTool": "copilot", "toTool": "devin", "isDryRun": true}`
+- `gitmap_cloudstrike` (`cloudstrike`): `status`, `scan`, `correlate`, `history`, `ls`, `list`, `export`, `inspect`, `investigate`, `commands`, `gamebar` (`status|disable|enable`), `setup`, `doctor`, `help` — Falcon Event ID 3 detection correlation, Devin CLI session matching, Game Bar AppX toggle, and `cloudstrikedb` Split-DB queries, e.g. `{"action": "status"}`, `{"action": "scan", "isDryRun": true}`, `{"action": "gamebar", "gamebarAction": "disable", "isDryRun": true}`
+- `gitmap_agy` (`agy` extensions): `clear`, `purge`, `cycle`, `doctor`, `halt-all`, `pin-common`, `restore-sessions`, `ls-json`, `optimize-prompt`, `projects`
+- `gitmap_os` (`os` extensions): `optimize-update` (`--only`/`--skip`/`--clean-xcode`/`--expand-blast-radius`), `cargo-target`, `clean-stray`, `gh-desktop-sync`, `clean`, `status`
 
 ### 3.1 Primary Tool Groups with Expanded Examples
 
@@ -218,6 +232,20 @@ curated multi-tool chains (§6).
   - `{}` — inspect memory roadmap and list all active/pending plans
   - `{"status": "pending"}` — list only pending uncompleted plans
   - `{"status": "active"}` — inspect currently in-progress plan
+- `gitmap_bug_record`: Defect recording, stack-trace telemetry, 4-part RCA, and `CalculateRcaScore` stats in `.gitmap/bugs.db`.
+  - `{"action": "list"}` — list defects in active repo
+  - `{"action": "create", "title": "...", "stackTrace": "...", "errorCode": "..."}` — record defect with stack-trace origin frame extraction
+  - `{"action": "rca", "id": "BUG-gitmap-1", "rootCause": "...", "evidence": "...", "fixPlan": "...", "verification": "...", "rcaState": "completed"}` — attach/update 4-part RCA (`new`, `review`, `completed`)
+  - `{"action": "stats"}` — inspect aggregate defect, stack-trace, telemetry, and average RCA score metrics
+- `gitmap_cloudstrike`: CrowdStrike Falcon Event ID 3 detections, Devin CLI session correlation, Game Bar AppX toggle, and `cloudstrikedb` queries (`isDryRun = true` default).
+  - `{"action": "status"}` — inspect Falcon sensor & Devin log availability
+  - `{"action": "scan", "isDryRun": true}` — scan recent detections safely
+  - `{"action": "correlate", "window": 90}` — correlate detections with Devin sessions
+  - `{"action": "gamebar", "gamebarAction": "disable", "isDryRun": true}` — preview Game Bar AppX toggle
+- `gitmap_db`: Read-only SQLite Split-DB inspection across core (`master`, `pipeline`, `heatmap`, `tasks`, `agy`, `remediation`, `cgsync`, `installation`, `prompt`) and domain aliases (`bug`, `cloudstrike`, `muse`, `vmware`, `agyopt`, `cursormem`), including `stats` and `query` export formats (`json`, `csv`, `md`).
+  - `{"action": "stats", "db": "bug"}` — summarize table/row/byte stats
+  - `{"action": "query", "db": "cloudstrike", "sql": "SELECT * FROM InvestigationRun LIMIT 10", "format": "md"}` — query and export as Markdown/CSV/JSON
+- **External `setup` Read-Only Rule:** Never invoke `gitmap_repo`, `gitmap_cg`, or `gitmap_commit` against external `setup` (`lxdc/setup`) unless explicitly requested by the user.
 
 #### Management Group
 - `gitmap_status`: Multi-repo and active workspace status.

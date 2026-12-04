@@ -32,56 +32,63 @@ All dates are UTC. All filenames are lowercase kebab-case with a two-digit zero-
     19-main-worker-service/            # Split-tier worker service & proxy nodes
     21-app/ ... 24-app-ui-design-system/ # Application-specific business features & schemas
 
-  .ai-memory/                            # AI metadata, cognitive memory, and automation layer
-    readme.md                        # Master repository index and directory router
-    02-user-preferences                # Explicit user communication preferences
-    03-strictly-avoid.md               # Universal hard prohibitions & CODE RED constraints
-    04-suggestions.md                  # Architectural suggestions & pending improvements
-    05-plan.md                         # Active high-level roadmap and milestone tracker
-    06-what-to-read.md                 # Reading sequence and entrypoint priority list
+  03-ai-scripts/                       # Reusable high-speed Python automation toolchain
+    readme.md                          # Master catalog & search tag registry
+    02-shared-engine.py                # Central engine: constants, lazy regex, locks, cache
+    03..76-*.py                        # Specialized linters, fixers, sync & CI runners
+
+  assets/
+    screenshots/                       # Spec visual captures (.gitkeep sample on downstream sync)
+
+  .ai-memory/                          # AI metadata, 7-domain cognitive memory & templates
+    README.md                          # Master repository index and directory router
+    what-to-read.md                    # Reading sequence, Rules 1-12 & <!-- gitmap-local --> header
+    strictly-avoid.md                  # Universal hard prohibitions & <!-- gitmap-local --> header
     folder-structure.md                # 📄 AUTHORITATIVE SINGLE SOURCE OF TRUTH FOR FOLDER STRUCTURE
+    coding-guidelines.md               # Standalone guidelines with AI Compliance Checklist
 
-    ai-fix-scripts/                    # Reusable high-speed Python automation toolchain
-      readme.md                      # Master catalog & search tag registry
-      02-shared-engine.py              # Central engine: constants, lazy regex, locks, cache
-      03..20-*.py                      # Specialized linters, fixers, and local CI runners
-
-    plans/                             # Micro-task execution center
-      readme.md                      # Master registry of active and completed plans
-      pending/                         # High-level active parent plans (xx-<slug>.md)
-      subtasks/                        # Bounded micro-tasks (xx-<slug>/01-step.md)
-      completed/                       # Archived completed parent plans & subtasks
-
-    ambiguity/                         # Ambiguity lifecycle (new/ -> resolved/)
+    ambiguity/                         # 1. Ambiguity lifecycle (new/ -> resolved/)
       new/                             # Active architectural queries
       resolved/                        # Closed decisions & resolutions
       README.md                        # Ambiguity domain gateway
 
-    rca/                               # 4-part Root Cause Analyses and issue logs
+    rca/                               # 2. 4-part Root Cause Analyses and issue logs
       new/                             # Active bugs & triage
       resolved/                        # Remediated post-mortems
       README.md                        # RCA domain gateway
 
-    avoid/                             # Modular negative constraints
+    avoid/                             # 3. Modular negative constraints (00-06)
       00-default.md                    # Core non-negotiable invariants
+      01-code-and-style.md             # Code style, booleans, sizing, zero nesting
+      02-git-and-commits.md            # Git protocols, semantic verbs, release rules
+      03-shell-and-execution.md        # Native GitMap vs shell, temp isolation
+      04-privacy-and-credentials.md    # 3-slot email security & credential isolation
+      05-form-hover-avoid.md           # Form input radius & hover restraint
+      06-design-system-avoid.md        # Contrast floor, card groups & motion bans
       README.md                        # Avoid domain gateway
 
-    learned/                           # Flat sequential cross-session knowledge storage
-      default-memory.md                # Project baseline learnings
-      readme.md                        # Learned knowledge index
+    learned/                           # 4. Flat sequential cross-session knowledge storage
+      default-memory.md                # Project baseline learnings & invariants
+      readme.md                        # Learned knowledge index (01-32)
 
-    plans/                             # Micro-task execution center
-      pending/                         # High-level active parent plans (XX-<slug>.md)
-      subtasks/                        # Bounded micro-tasks (XX-<slug>/01-step.md)
+    plans/                             # 5. Micro-task execution center
+      pending/                         # High-level queued parent plans (XX-<slug>.md)
+      active/                          # In-flight execution plans
       completed/                       # Archived completed parent plans & subtasks
+      subtasks/                        # Bounded micro-tasks (XX-<slug>/01-step.md)
       suggestions/                     # Autonomous AI suggestions & backlog
+      review/                          # Roadmaps staged for human architectural review
       readme.md                        # Master registry of active and completed plans
 
-    research/                          # Spikes, experimental benchmarks, and guidelines
+    research/                          # 6. Spikes, experimental benchmarks, and guidelines
       README.md                        # Research gateway
 
-    screenshots/                       # UI Ground Truth visual captures (*.png)
+    screenshots/                       # 7. UI Ground Truth visual captures (*.png; .gitkeep sample on sync)
       README.md                        # Visual captures gateway
+
+    templates/                         # Shared <!-- gitmap-local --> headers for downstream sync
+      what-to-read.md                  # Shared Global Contract header
+      strictly-avoid.md                # Shared Core Invariants header
 ```
 
 ---
@@ -114,6 +121,6 @@ Every workspace operates alongside two fixed special repositories in the work di
 ## Hard Rules & Prohibitions
 
 - **Single Authority:** [`.ai-memory/folder-structure.md`](.ai-memory/folder-structure.md) is the absolute single source of truth.
-- **Strict Plurality:** Always `.ai-memory/learned/` (singular), `.ai-memory/plans/` (plural), `01-prompts/` (plural), `.ai-memory/suggestions/` (plural).
+- **Strict Plurality:** Always `.ai-memory/learned/` (singular), `.ai-memory/plans/` (plural), `01-prompts/` (plural), `.ai-memory/plans/suggestions/` (plural).
 - **No Orphaned Folders:** Never invent unapproved folders (e.g., `memories/`, `tasks/`, `todos/`).
 - **Relative Paths Only:** All file paths must be relative from the git root. Absolute paths (`C:\...`, `file:///...`) are banned.

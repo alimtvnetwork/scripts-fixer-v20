@@ -26,6 +26,7 @@ Two V8 variants exist — the owner picks the canonical one. [`10-execute-parent
 | Prompt File | Version | Scope | Key Capabilities |
 | :--- | :--- | :--- | :--- |
 | [`01-execute-pending-tasks.md`](01-execute-pending-tasks.md) | Canonical V6 | Backlog Execution | Parameter-driven execution loop (N=300, A=2, H=2, C=30) executing pending tasks in `.ai-memory/plans/pending/` with SQLite tracking and GitMap atomic commits. |
+| [`11-execute-pending-task-by-number-blind.md`](11-execute-pending-task-by-number-blind.md) | 1.2.0 | One Task by Number | Blind instruction: execute ONLY the numbered task(s) the user names ("do task N"), fresh `gitmap pull` before every task (`gitmap pa` when stale), no builds/tests/E2E, one atomic commit + push per task, finished tasks go to `review/` as "Done — In Review" and reach `completed/` only on user approval. |
 | [`02-execute-parent-task-with-n-steps-v8.md`](02-execute-parent-task-with-n-steps-v8.md) | Canonical V8 | Master Orchestration | Speed-first rewrite of the V6 engine (N=400 budget with plan-set actual count, A=3 pinned, mandatory spec, full GitMap table in-prompt, parallel-plan swarm, batched telemetry, single evidence table, one verification pass, rebase-first push-race protocol). Same 3-phase pipeline, 12-pillar gate, and atomic GitMap commits. See [`10-v6-vs-v8-speed-comparison.md`](10-v6-vs-v8-speed-comparison.md). |
 | [`02-execute-parent-task-with-n-steps-v7.md`](02-execute-parent-task-with-n-steps-v7.md) | Prior V7 | Master Orchestration | Parameter-driven execution loop (N=400, A=3, H=2, C=30) with Tree Swarm Hierarchy, mandatory subagents, GitMap author governance (`GitMap automation <info@rgitmap.com>`), Time Restriction Protocol, SQLite task logging, and GitMap atomic commits. |
 | [`02-execute-parent-task-with-n-steps-v6.md`](02-execute-parent-task-with-n-steps-v6.md) | Prior V6 Baseline | Master Orchestration | Parameter-driven execution loop (N=300, A=2, H=2, C=30) with mandatory subagents, SQLite task logging, and GitMap atomic commits. |
@@ -59,6 +60,7 @@ Two V8 variants exist — the owner picks the canonical one. [`10-execute-parent
 ├── 09-execute-parent-task-with-n-steps-v7.md    # Canonical V7 Orchestrator
 ├── 10-execute-parent-task-with-n-steps-v8.md    # Spec, step map, parallel waves. V6 and V7 stay frozen.
 ├── 10-v6-vs-v8-speed-comparison.md             # V6 vs the longer V8 rewrite
+├── 11-execute-pending-task-by-number-blind.md  # One numbered task per command; STEP 0 pull-first; review lifecycle.
 ├── 118-gitmap-deployment-and-execution-instructions.md
 └── readme.md
 

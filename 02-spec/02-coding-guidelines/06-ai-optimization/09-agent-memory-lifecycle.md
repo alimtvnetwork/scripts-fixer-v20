@@ -5,7 +5,8 @@
 
 ## 🎯 Actionable CI/CD & Agent Checklist
 
-- [ ] `/goal` Transition completed tasks from `pending/` and `planned/` directories into `done/` upon subtask resolution.
+- [ ] `/goal` Transition completed tasks from `pending/` and `active/` directories into `completed/` upon subtask resolution.
+- [ ] `/learn` Persist session chat histories (user prompts given, short discussion/responses, files read per task, files modified/created/deleted per task) into `.ai-memory/learned/` and index in `learned/readme.md`.
 - [ ] `/learn` Prioritize canonical `02-spec/` specifications over any conflicting or outdated memory files.
 - [ ] `/goal` Require explicit `Updated:` ISO date stamps on all created or modified memory records.
 - [ ] `/learn` Systematically purge stale or superseded memory entries to eliminate token waste and conflicting guidelines.
@@ -18,7 +19,8 @@ The `.ai-memory/learned/` folder acts as the institutional knowledge hub for AI 
 
 ## 2. Time-To-Live (TTL) and Cleanup
 
-- **Pending/Planned Tasks:** Files in `pending/` and `planned/` must be moved to `done/` upon task completion.
+- **Pending/Active Tasks:** Files in `pending/` and `active/` must be moved to `completed/` upon task completion.
+- **Session Chat History Persistence:** Session checkpoints MUST log chronological user prompts, short discussion/AI response summaries, files read per task, and files modified/created/deleted per task in `.ai-memory/learned/`.
 - **Deduplication:** AI agents must periodically scan `.ai-memory/learned/` for duplicated patterns or rules that have since been formalized into the `02-spec/` folder.
 - **Stale Memory Purge:** Any memory file that contradicts the canonical `02-spec/` folder is considered stale and MUST be deleted. The `02-spec/` folder ALWAYS wins.
 
@@ -27,11 +29,12 @@ The `.ai-memory/learned/` folder acts as the institutional knowledge hub for AI 
 Every memory file must include an `Updated:` date stamp. This allows agents to determine which memory file is more recent if a conflict arises within the memory folder itself.
 
 ```markdown
-<!-- ❌ FORBIDDEN: Leaving completed tasks in pending/ or contradicting canonical specs -->
+<!-- ❌ FORBIDDEN: Leaving completed tasks in pending/ or omitting chat history & per-task file audits -->
 .ai-memory/plans/pending/01-resolved-task.md  # Left lingering in pending
 
-<!-- ✅ REQUIRED: Moving completed tasks to done/ with explicit update timestamps -->
-.ai-memory/plans/done/01-resolved-task.md     # Archived in done/
+<!-- ✅ REQUIRED: Moving completed tasks to completed/ & logging chat histories in learned/ -->
+.ai-memory/plans/completed/01-resolved-task.md     # Archived in completed/
+.ai-memory/learned/36-chat-history-session.md      # Prompts, discussion, files read/modified by task
 ```
 
 ---

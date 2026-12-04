@@ -253,19 +253,20 @@ def build_readme_template(project_slug: str) -> str:
     return (
         f"# Autonomous AI Memory Core ({project_slug})\n\n"
         "> **Version:** 5.0.0 (7-Domain Lean Architecture)\n"
-        "> **Source of Truth Anchor:** GitHub (`alimtvnetwork/coding-guidelines-v24`)\n\n"
+        "> **Source of Truth Anchor:** GitHub (`alimtvnetwork/gitmap-v28`)\n\n"
         "## Cognitive Domains\n\n"
         "- `what-to-read.md`: Read Memory — mandatory reading order, rules 1-12 & subsystem overview.\n"
         "- `strictly-avoid.md`: Code Red negative guardrails & gateway to `avoid/`.\n"
         "- `folder-structure.md`: Repository & 7-domain architecture map.\n"
         "- `coding-guidelines.md`: Standalone guidelines with 10-point AI Compliance Checklist.\n"
         "- `learned/`: Learn Memory — flat sequential institutional knowledge.\n"
-        "- `plans/`: Task roadmaps (`pending/`, `active/`, `completed/`, `subtasks/`, `suggestions/`).\n"
+        "- `plans/`: Task roadmaps (`pending/`, `active/`, `completed/`, `subtasks/`, `suggestions/`, `review/`).\n"
         "- `ambiguity/`: Decision lifecycle (`new/` -> `resolved/`).\n"
         "- `rca/`: 4-part Root Cause Analysis & Issue Registry (`new/` -> `resolved/`).\n"
-        "- `avoid/`: Modular negative constraints (`00-default.md`, `01-04`).\n"
+        "- `avoid/`: Modular negative constraints (`00-default.md`, `01-06`).\n"
         "- `research/`: Technical spikes & investigation guidelines.\n"
-        "- `screenshots/`: UI/UX verification telemetry.\n"
+        "- `screenshots/`: UI/UX verification telemetry (`.gitkeep` sample on downstream sync).\n"
+        "- `templates/`: Shared `<!-- gitmap-local -->` headers (`what-to-read.md`, `strictly-avoid.md`).\n"
     )
 
 
@@ -461,8 +462,10 @@ Whenever architectural trade-offs, scope questions, or conflicting instructions 
 - The AI must author an ambiguity file in `.ai-memory/ambiguity/new/XX-<slug>-ambiguity.md`.
 - Once resolved, the file moves to `ambiguity/resolved/`.
 
-### 4.4 Protocol 4: Turn-End Memory Changelog Write
-At the conclusion of each unit of work, the AI must append a concise, structured entry to `.ai-memory/what-to-read.md` adhering to the following schema:
+### 4.4 Protocol 4: Turn-End Memory Changelog & Chat History Write
+At the conclusion of each unit of work, the AI must:
+1. Persist chronological **user prompts given**, **short discussion & key AI responses**, **files read per task**, and **files modified/created/deleted per task** inside `.ai-memory/learned/<NN>-chat-history-<YYYY-MM-DD>-<slug>.md` (or session summary) and register it in `.ai-memory/learned/readme.md` with an `Updated: YYYY-MM-DD` date stamp.
+2. Prepend a concise, structured entry to `.ai-memory/what-to-read.md` adhering to the following schema:
 ```markdown
 - YYYY-MM-DDTHH:MM:SSZ, Memory write: Plan XX / Spec 21-app/XX-<slug>: <Brief Title>: <Summary of accomplishments, modules modified, test evidence, and commit hash>. Enforced 100% UNIX LF (0 CRLF).
 ```

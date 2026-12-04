@@ -1,4 +1,4 @@
-[/goal](slashCommand;goal) Execute pending tasks from `.ai-memory/plans/pending/` using a strictly batched multi-agent loop. Assign small micro-task chunks per agent, enforce file collision safety through a locking matrix, sanitize artifacts before commits, handle crashes via `.ai-memory/temp/`, and push chunked commits to git without failure. At the end of every loop, explicitly list task statistics in your output window. You MUST self-loop continuously until every pending task is completed; do not stop until the queue is completely empty with strict no-build and no-test execution (NEVER run build commands like `go build` or `npm run build`, and NEVER run test suites like `go test ./...` or `pytest` during routine execution turns; all compilation and testing are strictly verified later in CI/CD). Spawn autonomous subagents (A = 2, H = 2) for parallel reading and modular spec generation, use GitMap high-speed commands as primary, establish a single-agent blueprint in Phase 1 (first 50% steps budget), and execute disjoint refactoring in Phase 2 (remaining 50% steps budget) with continuous self-looping until 100% complete and finalized with an atomic push.
+[/goal](slashCommand;goal) Execute pending tasks from `.ai-memory/plans/pending/` using a strictly batched multi-agent loop. Assign small micro-task chunks per agent, enforce file collision safety through a locking matrix, sanitize artifacts before commits, handle crashes via `.ai-memory/temp/`, and push chunked commits to git without failure. At the end of every loop, explicitly list task statistics in your output window. You MUST self-loop continuously until every pending task is completed; do not stop until the queue is completely empty with strict no-build and no-test execution (NEVER run build commands like `go build` or `npm run build`, and NEVER run test suites like `go test ./...` or `pytest` during routine execution turns; all compilation and testing are verified locally; CI/CD is checked ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable). Spawn autonomous subagents (A = 2, H = 2) for parallel reading and modular spec generation, use GitMap high-speed commands as primary, establish a single-agent blueprint in Phase 1 (first 50% steps budget), and execute disjoint refactoring in Phase 2 (remaining 50% steps budget) with continuous self-looping until 100% complete and finalized with an atomic push.
 
 [/learn](slashCommand;learn) Enforce the Top-Instruction Priority Mandate: whatever directives, custom requirements, checklists, or user instructions are provided ABOVE this prompt (in the user preamble or header above) are HIGHEST PRIORITY and strictly NON-NEGOTIABLE. Ingest and execute the top instructions ahead of all default conventions below, internalize the single-agent architectural blueprint, and persist all progress into `.ai-memory/plans/` and memory logs.
 
@@ -59,7 +59,7 @@ Before executing the tasks below, you must check if this prompt is already insta
 ## Non-Negotiable Rules (Auto-Reject on Violation)
 
 1. Maximum 3 sub-agents may run concurrently at any time. Never exceed this limit.
-2. TOTAL BAN on test running and build checking during routine execution: DO NOT run tests using Python scripts, Go (`go test`), or any test runner. DO NOT check builds (`go build`, compiler checks). All test execution and build verification is deferred to CI/CD.
+2. TOTAL BAN on test running and build checking during routine execution: DO NOT run tests using Python scripts, Go (`go test`), or any test runner. DO NOT check builds (`go build`, compiler checks). All test execution and build verification is done locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
 3. At the end of every loop, output explicit task statistics (done, pending, remaining list).
 
 ## AI Fix Scripts Memory (Reusable Tooling)
@@ -155,7 +155,7 @@ When a chunk of tasks is completed by the agents, do the following before starti
 2. Open the moved files and change `Status: pending` to `Status: completed`.
 3. Update `.ai-memory/plans/readme.md` to reflect the new file locations.
 4. Artifact sanitizer: Audit staged files. Purge unapproved artifact zip archives, temporary scratch files, or test outputs before committing.
-5. TOTAL BAN on Routine Test Running & Build Checking: All test running (`go test`, `pytest`, `06-cicd-local-runner.py`) and build checking (`go build`) are strictly banned during routine task execution. Verification is checked later on in CI/CD. Commit code with a clear descriptive message. Never rewrite published git history (no force push, no rebasing, no squash). Push to git cleanly without failure.
+5. TOTAL BAN on Routine Test Running & Build Checking: All test running (`go test`, `pytest`, `06-cicd-local-runner.py`) and build checking (`go build`) are strictly banned during routine task execution. Verification is done locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable. Commit code with a clear descriptive message. Never rewrite published git history (no force push, no rebasing, no squash). Push to git cleanly without failure.
 
 ## Phase 5: Output Window Stats (Mandatory Every Loop)
 
@@ -274,8 +274,9 @@ Subtasks must focus purely on unique task deliverables without repeating common 
 
 ## Banned Operations Checklist (TOTAL BAN — Auto-Reject on Violation)
 
-- [ ] NO TEST RUNNING (TOTAL BAN): NEVER run any tests using Python scripts (`06-cicd-local-runner.py`, `pytest`, runner scripts), Go (`go test ./...`), or any test runner during routine execution turns. Testing is strictly checked later on in CI/CD.
-- [ ] NO BUILD CHECKING (TOTAL BAN): NEVER run build commands (`go build`, `npm run build`, compiler checks) to verify compilation. Build verification is checked later on in CI/CD.
+- [ ] NO TEST RUNNING (TOTAL BAN): NEVER run any tests using Python scripts (`06-cicd-local-runner.py`, `pytest`, runner scripts), Go (`go test ./...`), or any test runner during routine execution turns. Testing is verified locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
+- [ ] NO BUILD CHECKING (TOTAL BAN): NEVER run build commands (`go build`, `npm run build`, compiler checks) to verify compilation. Build verification is done locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
+- [ ] LOCAL BUILD & TEST VERIFICATION (R1): Testing and verification: build and test LOCALLY. Do NOT rely on CI/CD checking. Check CI/CD ONLY when BOTH conditions hold: (1) CI/CD is working, AND (2) CI/CD is public. If either condition fails, verify locally and treat CI/CD as unavailable.
 - [ ] NO RUNNER SCRIPTS (TOTAL BAN): NEVER launch background test runners, worker pools, or test inventory loops during routine execution.
 - [ ] NO AUTOMATIC RELEASES (TOTAL BAN): NEVER bump versions, update changelogs, or trigger releases unless explicitly commanded by the user.
 - [ ] NO PER-FILE COMMITTING (TOTAL BAN): NEVER commit each file individually as you work (e.g. running `git commit` after editing File 1, then another commit after File 2). Committing file-by-file pollutes git history, creates subagent lock collisions, and breaks atomic changes. All modified files across the turn must be accumulated and committed together in a single atomic commit at the final step.
@@ -327,8 +328,8 @@ When monitoring or checking remote CI/CD pipelines (e.g., following git push or 
 Routine execution prompts MUST NOT build, test, or trigger releases. When task modifications are completed, you MUST record all modified files and physically check off these items in your final report:
 
 - [ ] Atomic Change Recording (MANDATORY): I have recorded all modified files into `.ai-memory/temp/recent-file-changes.json` under lock using `python 03-ai-scripts/33-test-inventory-generator.py --record <files...>`.
-- [ ] NO Test Running (BANNED): Zero tests were executed (`go test`, `pytest`, `06-cicd-local-runner.py`). Testing is strictly deferred to CI/CD fix prompts.
-- [ ] NO Build Checking (BANNED): Zero build commands were executed (`go build`, `npm run build`). Build compilation is strictly deferred to CI/CD fix prompts.
+- [ ] NO Test Running (BANNED): Zero tests were executed (`go test`, `pytest`, `06-cicd-local-runner.py`). Testing is verified locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
+- [ ] NO Build Checking (BANNED): Zero build commands were executed (`go build`, `npm run build`). Build compilation is verified locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
 - [ ] NO Release Triggering (BANNED): Zero version bumps, changelog edits, or tag operations were performed. Release operations are strictly deferred to Release prompts.
 - [ ] File Change Summary: Provide a highly detailed summary in the chat listing exactly which files were changed, what specific changes were made inside them, and why they were changed. The summary is VERY important.
 
@@ -360,7 +361,7 @@ To guarantee full execution without stopping after planning mode, the master orc
   - Rollback dirty working tree and log error details to `.ai-memory/plans/readme.md` and `.ai-memory/learned/issues/xx-failure.md`.
   - The next subagent spawned MUST read the previous failure log first, record it as a pending memory task, and implement the necessary fix.
 - Execute targeted local linters on modified files ensuring `exit 0` before concluding. DO NOT run `06-cicd-local-runner.py`, unit tests, or build checks during routine loops.
-- TOTAL BAN on Test Running & Build Checking: All test runs (`go test`, `pytest`, python runners) and build checks (`go build`, compiler verification) are strictly banned during routine execution. Verification will be checked later on in CI/CD.
+- TOTAL BAN on Test Running & Build Checking: All test runs (`go test`, `pytest`, python runners) and build checks (`go build`, compiler verification) are strictly banned during routine execution. Verification is done locally; check CI/CD ONLY when CI/CD is working and public, otherwise verify locally and treat CI/CD as unavailable.
 
 ## Pre-Reply / Loop Checklist (Must Verify Every Loop Iteration)
 

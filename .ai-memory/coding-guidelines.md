@@ -2,10 +2,6 @@
 <!-- Source: 02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md -->
 <!-- Regenerate with: npm run sync:guidelines -->
 
-<!-- AUTO-GENERATED FILE. DO NOT EDIT DIRECTLY. -->
-<!-- Source: 02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md -->
-<!-- Regenerate with: npm run sync:guidelines -->
-
 # 31. Compiled Simple Coding Guidelines (AI Blind-Follow)
 
 Version: 1.5.0
@@ -14,9 +10,9 @@ This is a standalone file. Follow every rule below without consulting any other 
 
 **Before reading the rules below**, read the [AI Instruction Manual & Overview](../02-coding-guidelines/01-cross-language/readme.md) to understand how to review code, interpret files, and maintain repository hygiene (e.g. updating `.gitignore`).
 
-Canonical locations (all three must exist and match, byte-for-byte, via `scripts/sync-guidelines.mjs`, anchored to GitHub repository `git@github.com:alimtvnetwork/coding-guidelines-v24.git` as primary source of truth):
+Canonical locations (all three must exist and match, byte-for-byte, via `scripts/sync-guidelines.mjs`, anchored to `gitmap` `alimtvnetwork/gitmap-v28` as Root SSOT):
 
-1. `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` (source of truth).
+1. `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` (canonical source of truth in `gitmap` `alimtvnetwork/gitmap-v28`).
 2. `.ai-memory/coding-guidelines.md` (mirror for Lovable agent search).
 3. `.cursorrules` (mirror for Cursor and other IDE agents).
 
@@ -71,6 +67,7 @@ auto-reject on the same tier as RULE 0.
 13. Assets go to `assets/<NN-folder>/<NN-file>.<ext>` with two-digit sequence prefixes, for example `assets/01-icons/03-logo.svg`.
 14. No Inverted Complex Conditions: Do not use a NOT operator (`!`, `not`) on complex conditions containing AND/OR inside an `if`. Simplify using De Morgan's laws or extract into a well-named boolean variable.
 15. Boolean Return Wrapper: If a function returns multiple values (tuples or native multi-returns) and one is a boolean, do not return a raw boolean (e.g. `(int, bool)`). Return a wrapper object, struct, or class to provide clear context (e.g. `{ data, isSuccess }`).
+15b. Native GitMap Remediations First: When GitMap encounters an error from an underlying tool (e.g., git config errors, UNIX socket cache store failures on Windows, SSH keys), DO NOT output raw generic remediation commands for the user (like `git config --global ...`). Instead, design and implement a native GitMap command (e.g., `gitmap fix-credential`) that safely executes the fix, and print the native GitMap hint.
 16. Strict Conditional Joins: Never mix logical operators (e.g., OR with AND) and keep `if` conditions to a maximum of one join (two operands). Extract complex logic into named boolean variables.
 17. No Mixed Polarity: Never mix positive and negative conditions in a single conditional join (e.g., `if (a && !b)` is forbidden, use all positive variables).
 18. This coding guideline file MUST be mirrored to `.ai-memory/coding-guidelines.md` and `.cursorrules` at every edit. The mirror script `scripts/sync-guidelines.mjs` is the only allowed writer. Missing or stale mirrors are a build-fail: agent search tools index the mirror, not the spec folder, so a missing mirror means the guideline effectively does not exist for the AI. Never hand-edit the mirrors; always edit the source file and re-run the sync.
@@ -91,6 +88,7 @@ auto-reject on the same tier as RULE 0.
 33. **Unified Result and Error Generic Casting**: Monadic result wrappers (`Result[T]`, `Wrap[T]`) and structured error representations (`*AppError`) must provide generic conversion helpers (`CastTo[T]`, `ReflectTo[T]`, `CastResult[T, U]`, `CastContextPayload[T]`) returning explicit `*AppError` wrappers on failure, ensuring type safety across boundaries without panic.
 34. **GitHub Actions Zero Storage (Total Ban on `actions/upload-artifact` in CI)**: Never use `actions/upload-artifact` in CI workflows (`ci.yml`, test runs, linting, matrix builds). GitHub accounts operate under strict storage quotas (e.g. 500 MB free quota), and multi-platform matrix builds uploading test binaries or artifacts quickly cause account-wide storage exhaustion, blocking all subsequent workflow runs. Build binaries in CI only to verify compilation (`go build`, `npm run build`), keeping execution completely ephemeral. If failure diagnostics or logs are strictly required, use `retention-days: 1` as a temporary override. Permanent release binaries belong exclusively on GitHub Releases (`release.yml` using `gh release upload`), which do not count against the Actions workflow artifact quota.
 35. **Universal UNIX LF (`\n`) Line Endings (Total Ban on CRLF `\r\n`)**: Every file, script, markdown document, JSON schema, and source code file across the repository MUST use strictly Unix LF (`\n`) line endings. Windows CRLF (`\r\n`) is permanently and unconditionally banned across all repositories, files, and scripts. It should ALWAYS be `\n` and NEVER `\r\n`. Windows CRLF breaks cross-platform runners, causes bash syntax crashes (`\r: command not found`), creates noisy phantom git diffs, fails CI/CD quality gates, corrupts regex line matchers (`$`), and causes automated string replacement tools to fail. Always verify files have 0 occurrences of `\r\n` before committing.
+36. **Total Ban on Piping Commands to `Select-String`, `grep`, or `findstr` & Raw Search Commands**: Never search the codebase using PowerShell `Select-String`, `Get-ChildItem -Recurse`, `git grep`, `rg`, `ripgrep`, `grep`, or `findstr`. All repository searches and symbol discovery MUST use GitMap high-speed commands: `gitmap aum search "<pattern>" [dir] [-e <.ext>] [-r] [-i]`, `gitmap find`, `gitmap cat`, or `gitmap search "<query>"`.
 
 ---
 
@@ -1800,3 +1798,11 @@ R21: pass
 3. **Strict Verb Discipline (No CPF Misuse):** NEVER use `gitmap cpf` for chore, release, or bug fix tasks. Releases MUST use `gitmap cpr`. Chores MUST use `gitmap cpc`.
 4. **Commit Formatting Standard:** Format as `"MODULE - summary"`. TOTAL BAN on square brackets `[...]` (third brackets) and colons `:` inside arguments. TOTAL BAN on nested conventional prefixes like `chore(release):`, `feat(...)`, `fix(...)` inside arguments (GitMap adds the sovereign prefix automatically).
 5. **No Per-File Commits & No Raw Git Commits:** TOTAL BAN on raw `git commit`, `git add -A`, or per-file commits. Accumulate all changes across the turn and commit together in a single atomic GitMap command at the final step.
+
+---
+
+## 22. AI Memory Chat History, Playwright Automation & GitMap Gist Standards
+
+1. **Write-Memory Chat History & Task File Audit:** Every `write-memory` pass MUST record all session chat histories into `.ai-memory/learned/` (sequential `<NN>-chat-history-<date>-<slug>.md` or session summary registered in `.ai-memory/learned/readme.md` and `.ai-memory/what-to-read.md`), capturing chronological user prompts given, short discussion/AI response summaries, files read per task, and files modified/created/deleted per task using strictly relative git paths.
+2. **Playwright-First Browser & Parity Automation:** All automated browser navigation, form interaction, DOM inspection, computed-style/opacity telemetry, and screenshot parity loops MUST use Playwright (`sync_playwright`, NEVER Selenium/WebDriver or raw `chrome.exe --headless`).
+3. **GitMap Gist Parity & Reuse (`gitmap gist`):** Syncing prompts/docs to GitHub Gists MUST check `gist.db` parity and workspace/remote header/content similarity first via `gitmap gist upload|sync|find|status|url` rather than creating duplicate Gists.

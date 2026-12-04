@@ -1,6 +1,6 @@
 # Universal Python Task Automation: Reference Architecture & Blueprint
 
-> **Reference Version:** 1.0.0
+> **Reference Version:** 1.1.0
 > **Target Audience:** Autonomous AI Agents (Antigravity, Cursor, Muse), DevOps Engineers, Automation Bots
 > **Compliance:** 100% Repository Coding Guidelines, Monadic Error Handling, Zero Magic Strings, Universal LF
 
@@ -8,7 +8,7 @@
 
 ## 1. Architectural Overview & Mental Model
 
-This directory provides the canonical reference architecture for autonomous, cross-platform Python task automation. Whenever an AI or engineer is tasked with building an automated task—such as Windows audio troubleshooting, VMware network resets, application cache cleanup, OS disk space optimization, or account provisioning—this directory serves as the executable blueprint.
+This directory provides the canonical reference architecture for autonomous, cross-platform Python task automation. Whenever an AI or engineer is tasked with building an automated task—such as Windows audio troubleshooting, VMware network resets, application cache cleanup, OS disk space optimization, account provisioning, or browser/CDP UI automation—this directory serves as the executable blueprint.
 
 ### Core Architectural Pillars
 
@@ -21,16 +21,16 @@ This directory provides the canonical reference architecture for autonomous, cro
                                ▼
 ┌─────────────────────────────────────────────────────────────┐
 │                  scripts/cli_dispatcher.py                  │
-│       • Argparse CLI   • Interactive Suggestions Engine      │
-│       • Top-Level Error Unwrapping & ExitCodeType Exit       │
+│       • Argparse CLI (--pipeline-config / --flow-config)    │
+│       • Top-Level Error Unwrapping & ExitCodeType Exit      │
 └──────────────┬──────────────────────────────┬───────────────┘
                │                              │
                ▼                              ▼
 ┌──────────────────────────────┐ ┌────────────────────────────┐
-│      scripts/task_runner.py  │ │   scripts/task_logger.py   │
+│  task_runner & xpath_engine  │ │   scripts/task_logger.py   │
 │ • Modular Handlers (<= 15 L) │ │ • Console ANSI Badges      │
-│ • Monadic Result[T] Returns  │ │ • Structured logs/task.log │
-│ • Leaf Error Sovereignty     │ │ • JSON Audit Telemetry     │
+│ • Config-Driven JSON Flows   │ │ • Structured logs/task.log │
+│ • Occlusion & Hydration Gate │ │ • JSON Audit Telemetry     │
 └──────────────┬───────────────┘ └────────────────────────────┘
                │
                ▼
@@ -41,10 +41,11 @@ This directory provides the canonical reference architecture for autonomous, cro
 └─────────────────────────────────────────────────────────────┘
 ```
 
-1. **Leaf Error Sovereignty:** Leaf functions in `scripts/task_runner.py` return `Result[T]`. They NEVER call `sys.exit()` or unhandled raises.
+1. **Leaf Error Sovereignty:** Leaf functions in `scripts/task_runner.py` and `scripts/xpath_flow_engine.py` return `Result[T]`. They NEVER call `sys.exit()` or swallow exceptions.
 2. **Outer Caller Exit:** Only `scripts/cli_dispatcher.py` unwraps `Result[T]` to terminate the process with strongly-typed `ExitCodeType`.
-3. **Zero Magic Strings:** All strings (actions, categories, exit codes, badges, paths, packages) derive from enums ending in `Type` or constant classes.
-4. **Strict Hygiene Invariants:** Every function $\le 15$ lines, every file $\le 200$ lines, positive booleans (`is_*`, `has_*`), zero nested `if` statements, 100% UNIX LF (`\n`, 0 CRLF).
+3. **Zero Magic Strings:** All strings (actions, categories, exit codes, flow actions, verification modes, badges, paths, packages) derive from enums ending in `Type` or constant classes.
+4. **Config-Driven Browser & XPath Automation:** All page URLs, page signatures, ordered XPath locators, `overlayAvoidTexts`, and wait/polling timings reside in `config/xpath-flows.json` (never hardcoded in Python).
+5. **Strict Hygiene Invariants:** Every function $\le 15$ lines, every file $\le 200$ lines, positive booleans (`is_*`, `has_*`), zero nested `if` statements, 100% UNIX LF (`\n`, 0 CRLF).
 
 ---
 
@@ -52,6 +53,10 @@ This directory provides the canonical reference architecture for autonomous, cro
 
 ```text
 code/
+├── config/
+│   ├── env.ini                     # Cross-platform environment variables (${WORK} dynamic paths)
+│   ├── pipeline.json               # Pluggable pipeline step configuration (GitMap data/attributes)
+│   └── xpath-flows.json            # Config-driven Page -> Flow -> Ordered XPath & wait contract
 ├── conversation/
 │   └── 01-user-request.md          # Trace of the user request and task background
 ├── logs/
@@ -62,6 +67,14 @@ code/
 │   ├── app_errors.py               # Monadic Result[T] and AppError dataclass
 │   ├── core_constants.py           # Immutable constant classes (zero magic strings)
 │   ├── core_enums.py               # Strongly-typed enums ending in Type
+│   ├── env_config.py               # Dynamic INI loader and ${WORK} interpolation
+│   ├── lazy_regex.py               # Cached lazy regex compiler
+│   ├── pipeline_engine.py          # Configurable JSON pipeline step orchestrator
+│   ├── step_protocol.py            # IPipelineStep protocol and StepContext/StepOutput
+│   ├── steps/
+│   │   ├── __init__.py
+│   │   ├── sample_fix_step.py      # Sample cleanup IPipelineStep implementation
+│   │   └── xpath_flow_step.py      # IPipelineStep adapter executing config/xpath-flows.json
 │   ├── sql_types.py                # SQL statements encapsulated in enums (Zero SQL in logic)
 │   ├── task_repository.py          # SQL Repository Pattern (ITaskRepository & SqliteTaskRepository)
 │   ├── subprocess_guard.py         # Resilient subprocess execution with Unicode & timeout guard
@@ -69,10 +82,12 @@ code/
 │   ├── git_sync_runner.py          # Multi-format Git parallel synchronizer (text, json, markdown)
 │   ├── task_logger.py              # Dual ANSI console + structured file logger
 │   ├── task_runner.py              # Modular task execution handlers (<= 15 lines)
-│   └── cli_dispatcher.py           # Argparse CLI with --dry-run, history & suggestions
+│   ├── xpath_cdp_helpers.py        # Monotonic CDP IDs, frame correlator, HTTP(S) URL & JS helpers
+│   ├── xpath_flow_engine.py        # Overlay-safe XPath engine, React setters & config loader
+│   └── cli_dispatcher.py           # Argparse CLI with pipeline, run-flow, history & suggestions
 ├── run.ps1                         # Windows PowerShell entrypoint (Strict Stop)
 ├── run.sh                          # POSIX Bash entrypoint (set -euo pipefail)
-├── tests/                          # Automated unit test suite (100% pass, pure standard library)
+├── tests/                          # Automated unit test suite (pure standard library)
 │   ├── __init__.py
 │   ├── test_app_errors.py          # Unit tests for AppError, Result[T], immutability
 │   ├── test_core_enums.py          # Unit tests for BaseParsableEnum, ActionType, ExitCodeType
@@ -93,22 +108,21 @@ When an AI model is instructed to create a new task (e.g. `466-whatsapp-cache-cl
 
 1. **Create the Task Directory:**
    - Create `XX-<slug>/` following the sequential slug convention.
-   - Replicate the topology: `conversation/`, `logs/`, `scripts/`, `run.ps1`, `run.sh`, `what-to-read.md`, `readme.md`.
+   - Replicate the topology: `config/`, `conversation/`, `logs/`, `scripts/`, `run.ps1`, `run.sh`, `what-to-read.md`, `readme.md`.
 2. **Define Domain Enums & Constants:**
    - In `scripts/core_enums.py`, extend or define new enums ending in `Type` inheriting from `BaseParsableEnum`.
-   - In `scripts/core_constants.py`, declare domain constants (registry keys, service names, file paths).
-3. **Implement Modular Handlers:**
-   - In `scripts/task_runner.py`, implement discrete steps $\le 15$ lines each.
-   - Wrap system calls in `try...except`, catching expected exceptions.
+   - In `scripts/core_constants.py`, declare domain constants (registry keys, service names, file paths, CDP/XPath thresholds).
+3. **Declare Browser Flows in JSON (`config/xpath-flows.json`):**
+   - For any web, Electron, or CDP browser UI automation, define `pages`, `flows`, `orderedXpaths`, `overlayAvoidTexts`, `waitBeforeMs`, `waitAfterMs`, `timeoutMs`, and `verificationXpaths` in `config/xpath-flows.json` using GitMap's `data`/`attributes` lower-camelCase schema (zero underscores in keys).
+4. **Implement Modular Handlers:**
+   - In `scripts/task_runner.py` or `scripts/steps/*.py`, implement discrete steps $\le 15$ lines each.
    - Return `Result.ok(value)` on success or `Result.fail(AppError(...))` on failure.
    - Support `is_dry_run` flag on all state-mutating operations.
-4. **Wire the CLI Dispatcher:**
-   - In `scripts/cli_dispatcher.py`, map the new actions and categories.
-   - Add interactive next-step suggestions in `print_suggestions()`.
-5. **Verify Locally:**
+5. **Wire the CLI Dispatcher:**
+   - In `scripts/cli_dispatcher.py`, map the new actions, `--flow-config`, `--page-id`, `--flow-id`, and `--pipeline-config`.
+6. **Verify Locally:**
    - Run `./run.ps1 status --category <category>` or `./run.sh status --category <category>`.
-   - Test `./run.ps1 purge --dry-run` to ensure simulation safety.
-   - Verify that `logs/task.log` records events and JSON audit lines.
+   - Test `./run.ps1 run-flow --category browser-automation --flow-config config/xpath-flows.json --dry-run`.
 
 ---
 
@@ -132,32 +146,15 @@ def scan_files(directory: Path) -> Result[list[Path]]:
     return Result.ok(files)
 ```
 
-Unwrapping in the top-level dispatcher:
-
-```python
-result = scan_files(target_path)
-if result.has_error:
-    logger.fail(f"Scan failed: {result.error}")
-    return ExitCodeType.RUNTIME_ERROR
-
-logger.ok(f"Found {len(result.value)} files")
-return ExitCodeType.SUCCESS
-```
-
 ---
 
 ## 4.1 SQL Repository Pattern & Database Isolation
 
 Adhering to `@sql-repository-pattern-and-enum-actions`, all database access is isolated behind repository interfaces with zero raw SQL in business logic:
 
-1. **SQL Statements in Enums (`scripts/sql_types.py`):**
-   Every SQL statement is declared as an enum member of `TaskSqlType`. No raw SQL strings or query concatenations exist in business logic.
-2. **Interface Protocol (`scripts/task_repository.py`):**
-   `ITaskRepository(Protocol)` defines intention-named methods: `record_task()`, `list_latest()`, `list_by_category()`.
-3. **Monadic Error Handling:**
-   All SQLite errors are caught inside `SqliteTaskRepository` and surfaced as `Result.fail(AppError(AppErrorCodeType.DATABASE_ERROR, ...))` without crashing the process.
-4. **Execution Audit Inspection:**
-   Run `./run.ps1 history` or `./run.sh history` to query the SQLite repository and display the latest 10 executed task audits.
+1. **SQL Statements in Enums (`scripts/sql_types.py`):** Every SQL statement is declared as an enum member of `TaskSqlType`.
+2. **Interface Protocol (`scripts/task_repository.py`):** `ITaskRepository(Protocol)` defines intention-named methods: `record_task()`, `list_latest()`, `list_by_category()`.
+3. **Monadic Error Handling:** All SQLite errors are caught inside `SqliteTaskRepository` and surfaced as `Result.fail(AppError(AppErrorCodeType.DATABASE_ERROR, ...))`.
 
 ---
 
@@ -165,10 +162,22 @@ Adhering to `@sql-repository-pattern-and-enum-actions`, all database access is i
 
 External system execution is protected against hangs and decoding errors:
 
-1. **Unicode Safety:** Executes with `errors="replace"` to prevent Windows `UnicodeDecodeError` on system outputs.
-2. **Timeout Enforcement:** Kills and captures timeout events gracefully, returning `SubprocessResult(is_timeout=True)`.
+1. **Unicode Safety:** Executes with `errors="replace"` to prevent Windows `UnicodeDecodeError`.
+2. **Timeout Enforcement:** Captures timeout events gracefully, returning `SubprocessResult(is_timeout=True)`.
 3. **Monadic Envelope:** Returns `Result.ok(SubprocessResult)` or `Result.fail(AppError)` without unhandled OS raises.
-4. **Clean Parameter Validation:** Guards against empty command arguments before invoking subprocess pipelines.
+
+---
+
+## 4.3 Config-Driven Browser/CDP XPath Flow Engine (`scripts/xpath_flow_engine.py`)
+
+Every browser, Electron, or CDP UI workflow runs through `XPathFlowEngine` and `config/xpath-flows.json`:
+
+1. **GitMap JSON Schema (`config/xpath-flows.json`):** Uses `data`/`attributes` envelope with lower-camelCase keys and zero underscores (`orderedXpaths`, `waitBeforeMs`, `waitAfterMs`, `pollIntervalMs`, `timeoutMs`, `overlayAvoidTexts`, `isCritical`).
+2. **Hydration & Interactability Gates:** Verifies `document.readyState === 'complete'`, non-zero bounding rectangle, `!el.disabled`, `aria-disabled !== 'true'`, `display !== 'none'`, `visibility !== 'hidden'`, and `opacity > 0.05`.
+3. **Overlay Occlusion Avoidance (`document.elementFromPoint`):** Calls `scrollIntoView({block: 'center'})` and hit-tests center plus 4 safe interior probes against `overlayAvoidTexts` (`["learn more", "privacy policy", "terms of service"]`) so floating pills never intercept clicks.
+4. **React Controlled Input Setters:** Invokes native `HTMLInputElement.prototype` / `HTMLTextAreaElement.prototype` value descriptor setters, resets `_valueTracker`, dispatches `input` + `change`, and asserts `el.value === target`.
+5. **ID-Correlated CDP & HTTP(S) Guards:** `next_cdp_request_id()`, `cdp_recv_matching()` (draining unsolicited frames until deadline instead of exiting on first `None`), `quote_xpath_literal()`, and `is_valid_http_url()` (preventing invalid launch targets like `--app=Main chat`).
+6. **Zero Fake Success:** Checks `verificationXpaths` via `VerificationModeType` (`any_present`, `all_present`, `none_present`) and returns `AppErrorCodeType.VERIFICATION_ERROR` or `OVERLAY_BLOCKED_ERROR` on failure.
 
 ---
 
@@ -182,14 +191,12 @@ The `TaskLogger` simultaneously handles interactive developer ergonomics and mac
 | **Log File Text** | Timestamped Text | `logs/task.log` | `[2026-11-17 12:00:00] [  OK  ] Target verified` |
 | **Structured Audit** | Machine JSON | `logs/task.log` | `JSON_AUDIT: {"operation":"purge","status":"SUCCESS"}` |
 
-Available badges: `LogBadgeConstants.OK`, `FAIL`, `WARN`, `INFO`, `SKIP`, `AUDIT`.
-
 ---
 
 ## 6. CLI Usage & Flag Reference
 
 ```bash
-# Execute automated unit test suite (100% green pass)
+# Execute automated unit test suite
 ./run.ps1 test
 # or with POSIX Bash:
 ./run.sh test
@@ -197,26 +204,20 @@ Available badges: `LogBadgeConstants.OK`, `FAIL`, `WARN`, `INFO`, `SKIP`, `AUDIT
 # Check status / health of target category with visual ASCII disk gauge
 ./run.ps1 status --category os-optimization
 
+# Execute declarative pipeline from config/pipeline.json
+./run.ps1 pipeline --pipeline-config config/pipeline.json --dry-run
+
+# Execute config-driven XPath flow from config/xpath-flows.json
+./run.ps1 run-flow --category browser-automation --flow-config config/xpath-flows.json --flow-id signInAndOpenSettings --dry-run
+
 # Scan purgeable files without modifying state
 ./run.ps1 scan --category os-optimization --target ./temp
 
 # Safely simulate cleanup of OS temp caches with dry-run mode
 ./run.ps1 clean-temp --dry-run
 
-# Safely simulate cleanup with dry-run mode
-./run.ps1 purge --category os-optimization --target ./temp --dry-run
-
-# Execute real cleanup with verbose debug logging
-./run.ps1 purge --category os-optimization --target ./temp --verbose
-
-# Troubleshoot Windows Audio service
-./run.ps1 restart --category windows-troubleshooting --dry-run
-
-# Troubleshoot VMware network adapter routing & DNS flush
-./run.ps1 reset-net --dry-run
-
-# Clean WhatsApp desktop application temporary cache
-./run.ps1 purge --category app-cache --dry-run
+# Safely simulate cleanup with verbose logging
+./run.ps1 purge --category os-optimization --target ./temp --dry-run --verbose
 
 # Synchronize Git repositories from manifest file (text, json, markdown)
 ./run.ps1 git-sync --target ./repos.txt --dry-run
@@ -234,5 +235,6 @@ When creating or modifying tasks derived from this architecture, verify:
 - [ ] All leaf functions return `Result[T]` with error sovereignty preserved.
 - [ ] Positive boolean naming strictly enforced (`is_*`, `has_*`).
 - [ ] Zero nested `if` statements (guard clauses only).
+- [ ] Browser/CDP flows read URLs, XPaths, `overlayAvoidTexts`, and waits exclusively from `config/xpath-flows.json`.
 - [ ] Launchers `run.ps1` and `run.sh` forward arguments cleanly.
 - [ ] 100% UNIX LF line endings across all files (0 CRLF).

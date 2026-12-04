@@ -1,114 +1,80 @@
-# Canonical Folder Structure: `.ai-memory/`
+# Repository & .ai-memory Folder Architecture Map
 
-> **Version:** 2.1.0  
-> **Status:** Canonical Reference  
-> **Updated:** 2026-09-13  
-> **Scope:** Repository-wide AI metadata, planning, tracking, memory, and specifications.
+This document establishes the official relationship between the **GitMap Repository Structure** and the **`.ai-memory` 7-Domain AI Operating Architecture**.
 
 ---
 
-## 1. Directory Tree Overview
+## 1. High-Level Architecture Overview
 
-```
-.ai-memory/
-├── 01-index.md                  # Root orchestration index & master state
-├── overview.md                  # Project shape, conventions, and high-level architecture
-├── what-to-read.md              # Mandatory AI onboarding guide (read first every session)
-├── folder-structure.md          # THIS file: Canonical directory map and folder contracts
-├── coding-guidelines.md         # Mandatory coding rules, quality gates, and anti-patterns
-├── plan.md                      # Unified roadmap file (when single-file roadmap is active)
-├── strictly-avoid.md            # Hard prohibitions, anti-patterns, and never-repeat rules
-├── suggestions.md               # Unified suggestions ledger (Active & Implemented)
-├── prompt.md                    # Root prompt pointer -> prompts/index.md
-├── cicd-index.md                # CI/CD workflows and issue index
-├── temp/                        # Gitignored scratch, plans generation, and runtime state cache
-├── prompts/                     # Standardized reusable system prompts
-│   ├── index.md                 # Index of prompt templates
-│   ├── 01-read-prompt.md        # Session startup & onboarding prompt
-│   └── 02-write-prompt.md       # Session wrap-up & memory persistence prompt
-├── memory/                      # Institutional memory (the project brain)
-│   ├── 01-index.md              # Master memory catalog & cross-reference index
-│   ├── index.md                 # Legacy/synced index pointer
-│   ├── 01-nginx-domain-manager-sqlite.md # Direct session directives & specifications
-│   ├── workflow/                # Session and workflow execution states
-│   ├── learned/                 # Permanent architectural learnings and solutions
-│   ├── specs/                   # Verbatim user directives and input requirements
-│   ├── decisions/               # Key architectural decisions & rationale
-│   ├── constraints/             # Hard project and technical constraints
-│   ├── preferences/             # User and team formatting/coding preferences
-│   ├── features/                # Per-feature architectural reference documentation
-│   └── suggestions/             # Per-script granular suggestions archive
-├── plans/                       # Structured multi-agent planning directory
-│   ├── 01-index.md              # Master plans catalog & status tracker
-│   ├── index.md                 # Plan index pointer
-│   ├── pending/                 # Active and drafted plans under evaluation
-│   ├── completed/               # Completed plans moved upon 100% verification
-│   └── subtasks/                # Microscopic atomic subtask decomposition folders
-│       ├── 18-nginx-wordpress-laravel/
-│       └── 19-nginx-domain-manager-sqlite/
-├── ambiguous-questions/         # Ambiguity lifecycle tracking
-│   ├── 01-index.md              # Ambiguity status ledger
-│   ├── 01-new-ambiguity/        # Open questions requiring user clarification
-│   └── 02-ambiguity-resolved/   # Resolved ambiguities moved with resolution blocks
-├── pending-issues/              # Active bugs & runtime failures (one file per issue)
-├── solved-issues/               # Resolved issues moved with root causes & learnings
-├── cicd-issues/                 # CI/CD pipeline issues and test harness failures
-├── compliance-reports/          # Static audit and automated policy compliance outputs
-├── spec/                        # Internal specifications and command references
-│   └── commands/                # Granular command syntax and CLI behavior specs
-└── assets/                      # Static metadata assets (diagrams, screenshots)
+GitMap enforces a strict separation of concerns across repository subsystems:
+1. **Source Code & CLI Engine (`cli/` or `gitmap/`):** Pure Go implementation adhering to strict 300-line file caps, 8-15 line functions, and monadic error returns (`*apperror.AppError`).
+2. **Canonical Specifications (`02-spec/`):** Layered architecture specifications (modules 01 through 21).
+3. **Persistent Automation Toolchain (`03-ai-scripts/`):** High-speed, dependency-free cross-platform Python scripts for formatting, verification, and synchronization.
+4. **AI Memory Core (`.ai-memory/`):** The 7-domain cognitive workspace governing plans, ambiguities, RCAs, avoid rules, and institutional memory.
+5. **GitMap (`alimtvnetwork/gitmap-v28`) is the Root-of-All SSOT for shared text.** Prompts (`01-prompts/`), shared specs (`02-spec/01-*`..`20-*`), agent skills (`.agents/skills/` & `.cursor/skills/`), `.ai-memory/avoid/` (`00`–`06`), and `.ai-memory/templates/` (`what-to-read.md` & `strictly-avoid.md` above `<!-- gitmap-local -->`) are authored in `gitmap` and propagated outward. Downstream repositories receive `.gitkeep` sample placeholders in `.ai-memory/screenshots/` and `assets/screenshots/` without inheriting `gitmap`-specific images. `coding-guidelines-v24` is retired as an outbound distribution root.
 
-01-prompts/                      # Standardized AI prompt modules and workflows
-spec/                            # Authoritative specifications and command documentation
-03-ai-scripts/                   # High-speed Python automation toolchain & shared utilities
-.agents/skills/                  # Antigravity native skill blueprints & orchestration agents
-scripts/                         # Windows PowerShell scripts (numbered)
-scripts-linux/                   # Linux/macOS bash equivalents (numbered)
-tools/                           # Node.js maintenance utilities and validators
+```text
+gitmap/
+├── .ai-memory/                 # 🧠 7-Domain AI Cognitive Workspace
+│   ├── ambiguity/              #    Ambiguity lifecycle (new/ -> resolved/)
+│   ├── rca/                    #    Grounded 4-part Root Cause Analyses (new/ -> resolved/)
+│   ├── avoid/                  #    Modular negative constraints & root invariants (00-06)
+│   ├── learned/                #    Flat sequential memory (default-memory.md, readme.md, 01-32)
+│   ├── plans/                  #    Autonomous task planning
+│   │   ├── pending/            #    Queued implementation roadmaps
+│   │   ├── active/             #    In-flight execution plans
+│   │   ├── completed/          #    Archived milestones
+│   │   ├── subtasks/           #    Granular task manifests
+│   │   ├── suggestions/        #    Autonomous AI proposals staged for review
+│   │   └── review/             #    Roadmaps & dockets staged for human review
+│   ├── research/               #    Technical spikes & investigation guidelines
+│   ├── screenshots/            #    Ground truth visual telemetry (.gitkeep sample on sync)
+│   ├── templates/              #    Shared <!-- gitmap-local --> headers (what-to-read, strictly-avoid)
+│   ├── temp/                   #    Gitignored ephemeral lint/diff scratch manifests
+│   ├── temp-agents/            #    Gitignored live Tier-1/Tier-2 SQLite swarm ledgers
+│   ├── README.md               #    Root Gateway & Directory Router
+│   ├── what-to-read.md         #    Mandatory Reading Order, Rules 1-12 & Subsystem Overview
+│   ├── strictly-avoid.md       #    Gateway linking to avoid/
+│   ├── folder-structure.md     #    Repository & 7-domain architecture map
+│   └── coding-guidelines.md    #    Grounded guidelines with AI Compliance Checklist
+├── assets/screenshots/         # 🖼️ Spec visual captures (.gitkeep sample on downstream sync)
+├── 01-prompts/                 # 📜 Canonical Prompt Catalog & Workflow Prompts
+├── 02-spec/                    # 📐 Authoritative Modular Specifications
+├── 03-ai-scripts/              # ⚙️ High-Speed Cross-Platform Automation Toolchain
+├── .agents/skills/             # 🛠️ Antigravity Agent Customization Skills (1:1 with .cursor/skills/)
+├── .cursor/skills/             # 🛠️ Cursor IDE Agent Skills Mirror
+├── cli/                        # 💻 Primary Go Application Codebase
+└── README.md                   # 🏠 Root Gateway & Project README
 ```
 
 ---
 
-## 2. Detailed Folder Roles & Contracts
+## 2. `.ai-memory/` 7-Domain Taxonomy
 
-### 2.1 Root Metadata
-- `01-index.md`: Real-time session checkpoint tracking active master plans, active file locks, and pending failures.
-- `what-to-read.md`: Mandatory reading sequence for every incoming AI session. Kept strictly synchronized with root `readme.md`.
-- `folder-structure.md`: Definitive mapping of `.ai-memory/` folder purposes and lifecycle rules.
-- `coding-guidelines.md`: Strict quality standards (functions ≤ 8 lines, no nested ifs, explicit boolean prefixes, CODE RED logging).
-- `strictly-avoid.md`: Append-only collection of prohibited patterns, anti-patterns, and hard stops. Never overwritten.
-- `suggestions.md`: Unified ledger of proposed and implemented features.
-
-### 2.2 `memory/` (Institutional Knowledge)
-> **Hard Rule:** Always `.ai-memory/memory/`, NEVER `.ai-memory/memories/` or `memories/`.
-- `01-index.md`: Master catalog mapping every file across all memory subdirectories.
-- `workflow/`: Captures execution state (`Done`, `In Progress`, `Pending`, `Blocked`).
-- `learned/`: Deep architectural lessons, cross-platform pitfalls (e.g. BOM handling, PowerShell 5.1 quirks), and permanent solutions.
-- `constraints/`: Explicit constraints (e.g. SP-1..SP-6 prohibitions, console banner limits, directory naming).
-- `preferences/`: Developer preferences (naming conventions, casing, helper module conventions).
-- `features/`: Deep-dive reference documents for repository capabilities and subsystems.
-
-### 2.3 `plans/` (Multi-Agent Lifecycle)
-- `01-index.md`: Master table of completed and pending plans.
-- `pending/`: Plans in draft or execution phase (`XX-<slug>.md`).
-- `completed/`: Fully executed and verified plans. Moved from `pending/` only after verification tests pass.
-- `subtasks/XX-<slug>/`: Decomposed microscopic subtask steps (`01-task.md`, `02-task.md`, etc.).
-
-### 2.4 `ambiguous-questions/` (Clarification Lifecycle)
-- `01-index.md`: Index of all ambiguity files.
-- `01-new-ambiguity/`: Files capturing underspecified user requirements or conflicting directives.
-- `02-ambiguity-resolved/`: Files moved via `mv` once resolved, containing a required `## Resolution` block.
-
-### 2.5 `pending-issues/` & `solved-issues/` (Issue Lifecycle)
-- `pending-issues/`: Active reproducible bugs (`XX-<slug>.md`).
-- `solved-issues/`: Resolved issues moved from `pending-issues/` containing `## Solution`, `## Iteration Count`, `## Learning`, and `## What NOT to Repeat`.
-
-### 2.6 `02-spec/commands/` (CLI Specifications)
-- Granular command definitions, argument schemas, exit codes, and cross-platform behaviors for CLI subcommands.
+| Domain | Directory | Purpose | Retention Policy |
+| :--- | :--- | :--- | :--- |
+| **1. Ambiguity** | `ambiguity/` | Tracks open questions (`new/`) and resolved design decisions (`resolved/`). | Permanent audit record |
+| **2. RCA** | `rca/` | Forensic 4-part Root Cause Analyses for active (`new/`) and remediated (`resolved/`) bugs. | Permanent engineering history |
+| **3. Avoid** | `avoid/` | Grounded prohibitions (`00-default.md` baseline plus `01`-`06` topic & UI modules). | Non-negotiable active rules |
+| **4. Learned & Memory** | `learned/` | Flat sequential domain models (`01-`..`09-`), lessons (`10-`..`25-`), and session/chat-history records (`26-`..`<NN>-` capturing prompts, discussion, files read/modified per task) anchored by `default-memory.md`. | Permanent institutional knowledge |
+| **5. Plans** | `plans/` | 100-step master plans (`pending/`, `active/`, `completed/`, `subtasks/`, `suggestions/`, `review/`). | Active backlog & archive |
+| **6. Research** | `research/` | Scratchpad and guidelines for experimental investigations and spikes. | Graduated or pruned |
+| **7. Screenshots** | `screenshots/` | Repo-local UI ground truth screenshots; downstream sync provisions `.gitkeep` sample dirs only. | Pruned upon issue closure |
+| **Shared Templates** | `templates/` | Canonical `what-to-read.md` and `strictly-avoid.md` headers merged above `<!-- gitmap-local -->`. | Permanent shared contract |
 
 ---
 
-## 3. File Naming Conventions
-1. **Numeric Prefixes:** All sequential files use two-digit or three-digit prefixes (`01-`, `02-`, `001-`).
-2. **Kebab-Case:** Lowercase alphanumeric characters separated strictly by hyphens (e.g., `19-nginx-domain-manager-sqlite.md`).
-3. **No Upper-Case in Paths:** All filenames and folder names under `.ai-memory/` must be lowercase.
+## 3. Deprecated Folders & Prohibited Root Files (Permanently Removed)
+
+To prevent clutter, ambiguity, and phantom git diffs, the following directories and files are permanently banned from `.ai-memory/`:
+- **Plans Root Cleanliness Invariant:** Only `readme.md` is permitted directly in `.ai-memory/plans/`. All implementation plans, backlogs, and subtasks must strictly reside in their designated subdirectories: `pending/`, `active/`, `completed/`, `subtasks/`, `suggestions/`, or `review/`. Any loose files in `plans/` violate the 7-domain architecture contract.
+- **Prohibited Root Files:** `01-index.md` (duplicate of README), `overview.md` (consolidated into `what-to-read.md`), `cicd-index.md` / `cicd-timing.json` (consolidated into `rca/resolved/`), `prompt.md` / `prompts.md` (canonical prompts belong in `01-prompts/`), `plan.md` (plans belong in `plans/`), and `suggestions.md` (relocated to `plans/suggestions/01-legacy-suggestions.md`).
+- **Prohibited Directories:**
+  - `release/`: Replaced by git tags, changelog, and `02-spec/21-app/`.
+  - `scratch/`: Replaced by `<Artifact Directory Path>/scratch/` during agent execution.
+  - `spec/`: Duplicate specs eliminated; canonical specs reside exclusively in `02-spec/`.
+  - `aspect/`, `error-manage/`, `improvements/`: Consolidated into canonical specifications and modular avoid rules.
+  - `temp/`, `temp-agents/`: Ephemeral runtime artifacts ignored via `.gitignore`.
+  - `ambiguous-questions/`: Replaced by `ambiguity/new/` and `ambiguity/resolved/`.
+  - `archive/`: Folded into `plans/completed/`.
+  - `audits/`: Folded into `research/`.

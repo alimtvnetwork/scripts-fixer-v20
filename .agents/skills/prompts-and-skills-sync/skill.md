@@ -1,17 +1,22 @@
 ---
 name: prompts-and-skills-sync
-description: "Autonomously synchronize canonical prompts (01-prompts/), Antigravity skills (.agents/skills/), and AI scripts (03-ai-scripts/) from coding-guidelines across all connected repositories using 03-ai-scripts/38-sync-prompts-skills-scripts.py."
+description: >-
+  Autonomously synchronize canonical prompts (01-prompts/), Antigravity and
+  Cursor skills (.agents/skills/, .cursor/skills/), shared specs (02-spec/01..20),
+  and AI scripts (03-ai-scripts/) from gitmap (Root SSOT) across connected
+  repositories via gitmap cg sync and 03-ai-scripts/76-sync-shared-from-gitmap.py.
 ---
 
-# Prompts, Skills & AI Scripts Multi-Repository Synchronizer
+# Prompts, Skills & Shared Specs Multi-Repository Synchronizer
 
 > **Invocation:** `@[prompts-and-skills-sync](directory;.agents/skills/prompts-and-skills-sync)`
 
-> **[/goal](slashCommand:goal)** Propagate canonical prompt templates, Antigravity skills, and AI automation scripts across all connected target repositories, ensuring 100% parity and hygiene.
-> **[/learn](slashCommand:learn)** Execute `03-ai-scripts/38-sync-prompts-skills-scripts.py` safely with git pre-checks, branch status verification, and automated downstream commits.
+> **[/goal](slashCommand:goal)** Propagate canonical prompt templates, 1:1 Antigravity/Cursor skills, shared coding-guideline specs, and `.gitkeep` sample screenshot folders from `gitmap` (`alimtvnetwork/gitmap-v28`) across connected target repositories.
+> **[/learn](slashCommand:learn)** Execute `gitmap cg sync` or `03-ai-scripts/76-sync-shared-from-gitmap.py` safely while preserving local repo memory, `temp-agents/` swarm databases, and target-owned screenshots.
 
-**Version:** 1.0.0
-**Updated:** 2026-09-24
+**Version:** 2.0.0
+**Updated:** 2026-12-01
+**Source of Truth Anchor:** `gitmap` (`alimtvnetwork/gitmap-v28`)
 **Status:** Active
 **AI Confidence:** High
 **Ambiguity:** None
@@ -21,93 +26,68 @@ description: "Autonomously synchronize canonical prompts (01-prompts/), Antigrav
 ## 1. When to Use
 
 Activate this skill when:
-- New prompts are added or updated in `01-prompts/`.
-- New Antigravity skills are authored or updated in `.agents/skills/`.
-- New shared scripts are added in `03-ai-scripts/` or `.agents/scripts/`.
-- The user requests cross-repository synchronization or prompt deployment.
+- Canonical prompts are added or updated in `01-prompts/` inside `gitmap`.
+- Antigravity / Cursor skills are authored or updated in `.agents/skills/` and `.cursor/skills/`.
+- Shared specs (`02-spec/01-*`..`20-*`), `.ai-memory/avoid/` (`00`–`06`), or `.ai-memory/templates/` are updated.
+- Sibling repositories (`coding-guidelines`, `Antigravity-Manager`, or fleet repos) require synchronization from `gitmap`.
 
 ---
 
-## 2. Connected Target Repositories (13 Repositories)
+## 2. Synchronized Scopes & Boundary Rules
 
-The synchronizer mirrors assets to the connected repositories in the workspace parent directory:
-
-1. `antigravity-manager`
-2. `spec-builder`
-3. `movie-cli`
-4. `macro-ahk`
-5. `laravel-automation`
-6. `lara-publishing`
-7. `lara-licensing`
-8. `gitmap`
-9. `wp-exam`
-10. `wp-git-log`
-11. `wp-html-automate`
-12. `wp-link-manager`
-13. `wp-onboarding`
+- **`01-prompts/`** -> `01-prompts/`
+- **`.agents/skills/` & `.cursor/skills/`** -> 1:1 identical skill mirrors (preserving target-only custom skills and `PERMANENT_GITMAP_PROTECTED_SKILL` assets)
+- **`02-spec/01-*`..`20-*`** -> shared engineering specs (`02-spec/02-coding-guidelines/`, `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md`, `02-spec/01-spec-authoring-guide/09-memory-folder-guide.md`; `02-spec/21-*`..`25-*` remain strictly excluded!)
+- **`.ai-memory/avoid/` & `.ai-memory/templates/`** -> shared constraints and `<!-- gitmap-local -->` headers (`what-to-read.md`, `strictly-avoid.md`)
+- **`.ai-memory/coding-guidelines.md`, `.cursorrules` & `.ai-memory/folder-structure.md`** -> canonical guideline mirrors (`34-compiled-simple-coding-guidelines.md`) & folder topology mirrors
+- **`03-ai-scripts/`** -> additive-only shared automation scripts (never overwrite repo-modified scripts or `bump*` scripts)
+- **`coding-guideline.json`** -> identity-only manifest (`source: "gitmap"`, `repoUrl: "https://github.com/alimtvnetwork/gitmap-v28"`, zero `syncManifest` bloat)
+- **`.ai-memory/screenshots/.gitkeep` & `assets/screenshots/.gitkeep`** -> sample directory placeholders ONLY (`gitmap`'s `.png`/`.jpg`/`.webp`/`.svg` images are NEVER copied to other repos; target-owned screenshots remain untouched)
 
 ---
 
-## 3. Synchronized Directories
+## 3. Execution Workflow
 
-- `01-prompts/` -> `01-prompts/` (Including `v1/` classic prompts and `v2/` GitMap AUM accelerated prompts)
-- `.agents/skills/` -> `.agents/skills/`
-- `03-ai-scripts/` -> `03-ai-scripts/`
-- `.agents/scripts/` -> `.agents/scripts/`
-
----
-
-## 4. Execution Workflow & Multi-Repo Release Ceremony
-
-For each target repository, execute this mandatory safety & release sequence:
-
-### Step 1: Pre-Flight Pull & Safety Backup Branch
+### Step 1: Pre-Flight Pull
 ```bash
-git checkout main
 gitmap pull
-# Fallback if gitmap CLI unavailable: git pull origin main
-# Create and immediately push safety backup branch
-$ts = Get-Date -Format "yyyyMMdd-HHmmss"
-git branch "backup/sync-$ts"
-git push origin "backup/sync-$ts"
 ```
 
-### Step 2: Dedicated Work Branch
+### Step 2: Dry-Run Preview
+Preview planned merges, legacy `.ai-memory/` foldings, and `.gitkeep` sample provisioning without mutating disk:
 ```bash
-git checkout -b feat/sync-prompts-v1-v2-skills
+gitmap cg sync --all --dry-run
+# Or targeted sibling merge from gitmap:
+python 03-ai-scripts/76-sync-shared-from-gitmap.py --dry-run
 ```
 
-### Step 3: Mirror Synchronized Assets
-Run the synchronization script from `coding-guidelines`:
+### Step 3: Live Synchronization
 ```bash
-python 03-ai-scripts/38-sync-prompts-skills-scripts.py
+gitmap cg sync --all --yes
+# Or targeted sibling merge from gitmap:
+python 03-ai-scripts/76-sync-shared-from-gitmap.py
 ```
 
-### Step 4: Atomic Commit
-Stage and commit using GitMap chore verb:
+### Step 4: Validate Skill Frontmatter & Relative Paths
 ```bash
-gitmap cpc "SYNC - update prompts v1-v2, skills, and ai scripts"
-# (Fallback if gitmap unavailable: git add 01-prompts/ .agents/skills/ 03-ai-scripts/ .agents/scripts/ && git commit -m "chore(sync): update prompts v1/v2, skills, and ai scripts" && git push origin feat/sync-prompts-v1-v2-skills)
+python 03-ai-scripts/53-skill-frontmatter-validator.py
+python linter-scripts/check-relative-paths.py
 ```
 
-### Step 5: Full Release Ceremony
-Bump version, generate tag, create release branch, and push all artifacts:
+### Step 5: Atomic Commit & Upstream Push
 ```bash
-# Option A: GitMap automated release
-gitmap release --bump patch -y
-
-# Option B: Python release orchestrator
-python 03-ai-scripts/29-release-orchestrator.py --tier patch
+gitmap cpc "sync - propagate canonical prompts, skills, and shared specs from gitmap"
+gitmap push
 ```
 
 ---
 
-- [ ] **NEVER Sync `02-spec/21-*` (`02-spec/21-app`):** Spec 21 is target-repo exclusive. If target repositories have updates, leave them completely as-is; never sync or overwrite `21-*`.
-- [ ] **AI Scripts Additive-Only:** New AI scripts are added to target repositories, but existing scripts already in the target repository that were modified by the repo MUST NOT be touched or overwritten.
-- [ ] **Bump Script Protection:** NEVER modify or overwrite version bump scripts (`bump-version.mjs`, `bump_versions.py`, `37-bump-version.py`, etc.) in target repos; each repo maintains its own bump script logic.
-- [ ] All mirrored skill files must use strictly lowercase `skill.md` filenames.
-- [ ] No temporary files (`.pyc`, `.tmp`, `__pycache__`) are synced.
-- [ ] Every target repository MUST have a backup branch pushed before any modifications.
-- [ ] Every target repository commit message must follow standard semantic convention (`chore(sync): update prompts v1/v2, skills, and ai scripts`).
-- [ ] All branches (work branch, release branch, backup branch) and tags MUST be pushed to remote.
-- [ ] Never force-push or overwrite published git history.
+## 4. Non-Negotiable Safety Checklist
+
+- [ ] **GitMap is Root SSOT (`alimtvnetwork/gitmap-v28`):** Outbound synchronization flows from `gitmap`, never from retired `coding-guidelines-v24` roots.
+- [ ] **NEVER Sync `02-spec/21-*`..`25-*`:** Private application specs remain 100% isolated per repository.
+- [ ] **NEVER Copy `gitmap` Screenshot Images:** Provision `.ai-memory/screenshots/.gitkeep` and `assets/screenshots/.gitkeep` only when empty; never copy source `.png`/`.jpg` assets or delete target screenshots.
+- [ ] **NEVER Delete `.ai-memory/temp-agents/`:** Active Tier-1/Tier-2 SQLite swarm ledgers must never be removed by sync scripts.
+- [ ] **Zero `syncManifest` Bloat:** Keep `version.json` (`<= 2 KB`) and `coding-guideline.json` identity-only.
+- [ ] **Bump Script Protection:** Never overwrite `bump*` scripts or `version.json` in target repositories.
+- [ ] **1:1 Skill Parity & Lowercase `skill.md`:** `.agents/skills/` and `.cursor/skills/` twins match byte-for-byte and pass `53-skill-frontmatter-validator.py`.
