@@ -6,7 +6,7 @@
 
 ## Absolute File System Paths
 
-🔴 **NEVER use `file:///` absolute paths in markdown files, artifacts, or code.**
+🔴 **NEVER use absolute `file:` URI (`file:` + `///`) paths in markdown files, artifacts, or code.**
 
 Everything must be standalone relative to the repo root (`/`). See: `.ai-memory/learned/avoid/03-absolute-file-system-paths.md`
 
@@ -63,7 +63,7 @@ Allowed work:
 
 ### Strict Relative Git Paths (Zero Tolerance)
 
-Absolute filesystem paths (e.g., `/absolute/path/to/...`, `/Users/.../`, `/home/...`) and absolute file URI schemes (`file:///absolute/path/to/...`, `file:///absolute/path/to/`) are **strictly forbidden** inside committed repository files, specifications, markdown plans, subtask files, code comments, and citations. All paths must be relative to the git repository root.
+Absolute filesystem paths (e.g., `/absolute/path/to/...`, `/Users/.../`, `/home/...`) and absolute file URI schemes (`file-uri:///absolute/path/...`) are **strictly forbidden** inside committed repository files, specifications, markdown plans, subtask files, code comments, and citations. All paths must be relative to the git repository root.
 
 ### No `02-spec/` Inside `.ai-memory/` (Total Ban on `.ai-memory/spec/`)
 

@@ -90,9 +90,9 @@ Every guideline file MUST conclude with formal, testable acceptance criteria usi
 ### R1: Mandatory 4-Part Anatomical Structure
 All specification files in `02-spec/02-coding-guidelines/` must implement all four architectural sections without omitting headers, prompt directives, actionable checklists, or testable acceptance criteria.
 
-### R2: Strict Relative Git Paths Mandate (TOTAL BAN on Absolute Paths / `file:///` URIs)
+### R2: Strict Relative Git Paths Mandate (TOTAL BAN on Absolute Paths / `file:` URIs)
 All file references, documentation links, script invocations, subtask paths, and markdown anchors MUST use relative paths starting from the repository root or relative to the current file (e.g., `02-spec/02-coding-guidelines/03-coding-style-checklist.md`).
-- ❌ **TOTAL BAN:** Never write absolute paths (`C:\...`, `/d/...`, `/home/...`, `/Users/...`) or URI protocols (`file:///...`).
+- ❌ **TOTAL BAN:** Never write absolute paths (`<drive>:/...`, `/d/...`, `/home/...`, `/Users/...`) or URI protocols (`file-uri:///...`).
 - Cross-references must link cleanly within the repository structure.
 
 ### R3: Strict Lowercase File and Folder Naming

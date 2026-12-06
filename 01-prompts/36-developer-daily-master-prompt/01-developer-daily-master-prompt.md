@@ -1,4 +1,4 @@
-# Master Prompt for Developer Daily Work & Autonomous Agent Operation
+# Master Prompt for Developer Daily Work & Autonomous Agent Operation — Master Standalone Execution Prompt
 
 > **Prompt Version:** 1.0.0 (Universal Master Edition for Daily Developer & AI Workflow)
 > **Applicability:** ANY software repository (Go, Python, TypeScript, Rust, PHP, C#, Java, C++)

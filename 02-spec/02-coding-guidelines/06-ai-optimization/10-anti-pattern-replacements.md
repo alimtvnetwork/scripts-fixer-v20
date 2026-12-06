@@ -9,7 +9,7 @@
 - [ ] `/learn` Accelerate large payload downloads (>= 1–2 MB) using GitMap's automatic 10-split segmented downloader and `aria2c` integration.
 - [ ] `/goal` Inspect past agent decisions, file touch history, and active leases using `gitmap heatmap` or `gitmap rc heatmap --repo <alias>`.
 - [ ] `/learn` Strictly ban `rg`, `ripgrep`, `grep`, `git grep`, `Select-String`, and `findstr` in favor of `gitmap aum search`, `gitmap find`, and `gitmap cat`.
-- [ ] `/goal` Prohibit absolute filesystem paths (`C:\`, `D:\`, `file:///`) across all scripts, specs, and documentation, enforcing relative paths from repository root.
+- [ ] `/goal` Prohibit absolute filesystem paths (`<drive>:/`, `file:` URI schemes) across all scripts, specs, and documentation, enforcing relative paths from repository root.
 - [ ] `/goal` Strictly ban raw directory and file execution via `gitmap ps`; enforce exact replacements: `gitmap dir`, `gitmap ls`, `gitmap agent subtask ls`, `gitmap heatmap`, and `gitmap cat`.
 
 . **CRITICAL AI INSTRUCTION:** This specification is an active AI execution directive. All code generated or modified must strictly follow the rules below.
@@ -51,7 +51,7 @@ This specification mandates 6 primary anti-pattern replacements with native GitM
 | ❌ Ad-hoc PowerShell/Node.js transcript extractors (`node -e fs.readFileSync`, `pwsh Get-Content \| Select-String`) | ✅ `gitmap cat <file> -L <line> --field <key>`<br>`gitmap cat <file> -t <count> -q "<query>"` | Fast streaming reader with line bounds, pipe-delimited search, and instant JSON field extraction without node/python runtimes. |
 | ❌ Hardcoding or blindly defaulting AI identity to `muse` (`gitmap settings set ai_auto.default_agent muse`) | ✅ Dynamically set host agent:<br>`gitmap login set ai-auto antigravity`<br>`gitmap settings set ai_auto.default_agent antigravity` | Prevents commit provenance attribution poisoning. Active agent must reflect host platform (`antigravity`, `cursor-model`, `claude`, `gemini`). |
 | ❌ Ad-hoc Python file reading (`open('...').readlines()`, `open('...').read()`) | ✅ `gitmap heatmap <filepath>`<br>`gitmap cat <filepath>` | Automatically displays file content and logs cognitive inspection trace into `repodb/heatmap.db` without requiring UDF flags. |
-| ❌ Absolute filesystem paths (`C:\`, `D:\`, `file:///`) | ✅ Relative Git-root paths<br>*(e.g. `02-spec/...`, `cli/...`)* | Ensures zero path leakage across host machines, container boundaries, and multi-node SSH cluster fleets. |
+| ❌ Absolute filesystem paths (`<drive>:/`, `file:` URIs) | ✅ Relative Git-root paths<br>*(e.g. `02-spec/...`, `cli/...`)* | Ensures zero path leakage across host machines, container boundaries, and multi-node SSH cluster fleets. |
 
 ---
 
@@ -204,7 +204,7 @@ gitmap cat cli/cmdurl/cmd_url.go
 
 # Flexible path parsing: handles bracket notation, markdown embeds, repo-cache paths, bullets, and comments
 gitmap cat @[<drive>:\path\to\media_1792894009084_45b4893f.png]
-gitmap cat "![Attached Image 1](file:///<drive>:/path/to/media_1792894009084_45b4893f.png)"
+gitmap cat "![Attached Image 1](file-uri:///<drive>:/path/to/media_1792894009084_45b4893f.png)"
 gitmap cat "1. @[assets/media_1792894009084_45b4893f.png] # consider the file is relative from the repo"
 gitmap cat "1. @[../repo-cache/assets/media_1792894009084_45b4893f.png] # consider the file is relative from the repo outside of the repo"
 
@@ -217,12 +217,12 @@ gitmap cat assets/screenshots/media_1792894009084_45b4893f.png
 ### Anti-Pattern 5: Absolute Paths vs Relative Git-Root Paths
 
 #### Context & Forbidden Pattern
-Hardcoding drive letters (`C:\`, `D:\`), machine-specific home folders, or `file:///` URIs breaks portability across machines, containerized runners, and multi-agent swarm environments.
+Hardcoding drive letters (`<drive>:/`), machine-specific home folders, or `file:` URIs breaks portability across machines, containerized runners, and multi-agent swarm environments.
 
 ```markdown
 <!-- ❌ FORBIDDEN: Absolute filesystem paths and drive letters -->
-[Spec File](file:///repo-root/02-spec/21-app/314-overview.md)
-Path: C:\Users\Administrator\.gitmap\heatmap.db
+[Spec File](<file-uri>:///repo-root/02-spec/21-app/314-overview.md)
+Path: <USERPROFILE>/.gitmap/heatmap.db
 Include: /var/lib/gitmap/repodb/url_cache.db
 ```
 

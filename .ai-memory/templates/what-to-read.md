@@ -3,7 +3,7 @@
 ## Shared Global Contract
 
 1. **GitMap Search & Command Primacy**: Always search via `gitmap aum search`, `gitmap find`, `gitmap cat`, and `gitmap lines`. Never use `rg`, `grep`, `Select-String`, or inline Python search loops.
-2. **Relative Git Paths Only**: Never embed machine-specific drive letters (`C:\`, `D:\`) or file URI schemes inside code, configs, specs, docs, or AI memory.
+2. **Relative Git Paths Only**: Never embed machine-specific drive letters (`<drive>:/`, e.g. Windows drive roots) or `file:` URI schemes inside code, configs, specs, docs, or AI memory.
 3. **UNIX LF Line Endings**: Always use `\n` line endings; `\r\n` (CRLF) is banned.
 4. **Error Return Sovereignty**: Return typed errors (`*appfault.AppError` / `Result[T]`); never swallow errors or exit from leaf functions.
 5. **Code Discipline**: Keep functions `<= 15` lines, files `<= 300` lines, zero nested `if` blocks, and positive booleans (`is*`/`has*`) only.

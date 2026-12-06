@@ -78,5 +78,6 @@ Ensure all local repositories in developer directories (`~/git-work/`) use pure 
 2. Inspect fleet status:
    ```bash
    gitmap status
+   gitmap gd sync-ssh [repo-dir]
    ```
-   Verify all repositories report clean status without credentials prompts.
+   Verify all repositories report clean status and per-repo `--pssh` / `core.sshCommand` SSH aliases stay synchronized with GitHub Desktop without credentials prompts.

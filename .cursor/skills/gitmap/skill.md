@@ -73,6 +73,7 @@ All AI agents operating within GitMap-managed repositories MUST strictly adhere 
 | ❌ Legacy `muse.py` injection or manual CDP inspection without Web UI telemetry | ✅ `gitmap muse inject` & Muse Web UI (`/muse`, `/api/muse/status`, `/api/muse/chats`, `/api/muse/inject`, `/api/muse/doctor`) | Unified React UI + Go HTTP API for fleet account status, cached IndexedDB chats, and SHA-256 deduplicated prompt injection. |
 | ❌ Ad-hoc GitLab release packaging or unverified manual binary replacement | ✅ `scripts/deploy-gitlab.ps1`, `scripts/deploy-gitlab.sh`, `03-ai-scripts/78-gitmap-gitlab-deploy.py`, `gitmap update --url <manifest-url>`, `gitmap self-update --url <manifest-url>`, `gitmap self-deploy` | Enforces version gate, `.zip` + `.7z.*` chunking, `binary-info.json` + HTTP 200 verification, custom manifest URL updates, and atomic self-deploy with `.old` rollback. |
 | ❌ Writing, committing, or syncing into external `setup` (`lxdc/setup`) | ✅ Strictly read-only unless explicitly requested by user (`IsNonOwnedRepo` & `EXCLUDED_REPOS = {"setup", "lxdc/setup"}`) | Prevents accidental writes or template propagation into external `setup` repo during `gitmap sync` or `03-ai-scripts/76-sync-shared-from-gitmap.py`. |
+| ❌ Ad-hoc scripts or manual deletes across `.ai-memory/` and `02-spec/` | ✅ `gitmap consolidate <audit\|plan\|prompt\|apply\|verify>` (`aimem`, `ai-memory`, `compact-memory`) | Pure-Go `consolidatedb` Split-DB compaction, backup-gated `--execute` guard, protection locks, `what-to-read <= 25 KB` trimmer, and code-vs-spec drift probes. |
 
 ---
 
@@ -1485,7 +1486,7 @@ AI agents are STRICTLY PROHIBITED from running ad-hoc Python one-liners, PowerSh
   👉 **MANDATORY REPLACEMENT:** `gitmap image transfer "<src>" assets/screenshots/shot.png`
 - ❌ **BANNED:** `python -c "from PIL import Image; im = Image.open('...'); print(im.size)"`
   👉 **MANDATORY REPLACEMENT:** `gitmap image transfer "<file>" --inspect` (or `gitmap cat "<file>" --info`)
-- ❌ **BANNED:** Markdown image embeds with absolute paths: `![Shot](D:\work\gitmap\assets\screenshots\shot.png)` or `![Shot](file:///C:/Users/...)`
+- ❌ **BANNED:** Markdown image embeds with absolute paths or `file://` URIs (`/<user>/.../shot.png` or `file:///<drive>/...`)
   👉 **MANDATORY REPLACEMENT:** Strict relative repository paths only: `![Shot](assets/screenshots/shot.png)` or `![Shot](assets/<name>.png)`. Absolute Windows drive letters (`C:\`, `D:\`), Unix absolute roots (`/home/...`), and `file:///` URIs are AGGRESSIVELY FORBIDDEN.
 
 26. **Total Ban on Manual OS Temp / Cache Deletion & Raw Manipulation of Antigravity Databases:**
@@ -1514,4 +1515,23 @@ Never shell out to legacy Python or PowerShell scripts (`manage-vm.ps1`, `migrat
 - Every tick logs structured JSONL (`logs/watchdog_decisions.jsonl`) and readable tree (`logs/watchdog.log`) under host `<agm-data-dir>`; every actionable recovery or backoff records a Markdown Reasoning Decision Tree notification row inside `notifications/category-system-update.db` (or `category-error-alert.db`).
 - `gitmap daemon run` throttles and evaluates `EvaluateWatchdogIfDue(5m)` inside `PollFunc`, and `gitmap agm install/update` wraps swaps with `MarkDeployStarted`/`MarkDeployCompleted`.
 
+30. **Spec 555 Pure-Go Parity, WebAuto CDP, MCP Probe & Setup Toolchain (`Spec 555`):**
+- **MCP Probe & `_npx` Repair:** `gitmap mcp probe [--timeout 12s] [--json]`, `gitmap mcp repair [--prewarm] [--dry-run]`, `gitmap mcp prewarm [--timeout 45s] [--dry-run]` (also `gitmap_webauto` `probe-mcp`/`prewarm-npx`). Healthy `_npx` hash directories are preserved during `gitmap os clean`.
+- **WebAuto Browser Automation (`webauto` Split-DB):** `gitmap webauto`, `gitmap gmail-web`, `gitmap outlook-web`, `gitmap fb-auto` (`--dry-run` default, `--execute`/`--apply` for mutations, `--dock` for `TrustedHTML`-safe Shadow DOM docks) + MCP `gitmap_webauto` (`webauto`).
+- **Setup Toolchain CLI & MCP (`CGO_ENABLED=0`):**
+  - `gitmap sslfix` (`ssl-fix`) / `gitmap_sslfix`: Enterprise CA export, `.pfx`/`.pem` bundle, `.npmrc` injection, port cleanup, TLS verify.
+  - `gitmap report` / `gitmap_report`: Multi-format `ReportDocument` renderer (Terminal, MD, JSON, JSONL, YAML, HTML) + `error-chain`.
+  - `gitmap jira` / `gitmap_jira` (`jira` Split-DB): OAuth 2.0 PKCE, REST v2/v3, ADF parser, `.ai-memory/jira/` export.
+  - `gitmap gradle` / `gitmap_gradle`: Wrapper/build diagnostics, fixer, Maven `pom.xml` to Groovy/Kotlin DSL converter.
+  - `gitmap nexus` / `gitmap_nexus` (`nexus` Split-DB): Nexus v3 REST client, `--offline` SQLite cache, secret masking, `.npmrc`/`pip.ini` generation.
+  - `gitmap sonar` / `gitmap_sonar`: Static AST/line scanner (`S1186`/`S1192`/`S106`), Quality Gate, `sonar-project.properties`, Cobertura `coverage.xml`.
+  - `gitmap testast` (`test-ast`, `vtest`) / `gitmap_testast`: AST test discovery, VTest runner, Playwright/Vitest codegen.
+  - `gitmap nosleep` (`os nosleep`) & `gitmap mic` (`os mic`) / `gitmap_cloudstrike` (`nosleep`/`mic`), `gitmap webform <export-py|replay|recording-report>`, `gitmap errors chain`, `gitmap bug score`, and `gitmap cloudstrike --requests --commands --gamebar-logs`.
 
+31. **Setup Parity & Repo-Cache Go Ports (`gitmap inbox`, `templates py`, `read-ai`, `cbm`, `pull deploy`):**
+- **Branch & Pull Automation:** `gitmap create-branch-from-master <branch>` (alias `cbm`, `branch create-from-master`) creates a clean branch from fast-forward synced `master`/`main` while preserving `.ai-memory` and syncing `.gitignore`. `gitmap pull deploy [<repo>]` pulls fast-forward updates, runs local deployment/build scripts, and syncs skills.
+- **Multi-Agent Chat Transfer & `.ai-memory` Read (`gitmap <devin|agy|copilot|opencode>` & `gitmap read-ai`):** Supports `read`, `rename`, `files`, `export` (`export-chat`), `export-all-chat`, `import`, and `import-all-chat` (`.zip` with SHA-256 `manifest.json` + Zip-Slip protection, `.json`, `.jsonl`, directory), plus MCP `gitmap_chat_session`.
+- **Sequential Python Starter (`gitmap templates py` / `gitmap py init`):** Scans `--dir` for `<NN>-*`, increments `max(NN)+1`, normalizes kebab-case slug, and scaffolds a full Split-DB / Playwright / LF / `<=15`L-fn Python project with `run.ps1`, `run.sh`, `config/config.seed.json`, and AST-enforced `tests/test_smoke.py`.
+- **Inbox Automation `22`/`23` (`gitmap inbox <gmail|outlook>` & MCP `gitmap_inbox`):** Staged `DRAFT` -> `APPROVED` -> `APPLIED` plans (`plan`, `approve-plan`, `apply-plan`), `150`-day WAL retention purge, `profiles`, SemVer `seed-config`, `audit-onboarding`, `labels`/`categories`/`rules`/`overlay`/`cleanup`/`export-sample`/`analyze-sample`/`history`/`undo`/`report`, `--incognito` zero-cookie unsubscribe launcher, and Outlook live `[role='switch']` IMAP toggle.
+- **Notepad++ DarkMode & WebView2 (`gitmap notepad theme-add`):** Installs `style-dark.css`, `NppMarkdownPanel.ini`, `markdown._preinstalled_DM.udl.xml`, WebView2 data directory, `darkTabUseTheme="yes"`, `npcShow="hide"`, `rightWidth="520"`, `--clean-scratch`, and `--all-instances`.
+- **Jira Multi-Auth, CloudStrike & WebForm Recorder:** `gitmap jira` supports `--email`+`--api-token`/`--basic`, `--cookie`, `--pat`, OAuth 2.0 PKCE, auto-failover with `lastStrategy`, comma/URL batching, `--only-parent`, and `--file`; `gitmap cloudstrike --no-color` toggles ANSI on bordered `REQUEST` panels; `gitmap webform list|sequences` inspects saved blueprints and detected repetitive sequences.

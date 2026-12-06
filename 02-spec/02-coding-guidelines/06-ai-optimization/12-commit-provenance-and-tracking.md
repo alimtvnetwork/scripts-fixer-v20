@@ -376,7 +376,7 @@ type CommitInfoResult struct {
 
 ## 6. Coding Standards & Rule Invariants
 
-1. **Strictly Relative Paths:** Zero absolute filesystem paths (`C:\`, `D:\`, `file:///`) in code, specs, or documentation.
+1. **Strictly Relative Paths:** Zero absolute filesystem paths (`<drive>:/`, `file:` URIs) in code, specs, or documentation.
 2. **Positive Boolean Naming:** All booleans must use `is*` or `has*` prefixes exclusively (`isAiMode`, `isAiCommitted`, `isCurrentMachineAi`, `hasPushed`, `hasChanges`). Banned: `can`, `should`, `was`, `will`, and negative booleans.
 3. **15-Line Function Limit:** Functions must remain concise ($\le 8$ lines preferred, $\le 15$ lines maximum).
 4. **Zero Nested Ifs:** Flatten conditional branches using early returns and guard clauses.

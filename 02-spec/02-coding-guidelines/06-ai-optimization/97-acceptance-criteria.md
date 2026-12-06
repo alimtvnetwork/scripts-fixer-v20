@@ -150,7 +150,7 @@ python 03-ai-scripts/05-guideline-autofixer.py 02-spec/02-coding-guidelines/06-a
 ### AC-CG-AI-006: Mandatory Citations & Relative Path Governance
 
 - [ ] All code generation, planning tasks, subtasks, and memory logs cite authoritative `02-spec/` or `.ai-memory/` paths.
-- [ ] Total ban on absolute filesystem paths (`/absolute/...`, `C:\...`) and `file:///` URIs across all markdown and code files.
+- [ ] Total ban on absolute filesystem paths (`/absolute/...`, `<drive>:/...`) and `file:` URIs across all markdown and code files.
 - [ ] Portable relative paths from the git repository root are strictly enforced.
 
 **Given** AI agents operating within the repository and codebase guidelines.

@@ -16,6 +16,7 @@ Use this skill when managing repository-scoped SSH keys, creating deploy keys fo
 - `gitmap ssh-local bind <path>`: Associates an existing private key file with the target repository.
 - `gitmap ssh-local test`: Probes SSH authentication against remote host (`github.com`, `gitlab.com`).
 - `gitmap ssh list`: Workstation-wide discovery displaying all stored, local, and instance SSH keys along with their bound target repositories.
+- `gitmap clone|cfr|cfrp <url|ssh-url> --pssh "<ssh-email>"`: Provisions/reuses an isolated key in `~/.ssh/gitmap-pssh/<hostAlias>/id_ed25519`, writes the `Host <hostAlias>` stanza to `~/.ssh/config`, registers a write Deploy Key when authenticated, clones with `core.sshCommand` + `user.email`, and synchronizes GitHub Desktop (`gitmap gd sync-ssh`).
 
 ## Automatic Git Interception Invariant
 Once bound, GitMap automatically injects `GIT_SSH_COMMAND="ssh -F /dev/null -o IdentitiesOnly=yes -i <keyPath> -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=15"` into all commit and pull commands:

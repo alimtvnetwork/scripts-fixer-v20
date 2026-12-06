@@ -240,7 +240,7 @@ python 03-ai-scripts/05-guideline-autofixer.py 02-spec/02-coding-guidelines/06-c
 - [ ] Both master `AC-CG-CICD-*` taxonomy and local `AC-CG-CI-*` aliases are tracked and harmonized with zero divergence.
 - [ ] All criteria follow the structured `Given / When / Then` contract.
 - [ ] Verification commands execute cleanly with exit code 0.
-- [ ] Strict relative paths are used throughout with zero absolute paths or `file:///` URIs.
+- [ ] Strict relative paths are used throughout with zero absolute paths or `file:` URIs.
 
 **Given** The CI/CD Integration criteria registry at `06-cicd-integration/97-acceptance-criteria.md`.
 **When** Evaluated for taxonomic integrity and traceability.

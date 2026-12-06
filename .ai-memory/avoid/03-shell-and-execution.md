@@ -57,7 +57,7 @@ Allowed work:
 Forbidden:
 - ❌ Running `exec.Command("cmd", "/c", "git -C <path> commit -m \"...\"")`. Windows `cmd.exe` strips or mishandles double quotes around commit messages, causing Git to mistake message words for file pathspecs (`error: pathspec '<word>' did not match any file(s) known to git`).
 - ❌ Relying on shell quote-escaping for compound operations (`&&`, `;`) containing dynamic commit messages or file paths with spaces.
-- ❌ Compiling only `bin/gitmap.exe` while neglecting `C:\Users\Alim\AppData\Local\gitmap-cli\gitmap.exe` and root `gitmap.exe`, causing user terminals to invoke stale binaries through PowerShell wrappers.
+- ❌ Compiling only `bin/gitmap.exe` while neglecting `<LOCALAPPDATA>/gitmap-cli/gitmap.exe` and root `gitmap.exe`, causing user terminals to invoke stale binaries through PowerShell wrappers.
 
 Allowed work:
 - ✅ Execute discrete command steps natively via `RemediationStep{Name: "git", Args: []string{"-C", repoPath, "commit", "-m", msg}}` with `exec.Command(step.Name, step.Args...)`.
@@ -190,12 +190,12 @@ Allowed work:
 
 ## Non-Idempotent Windows PowerShell Removal in Macro Steps & Stale User-Profile Binaries — TOTAL BAN
 
-🔴 **NEVER permit macro execution on Windows PowerShell to invoke raw, unshimmed removal commands (`rm`, `rmdir`, `del`, `Remove-Item`, `erase`) that abort terminatingly with `ItemNotFoundException` (`exit status 1`) when encountering absent targets, and NEVER deploy or update `gitmap.exe` to only a single system path while neglecting user-specific installation targets (`C:\Users\<user>\AppData\Local\gitmap\gitmap.exe` and `AppData\Local\gitmap-cli\gitmap.exe`).**
+🔴 **NEVER permit macro execution on Windows PowerShell to invoke raw, unshimmed removal commands (`rm`, `rmdir`, `del`, `Remove-Item`, `erase`) that abort terminatingly with `ItemNotFoundException` (`exit status 1`) when encountering absent targets, and NEVER deploy or update `gitmap.exe` to only a single system path while neglecting user-specific installation targets (`<USERPROFILE>/AppData/Local/gitmap/gitmap.exe` and `AppData/Local/gitmap-cli/gitmap.exe`).**
 
 Forbidden:
 - ❌ Allowing macro execution engines to dispatch raw `rm <target>` directly to Windows PowerShell without platform adaptation shims.
 - ❌ Relying on PowerShell's default `rm` alias (`Remove-Item`) without idempotent existence guards (`Test-Path`), which triggers `ItemNotFoundException` whenever the target file or directory is already absent.
-- ❌ Compiling or installing `gitmap.exe` exclusively to `%LOCALAPPDATA%\gitmap-cli\gitmap.exe` (`Administrator`) while leaving stale binaries in other active user profiles (`C:\Users\Alim\AppData\Local\gitmap\gitmap.exe` and `C:\Users\Alim\AppData\Local\gitmap-cli\gitmap.exe`).
+- ❌ Compiling or installing `gitmap.exe` exclusively to `%LOCALAPPDATA%/gitmap-cli/gitmap.exe` (`Administrator`) while leaving stale binaries in other active user profiles (`<USERPROFILE-2>/AppData/Local/gitmap/gitmap.exe` and `<USERPROFILE-2>/AppData/Local/gitmap-cli/gitmap.exe`).
 - ❌ Leaving user shell sessions invoking legacy binaries that lack recent platform adaptation and safe removal enhancements.
 
 Allowed work:
@@ -204,11 +204,11 @@ Allowed work:
 - ✅ Synchronize all 4 active binary targets upon compilation or deployment:
   1. `./gitmap.exe` and `./bin/gitmap.exe`
   2. `%LOCALAPPDATA%\gitmap-cli\gitmap.exe` (`%USERPROFILE%\AppData\Local\gitmap-cli\gitmap.exe`)
-  3. `C:\Users\Alim\AppData\Local\gitmap-cli\gitmap.exe`
-  4. `C:\Users\Alim\AppData\Local\gitmap\gitmap.exe`
+  3. `<USERPROFILE-2>/AppData/Local/gitmap-cli/gitmap.exe`
+  4. `<USERPROFILE-2>/AppData/Local/gitmap/gitmap.exe`
 - ✅ Ensure `gitmap macro edit` records intended commands reliably and persists updated steps without dropping configuration.
 
-**Why:** Executing `gitmap alim1` failed with `exit status 1` (`ItemNotFoundException` from `Remove-Item`) because user `Alim` was running a stale runtime binary (`v6.442.0` at `C:\Users\Alim\AppData\Local\gitmap\gitmap.exe`) that preceded the introduction of `safe-rm` and `AdaptCommandForPlatform` platform adaptation shims. Synchronizing all active binary paths and enforcing platform-adaptive removal prevents runtime regressions.
+**Why:** Executing `gitmap alim1` failed with `exit status 1` (`ItemNotFoundException` from `Remove-Item`) because user `Alim` was running a stale runtime binary (`v6.442.0` at `<USERPROFILE-2>/AppData/Local/gitmap/gitmap.exe`) that preceded the introduction of `safe-rm` and `AdaptCommandForPlatform` platform adaptation shims. Synchronizing all active binary paths and enforcing platform-adaptive removal prevents runtime regressions.
 
 ---
 
@@ -239,7 +239,7 @@ Allowed work:
 
 ## Unbounded Temp Growth on Drive C: & Unrouted Go Build $WORK Cache — TOTAL BAN
 
-🔴 **NEVER execute Go builds or fleet operations without verifying Drive `C:` headroom ($\ge 2$ GB free) and routing `$env:GOTMPDIR` to `D:\temp`.**
+🔴 **NEVER execute Go builds or fleet operations without verifying Drive `C:` headroom ($\ge 2$ GB free) and routing `$env:GOTMPDIR` to `<secondary-drive>/temp`.**
 
 Forbidden:
 - ❌ Running `go build` or `run.ps1` with default `$WORK` on Drive `C:` when `C:` has less than 2 GB free space, causing `write $WORK\...: There is not enough space on the disk`.
@@ -247,11 +247,11 @@ Forbidden:
 - ❌ Ignoring SQLite WAL disk I/O errors (`error 4874`) resulting from 0-byte drive capacity.
 
 Allowed work:
-- ✅ When compiling locally on storage-constrained environments, explicitly route temporary builds: `$env:GOTMPDIR = "D:\temp"`, `$env:TEMP = "D:\temp"`.
+- ✅ When compiling locally on storage-constrained environments, explicitly route temporary builds: `$env:GOTMPDIR = "<secondary-drive>/temp"`, `$env:TEMP = "<secondary-drive>/temp"`.
 - ✅ Periodically run `python 03-ai-scripts/44-work-and-system-cache-cleaner.py --only temp-dirs,recycle-bin -y` to purge stale fleet and IDE staging archives.
 - ✅ Maintain Drive `C:` free space above 1 GB to ensure SQLite WAL journal operations (`PRAGMA journal_mode = WAL`) succeed uninterrupted.
 
-**Why:** Go's compiler generates substantial intermediate object archives (`_pkg_.a`) inside `$WORK`. When Drive `C:` hits 0 bytes free, both the compiler and SQLite database engines fail with fatal disk I/O errors (4874). Routing `$WORK` to secondary storage (`D:\temp`) prevents compiler crashes and database locks.
+**Why:** Go's compiler generates substantial intermediate object archives (`_pkg_.a`) inside `$WORK`. When Drive `C:` hits 0 bytes free, both the compiler and SQLite database engines fail with fatal disk I/O errors (4874). Routing `$WORK` to secondary storage (`<secondary-drive>/temp`) prevents compiler crashes and database locks.
 
 ---
 

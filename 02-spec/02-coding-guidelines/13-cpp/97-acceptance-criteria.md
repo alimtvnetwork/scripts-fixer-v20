@@ -117,7 +117,7 @@ python 03-ai-scripts/05-guideline-autofixer.py 02-spec/02-coding-guidelines/13-c
 - [ ] Every criterion in the Modern C++ registry maps 1:1 to an authoritative specification in `13-cpp/`.
 - [ ] All criteria follow the structured `Given / When / Then` contract.
 - [ ] Verification commands execute cleanly with exit code 0.
-- [ ] Strict relative paths are used throughout with zero absolute paths or `file:///` URIs.
+- [ ] Strict relative paths are used throughout with zero absolute paths or `file:` URIs.
 
 **Given** The C++ criteria registry at `13-cpp/97-acceptance-criteria.md`.
 **When** Evaluated for taxonomic integrity and traceability.

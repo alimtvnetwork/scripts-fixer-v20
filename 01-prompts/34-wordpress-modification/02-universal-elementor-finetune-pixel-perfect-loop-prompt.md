@@ -16,7 +16,7 @@ Official Authoritative References & Technical Documentation:
 • Companion Python Reference Scripts Gist (gist-only reference — the repo directory does not exist, so do not create it):
   https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md
 
-Prompt Version: 1.2.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack WordPress Engineers, QA Automation Leads
+Prompt Version: 1.3.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack WordPress Engineers, QA Automation Leads
 Task Slug: run-iterations-and-compare-screens / universal-elementor-finetune-pixel-perfect-loop
 Portability Contract: Anyone can copy-paste this prompt in full into an isolated AI environment, remote IDE, GitHub Gist, or GitLab Snippet, and the agent will execute the hundreds-of-iterations-until-100% pixel-perfect fine-tuning loop blindly and safely without requiring any prior codebase files.
 
