@@ -11,7 +11,7 @@ This skill documents GitMap's native web-form automation subsystem (`cli/store/w
 ## 1. Security & Profile Isolation Invariants
 
 - **External `--profile-dir` Isolation:** All site configs (`config/wizard-field-rules.json`, `config/xpath-flows.json`, `config/application-data.json`, `.env.ini`), staged Drive files (`assets/`), screenshots (`screenshots/`), and audit reports (`logs/`, `audit-summary/`) MUST reside in an external profile directory outside any Git repository (`--profile-dir <path>`).
-- **Memory-Only Credentials:** `--password` (`WebFormOptions.Password` tagged `json:"-"`) is held in memory only for live login injection and is scrubbed from error messages, `task.log`, reports, and `.gitmap/data/webform/sql.db`.
+- **Zero-Secret `profileRef`-Only Rule (Plan 571):** AI agents and MCP callers (`gitmap_webform`, `gitmap_cpanel`) MUST pass `profileRef` ONLY — plaintext `password`, `email`, `user`, `cpsess`, and `token` arguments are strictly banned and rejected with `E_SECRET_ARG_FORBIDDEN`. Enroll credentials human-side via masked TTY (`gitmap cred set <profileRef>`) or the loopback CSRF-protected Web UI (`System Vault Profiles`).
 - **Isolated Browser & Pure-Go CDP:** Launches Chromium/Edge with an ephemeral temp `--user-data-dir`, free loopback debugging port, `cmdcdp` WebSocket client, 60-second network/animation settle, and pure-Go `Page.printToPDF` A4 rendering.
 
 ## 2. Subcommands & Artifacts

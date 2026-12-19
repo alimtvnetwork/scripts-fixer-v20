@@ -153,3 +153,26 @@ When querying with `--json`, the output conforms to `Vec<ErrorRecord>`:
 3. **Export Records for Audits:** Use `gitmap e <id> --export ./error-<id>.json` when capturing error artifacts for retrospectives or issue tracking.
 4. **Run Self-Healing Before Retrying:** If an error indicates a locked SQLite database or stale process lockfile, run `agm errors fix` to trigger the automated repair ladder before re-attempting the command.
 5. **Purge After Verification:** After verifying a series of surgical fixes, clear the error database via `agm errors clear` so subsequent test runs start with a clean diagnostic baseline.
+
+---
+
+## 5. Multi-Machine Remote Error Debugging (`gitmap errors`, Plan 571)
+
+Inspect and push scrubbed errors (with `MachineSnapshot` and `CorrelationId`) across all fleet machines via `bug-reporting-api` v1.15.0:
+
+```bash
+# Push unsynced local errors (scrubbed, stackTrace <= 16000 chars)
+gitmap errors push --unsynced --json
+
+# Pull remote errors filtered by machine, OS, user, error code, or status
+gitmap errors pull --machine <host> --os windows --code <code> --status open --limit 20 --json
+
+# Inspect full remote error with AI investigation prompt & recommended CLI commands
+gitmap errors investigate <errorUuid> --json
+
+# Query aggregate remote error stats and mark resolved
+gitmap errors remote-stats --json
+gitmap errors remote-resolve <errorUuid> --note "resolved in vX.Y.Z"
+```
+
+Use `gitmap bug auth whoami --json` to verify active identity (`personal_user` vs `fleet_service_rsa`). Never pass plaintext passwords or tokens via CLI argv or MCP calls.

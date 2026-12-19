@@ -21,5 +21,10 @@ The table lives in `02-spec/07-design-system/59-strictly-avoid.md`. If this file
 | Names | A person, clinic, country claim, phone number, or quote copied from a reference screen |
 | Specs | Deleting a sentence in files `02` through `58` |
 | Skill packs | Installing Hallmark, Impeccable, ECC, Ponytail, or a security-audit pack |
+| Negative space | Every pixel filled; less than `30%` empty breathing space (`40%–50%` on modals/landing/empty states) |
+| Proximity ratio | Space around a group smaller than `2×` the space inside it (`gap_outer < 2 × gap_inner`) |
+| Focal room | Primary headline/CTA/hero given the same or smaller gap than secondary siblings (`gap_focal < 2 × gap_standard`) |
+| Line measure | Multi-line body/modal/card prose narrower than `45ch` or wider than `75ch` (stretching full width) |
+| Squeezing | Shrinking gaps/padding to cram overflowing items instead of removing or demoting an element first |
 
 Form hover stays in [05-form-hover-avoid.md](05-form-hover-avoid.md).

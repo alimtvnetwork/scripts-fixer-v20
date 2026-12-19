@@ -52,8 +52,10 @@ AI agents MUST sequentially ingest these specification files:
 18. `02-spec/07-design-system/57-builder-record.md` — Additive. Content click record. File `36` stays.
 19. `02-spec/07-design-system/58-fact-panel-call-pair-and-slider.md` — Additive. Four facts in two rows of two, one phrase, joined call pair, Awansoft slider.
 20. `02-spec/07-design-system/59-strictly-avoid.md` — Additive ban list. Files `46` through `58` stay the contracts.
-
----
+21. `02-spec/07-design-system/00-universal-ai-contract.md` — Tier-1 contract (`16` tokens, `6` motion primitives, Krug `7` rules, `z-index` ladder, Plan `572` quick rules).
+22. `02-spec/07-design-system/72-contrast-color-spacing-and-border-laws.md` — Robin Williams `1.5×`, `60/30/10` + Blur Test, `4/8/16/24/32/48` scale, Border Elimination + `3:1` input outline exception, Proximity Binding.
+23. `02-spec/07-design-system/73-linear-density-iconography-and-ux-laws.md` — Linear 5 Decisions, ReUI `0px` sidebar title-to-icon alignment, 1-icon-set law (`Iconoir`, `Phosphor`, `Heroicons`, `Tabler`), 6 UX laws, Airbnb 5 search-sheet rules, unified button contract (`>= 44px`, locked loading, focus ring, disabled reason).
+24. `02-spec/07-design-system/74-skeletons-speed-and-motion-catalog.md` — 6 perceived-speed patterns (`CLS = 0` L->R skeletons, `1 KB` LQIP, `scaleX()`, optimistic rollback), reconciled ADOPTED vs BANNED micro-interactions.
 
 ## 3. Core Architectural Rules
 
@@ -62,3 +64,4 @@ AI agents MUST sequentially ingest these specification files:
 3. **Strict Relative Git Paths:** No absolute paths or `file:///` URIs.
 4. **Strict Lowercase File Naming:** All generated files must be lowercase kebab-case.
 5. **Strict Boolean Standards:** Positive booleans evaluated implicitly (`if isReady`). Zero explicit `== true`.
+6. **Step-3 Headless Browser Pixel QA:** Validate modified pages with `gitmap_browser_inspect` at `1440x900` & `390x844` (`0` horizontal overflow, `0` overlapping clickable rects, `>= 4.5:1` text contrast, `>= 3:1` input outline, live scroll check). Run `python linter-scripts/check-design-system.py`.

@@ -45,3 +45,13 @@ Activate this skill when:
 3. **Phase 3: Bounded Spec Authoring & Remediation:** Author or patch files in bounded micro-batches with complete tables and closed sets.
 4. **Phase 4: Multi-Theme & Accessibility Verification:** Check all 10 themes and WCAG AA contrast compliance ($4.5:1$ body, $3:1$ large text).
 5. **Phase 5: Blind-AI Completion Gate:** Verify zero vague phrases, pure DOM text mandate, relative paths, lowercase names, and 100% table coverage.
+
+---
+
+## 4. RepoCache Video-to-Design-System Bridge (`Plan 572`, `W09`)
+
+When ingesting UI/UX videos, JSON URL lists, or OneNote `.mht` archives:
+1. Extract via sibling `repo-cache/38-video-knowledge-extractor/run.ps1 extract --mht "<archive.mht>" --out-dir "<out-dir>" --json-out` (never bypass login walls or CAPTCHAs).
+2. Visually inspect unpacked screenshots / scene-diff keyframes alongside every `<NN>-<slug>/README.md` (auto-captions mishear names such as `"IconWar"` -> **`Iconoir`**).
+3. Reconcile every conflict explicitly in an `ADOPTED` vs `BANNED` table against `02-spec/07-design-system/00-universal-ai-contract.md` (`transform: none`, `--ds-brand`, `8px` button radius, `<= 2px` light shadow blur).
+4. Append new numbered cards (`75-`, `76-`, ...) additively without deleting `02-*` through `58-*`, and never install third-party skill packs.

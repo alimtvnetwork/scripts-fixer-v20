@@ -1535,3 +1535,91 @@ Never shell out to legacy Python or PowerShell scripts (`manage-vm.ps1`, `migrat
 - **Inbox Automation `22`/`23` (`gitmap inbox <gmail|outlook>` & MCP `gitmap_inbox`):** Staged `DRAFT` -> `APPROVED` -> `APPLIED` plans (`plan`, `approve-plan`, `apply-plan`), `150`-day WAL retention purge, `profiles`, SemVer `seed-config`, `audit-onboarding`, `labels`/`categories`/`rules`/`overlay`/`cleanup`/`export-sample`/`analyze-sample`/`history`/`undo`/`report`, `--incognito` zero-cookie unsubscribe launcher, and Outlook live `[role='switch']` IMAP toggle.
 - **Notepad++ DarkMode & WebView2 (`gitmap notepad theme-add`):** Installs `style-dark.css`, `NppMarkdownPanel.ini`, `markdown._preinstalled_DM.udl.xml`, WebView2 data directory, `darkTabUseTheme="yes"`, `npcShow="hide"`, `rightWidth="520"`, `--clean-scratch`, and `--all-instances`.
 - **Jira Multi-Auth, CloudStrike & WebForm Recorder:** `gitmap jira` supports `--email`+`--api-token`/`--basic`, `--cookie`, `--pat`, OAuth 2.0 PKCE, auto-failover with `lastStrategy`, comma/URL batching, `--only-parent`, and `--file`; `gitmap cloudstrike --no-color` toggles ANSI on bordered `REQUEST` panels; `gitmap webform list|sequences` inspects saved blueprints and detected repetitive sequences.
+
+32. **Plan 568 Terminal Examples (Multi-IDE Skills, Embedded CG, Containers, Generic Recorder, cPanel, Mind-Map, Presentations, Jira, Conflicts, VMware & Bug API):**
+```bash
+# Multi-IDE skill deployment (host Antigravity + isolated instances + Cursor/Devin/Copilot/OpenCode/JetBrains)
+gitmap skills deploy --targets all --global --dry-run --json
+gitmap skills deploy --targets all --global --workspace
+gitmap skills expose gitmap all
+
+# Self-contained Coding Guidelines & static checks
+gitmap cg check --json
+gitmap cg test --path . --json
+gitmap cg diff
+gitmap cg upgrade --dry-run
+
+# Embedded UI & GitLab self-update
+gitmap update --dry-run --json
+gitmap self-update --dry-run --json
+
+# Containers & Podman/Docker + Beyond Compare
+gitmap install podman --init-machine
+gitmap install bc --configure-git
+gitmap container status
+gitmap container doctor
+
+# Generic Per-Project Recorder, Datasets, Loops & Chaining
+gitmap webform project ls
+gitmap webform record --project acme --url https://example.com
+gitmap webform replay --project acme --dataset data.csv
+gitmap webform chain run --entry acme#login
+
+# cPanel Automation & Upload (memory-only cookies)
+gitmap cpanel help
+gitmap cpanel upload --zip app.zip --remote-dir public_html --dry-run
+gitmap cpanel deploy-wp --domain example.com --dry-run
+
+# Mind-Map & Presentations + PDF Export
+gitmap present create --title "Demo Deck" --theme tokyo-night
+gitmap present serve --port 8095
+gitmap present export-static --deck demo --out ./dist-deck
+gitmap present export-pdf --deck demo --out ./demo.pdf
+
+# Jira Write, Comments, Download & PR/MR Bridge
+gitmap jira create --project PROJ --dry-run
+gitmap jira comment list PROJ-123
+gitmap jira download PROJ-123
+gitmap jira pr ls
+
+# Conflict Engine (8 Branch Checks, 11 Solvers, Split-DB Snapshot Vault) & Pull Freshness
+gitmap conflict predict --base main
+gitmap conflict compare main
+gitmap resolve snapshots
+gitmap pull check-latest
+
+# VMware Disk/Network, Error Remediation & Repo-Cache Parity
+gitmap vmware hdd status
+gitmap vmware net status
+gitmap errors --last 5
+gitmap backup verify-live
+gitmap md extract --input spec.pdf --out ./spec.md
+
+# Universal Bug Recorder & bug-reporting-api Sync
+gitmap bug auth --status
+gitmap bug auth whoami --json
+gitmap bug auth switch --mode personal|fleet
+gitmap bug auth policy --require-personal=true|false
+gitmap bug provision-gitmap --dry-run
+gitmap bug fleet-cred export --recipient-pub <node.pub> --out gitmap-bug-fleet.gmenc
+gitmap bug fleet-cred import --in gitmap-bug-fleet.gmenc
+gitmap bug push --company acme --product web --zip --dry-run
+gitmap bug pull --company acme --product web
+gitmap bug resolved --company acme --product web
+gitmap bug sync --company acme --product web --dry-run
+gitmap bug mark-resolved --id 42 --status resolved --released-in v2.29.0
+
+# Zero-Secret RSA-4096 Credential Vault & Multi-Machine Remote Errors (Plan 571)
+# TOTAL BAN on passing plaintext passwords, emails, or cpsess tokens via AI/MCP/CLI argv.
+# Use profileRef only from AI/MCP; enroll secrets via masked TTY (`gitmap cred set`).
+gitmap cred list --json
+gitmap cred set <profileRef>
+gitmap cred export-system --json
+gitmap cred export --out system-vault.gmenc
+gitmap cred import --in system-vault.gmenc
+gitmap errors push --unsynced --json
+gitmap errors pull --limit 20 --json
+gitmap errors investigate <errorUuid> --json
+gitmap errors remote-stats --json
+gitmap errors remote-resolve <errorUuid> --note "fixed"
+```
