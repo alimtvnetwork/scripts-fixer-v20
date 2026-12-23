@@ -59,6 +59,7 @@ agm next10 --dry-run
 | [`07-implement-next-10-improvements.md`](07-implement-next-10-improvements.md) | V6 / 1.0.0 | Fast-Forward Batch Implementation | Autonomously implements the next 10 unexecuted improvements from the backlog using the Fast-Forwarding Protocol (strictly NO-BUILD and NO-TEST during implementation) while strictly enforcing the 8-Pillar Coding Guideline Matrix, repeatable on user command `"next"`. |
 | [`08-design-system-spec-improvements.md`](08-design-system-spec-improvements.md) | V6 / 1.0.0 | Design System Spec | Autonomously appends design-system token checks and contracts for visual slide presentation and motion. |
 | [`09-next-100-security-improvements.md`](09-next-100-security-improvements.md) | V6 / 1.0.0 | Security & Hardening | 100 security improvements across 10 security clusters: credential vaulting, Tauri IPC sandboxing, process execution safety, REST endpoint security, SQLite SQL injection defense, path traversal prevention, prompt sanitization, multi-instance isolation, PII telemetry privacy, and supply chain integrity. |
+| [`11-codebase-audit-scorecard-and-low-tier-plan.md`](11-codebase-audit-scorecard-and-low-tier-plan.md) | 1.0.0 | External Audit, Scorecard & Low-Tier Plan | Guidelines-aligned independent codebase audit scoring 9 parameters (coding guidelines, algorithms, quality, magic strings/enums, performance & index impact, specific vs. generic types, swallowed/uncaptured errors, logging/observability, secret log safety), conflict review, conditional plan (skipped if 10/10 clean), 100% self-contained execution instruction for Gemini Hydrogen (Low), and formal Final Inspection. |
 
 ---
 
@@ -250,6 +251,7 @@ Each prompt in this category is accompanied by symmetric, production-grade skill
   - [`next-100-ideas-for-improvements`](directory;.agents/skills/next-100-ideas-for-improvements)
   - [`check-pending-improvements`](directory;.agents/skills/check-pending-improvements)
   - [`implement-next-10-improvements`](directory;.agents/skills/implement-next-10-improvements)
+  - [`codebase-audit-scorecard-and-low-tier-plan`](directory;.agents/skills/codebase-audit-scorecard-and-low-tier-plan)
 - **Cursor IDE:**
   - [`next-100-ui-improvements`](file;.cursor/skills/next-100-ui-improvements)
   - [`next-100-code-improvements`](file;.cursor/skills/next-100-code-improvements)
@@ -258,6 +260,7 @@ Each prompt in this category is accompanied by symmetric, production-grade skill
   - [`next-100-ideas-for-improvements`](file;.cursor/skills/next-100-ideas-for-improvements)
   - [`check-pending-improvements`](file;.cursor/skills/check-pending-improvements)
   - [`implement-next-10-improvements`](file;.cursor/skills/implement-next-10-improvements)
+  - [`codebase-audit-scorecard-and-low-tier-plan`](file;.cursor/skills/codebase-audit-scorecard-and-low-tier-plan)
 
 ---
 
@@ -272,5 +275,6 @@ Each prompt in this category is accompanied by symmetric, production-grade skill
 ├── 05-next-100-ideas-for-improvements.md
 ├── 06-check-pending-improvements.md
 ├── 07-implement-next-10-improvements.md
+├── 11-codebase-audit-scorecard-and-low-tier-plan.md
 └── readme.md
 ```
