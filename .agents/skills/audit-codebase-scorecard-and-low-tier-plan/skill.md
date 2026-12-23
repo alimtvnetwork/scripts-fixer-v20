@@ -14,7 +14,7 @@ Source prompt: `01-prompts/30-improvements/11-audit-codebase-scorecard-and-low-t
 1. Read `01-prompts/30-improvements/11-audit-codebase-scorecard-and-low-tier-plan.md` in full before doing the task.
 2. Execute that prompt verbatim. It is the source of truth for this workflow.
 3. A direct instruction in the current user message overrides the prompt when they conflict.
-4. Keep full design-system audits separate (link to `02-spec/07-design-system/75-css-units-typography-search-ux-and-f-pattern-layout.md` rather than expanding the code audit), and never emit dangling references in Section E.
+4. Keep full design-system audits separate (link to `02-spec/07-design-system/75-css-units-typography-search-ux-and-f-pattern-layout.md` rather than expanding the code audit), never emit dangling references in Section E, and output **strictly ONE single unbroken copyable code block** (outer 4-backtick fence `` ````text ``, zero split batches or nested triple-backtick breakage) for Section E.
 
 ## Goal
 

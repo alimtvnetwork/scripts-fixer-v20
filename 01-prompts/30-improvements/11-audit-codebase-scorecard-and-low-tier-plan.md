@@ -3,7 +3,7 @@
 ## slug: audit-codebase-scorecard-and-low-tier-plan
 
 > [!IMPORTANT]
-> Prompt Version: 1.1.0
+> Prompt Version: 1.2.0
 > Runtime: Google Antigravity 2.0 (IDE and CLI) & Cursor IDE
 > Invoke: `/audit-codebase-scorecard-and-low-tier-plan`
 >
@@ -149,17 +149,21 @@ Break the findings into small, atomic, ordered tasks. Every task must **explicit
 - **Verification Command(s)** (exact build, lint, format-check, type-check, or test command)
 
 ### E. Self-Contained Copy-Paste AI Execution Instruction *(Only if issues were found)*
-> **CRITICAL ANTI-FRAGMENTATION RULE:**
-> Assume the user will copy **ONLY Section E** and paste it into a **brand-new chat** with **Gemini Hydrogen (Low)** that has **zero memory** of this audit chat and **no plan file in the repo**.
+> **CRITICAL ANTI-FRAGMENTATION & SINGLE-CODE-BLOCK RULE (ZERO EXCEPTIONS):**
+> Assume the user will click **Copy ONCE** on **Section E** and paste it into a **brand-new chat** with **Gemini Hydrogen (Low)** that has **zero memory** of this audit chat and **no plan file in the repo**.
+> - **STRICTLY ONE SINGLE CODE BLOCK:** Output the **entire** Section E inside **EXACTLY ONE** unbroken outer fenced code block using **four backticks (`` ````text `` ... `` ```` ``)** so the user can copy everything in **one click**.
+> - **NEVER** split Section E into 2, 3, or more separate code blocks or `Batch 1 of N` / `Batch 2 of N` blocks — if the plan is large, write steps tightly and compactly (zero filler prose) so **all** tasks fit inside that **single** block without truncating.
+> - **NEVER** place raw triple-backtick fences inside Section E if they could accidentally terminate the outer block (use indented lines, plain prefixed lines like `BEFORE:` / `AFTER:` / `RUN:`, or inline single backticks — if a fenced snippet is truly required, keep the outer fence strictly **wider**, e.g. `` ```` `` outside and `` ``` `` inside, and verify every opening fence matches its closing fence).
 > - **NEVER** write dangling references like *"Execute Section D above"*, *"Complete IMP-01 through IMP-12 from the plan"*, or *"Follow the repo guidelines"* without actually listing the rules.
-> - **MUST** inline inside a **single self-contained code block**:
+> - **MUST** inline inside that **single self-contained code block**:
 >   1. **Role & Persona** (careful implementation engineer executing an approved, guidelines-compliant remediation plan for the user)
 >   2. **Mandatory Coding Guidelines & Do/Don't Rules** (copied concisely from the Coding Guidelines Snapshot: exact naming, folder/import conventions, typing rules, repo logger helper, error-handling standard, formatting/lint rules, and which guideline files to re-read if present)
 >   3. **Global Guardrails** (minimal diffs, re-read target lines before editing, preserve behavior unless specified, honor all `CONF-xx` decisions, never swallow errors, never log passwords/secrets/tokens/keys/auth headers/cookies/PII, never add speculative refactors or unrequested dependencies, run verification after each task, stop and report immediately if code mismatches or a check fails)
 >   4. **Every Conflict Resolution (`CONF-xx`) inline** (if any)
 >   5. **Every Task (`IMP-01` .. `IMP-xx`) inline in FULL** (files, line ranges, exact edits, acceptance criteria, and verification commands) — **verbatim completeness, zero placeholders or `...` omissions**
 >   6. **Required Response Format** (live checklist `Done` / `Skipped` / `Blocked`, exact files changed, coding-guideline compliance check, verification command outputs, and any blockers)
-> - If total inline length would risk truncation, split Section E into **numbered, self-contained parts** (`Batch 1 of N`, `Batch 2 of N`), each repeating the Role + Coding Guidelines + Global Guardrails and containing its complete subset of tasks in full.
+>
+> **Pre-Output Self-Check for Section E:** Count the copyable code blocks in Section E before replying — the count **MUST be exactly `1`**. If it is `2+`, merge them into a single `` ````text `` block before outputting.
 
 ### F. Final Inspection & Sign-Off
 Conclude with a formal **Final Inspection**:
