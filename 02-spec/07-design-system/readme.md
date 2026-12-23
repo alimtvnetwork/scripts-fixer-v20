@@ -46,10 +46,16 @@ Before authoring components or generating code, AI agents MUST read and master t
   - Read [`34-slide-layout-catalog.md`](./34-slide-layout-catalog.md) — Non-Image Text Mandate and 20 master enterprise slide layouts.
 - [ ] `/learn` **Phase 6c: Live Slide Builder Mode & Canvas Inspector**
   - Read [`35-slide-builder-canvas-inspector.md`](./35-slide-builder-canvas-inspector.md) — Decoupled dual-store architecture, 7 visual layers, draggable `BuilderPanel`, layout switcher, and headless PDF.
+- [ ] `/learn` **Phase 6c2: Darkroom Slidecraft Engine, Step Slides, Tokens & Examples**
+  - Read [`60-darkroom-slide-system-architecture.md`](./60-darkroom-slide-system-architecture.md) — Virtual `1920x1080` `FitStage`, `SlidePreview`, `SlideStage` 6-layer z-stack, 22-type Zod v5 `SLIDE_CONTENT_CONTRACTS`, `densityCheck`, Vite glob loader, and `BroadcastChannel('riseup-deck-sync')`.
+  - Read [`61-darkroom-step-slides-and-3d-chain.md`](./61-darkroom-step-slides-and-3d-chain.md) — `FocusTimelineHandle`, `StepTimelineSlide` dot lattice & depth states (`active`/`adjacent`/`far`, `lift`/`slide`/`parallax`), `StepsChain3DSlide` WAAPI `14/180/1` spring + click-only zero-hover, `FocusTimelineSlide`, and `AdvanceStepSlide`.
+  - Read [`62-darkroom-slide-tokens-surfaces-and-capsules.md`](./62-darkroom-slide-tokens-surfaces-and-capsules.md) — `:root` HSL triplets, 10-theme matrix, light-theme non-white radial washes, text-weight bevels & opt-outs, `--chrome-*` pinned controller isolation, 9-color `.capsule-*` system, and `59-strictly-avoid.md` reconciliation.
+  - Read [`63-darkroom-slide-animations-preview-and-examples.md`](./63-darkroom-slide-animations-preview-and-examples.md) — 5-layer `resolveSlideTransitionConfig`, `NAMED_EASINGS`, `TitleSlide` `DELAY` cascade, `SlideSoundManager`, `data-reduce-motion` / `data-export-mode` / `data-pixel-snap`, presenter/dev overlays, and curated JSON/TSX/CSS examples.
 - [ ] `/learn` **Phase 6d: Precision Navigation & Mega Menu System**
   - Read [`10-header-navigation.md`](./10-header-navigation.md) & [`33-mega-menu-components.md`](./33-mega-menu-components.md) — Sticky `72px` glass header, `SlideSwapLabel` CSS keyframes, growing left hairline, 3D flip promo card, and safe-region hover mechanics.
 - [ ] `/learn` **Phase 6e: Website Content Builder Mode & In-Page Visual Editor**
   - Read [`36-website-content-builder-mode.md`](./36-website-content-builder-mode.md) & [`26-visual-builder.md`](./26-visual-builder.md) — In-page review-only editor: `contentEditable`, media replacement modal, menu editor, and ZIP export.
+  - Read [`57-builder-record.md`](./57-builder-record.md) — The live click record: original `before`, current `after`, history stack, breadcrumb, and source file key.
 - [ ] `/learn` **Phase 6f0: Bright Gold Tech, Logo & Theme Switch**
   - Read [`05-bright-gold-tech/readme.md`](./05-bright-gold-tech/readme.md), [`39-logo-construction.md`](./39-logo-construction.md), and [`40-theme-switch.md`](./40-theme-switch.md).
 - [ ] `/learn` **Phase 6f: Standalone Image & Banner Specifications**
@@ -59,12 +65,48 @@ Before authoring components or generating code, AI agents MUST read and master t
   - Read [`02-ai-system-design/readme.md`](./02-ai-system-design/readme.md) — Variable-driven theme swapping (Pink to Green), sticky nav, search module, "Join Us" CSS3 text-slide animation, "Climate AI" highlight, and "Team Greenhouse" section.
 - [ ] `/learn` **Phase 8: Sweet Digs Design System & Interactive Theme Tester**
   - Read [`03-sweet-digs-design-system/readme.md`](./03-sweet-digs-design-system/readme.md) — Master index and token flow for the Sweet Digs system.
-  - Explore interactive demo: [`theme-tester/index.html`](../../theme-tester/index.html) — Live interactive theme tester with theme switcher, split hero, search card, filter chips, expanding underline menu, and interactive buttons.
+  - Live token reference and surface preview: [`src/pages/DesignSystem.tsx`](../../src/pages/DesignSystem.tsx) — Live docs preview for tokens, chip contrast, cards, hover contracts, and quota bar (`theme-tester/index.html` static prototype retired).
 - [ ] `/learn` **Phase 9: White Blue Theme Design System (3-Format Color Standard)**
   - Read [`04-white-blue-theme/readme.md`](./04-white-blue-theme/readme.md) — Master index, 4-tier token flow, alternating band rhythm (`light` -> `soft` -> `dark` -> `void`), and blind-AI checklist.
   - Read [`04-white-blue-theme/01-colors-typography-and-tokens.md`](./04-white-blue-theme/01-colors-typography-and-tokens.md) — Complete 3-format color tables (`HEX`, `RGB`/`RGBA`, `HSL` + `OKLCH`), `Ubuntu` + `Poppins` + `JetBrains Mono` typography, gradients, and brand-tinted shadows.
   - Read [`04-white-blue-theme/02-header-mega-menu-and-footer.md`](./04-white-blue-theme/02-header-mega-menu-and-footer.md) — Sticky `72px` glass header, `SlideSwapLabel` nav links, safe-region hover Mega-Menu with 3D Flip Promo Card, and soft-band footer.
-  - Read [`04-white-blue-theme/03-buttons-motion-and-interactions.md`](./04-white-blue-theme/03-buttons-motion-and-interactions.md) & [`04-white-blue-theme/04-cards-heroes-and-section-library.md`](./04-white-blue-theme/04-cards-heroes-and-section-library.md) — `WhiteBlueButton`, `.shine-sweep`, `.pointer-fill`, `card-premium`, Split Hero `CapabilityStack`, Sticky-Note Workflow Board, and Fluted Glass `ScrollStack`.
+  - Read [`04-white-blue-theme/03-buttons-motion-and-interactions.md`](./04-white-blue-theme/03-buttons-motion-and-interactions.md) & [`04-white-blue-theme/04-cards-heroes-and-section-library.md`](./04-white-blue-theme/04-cards-heroes-and-section-library.md) — `WhiteBlueButton`, `.shine-sweep` [SUPERSEDED BY 56- & 59-], `.pointer-fill`, `card-premium`, Split Hero `CapabilityStack`, Sticky-Note Workflow Board, and Fluted Glass `ScrollStack`.
+- [ ] `/learn` **Phase 10: Compact Desktop App UI, Contrast Play & Restraint Standards**
+  - Read [`46-contrast-play-notification-and-instance-bars.md`](./46-contrast-play-notification-and-instance-bars.md) — Dark-glass Notification Bar & Stacked Toast Deck tokens, 5 severities, 8 categories, WCAG `>= 4.5:1` contrast play, and Instance/Path/Prompt Tree contrast.
+  - Read [`47-css3-03s-motion-waterdrop-and-glow-restraint.md`](./47-css3-03s-motion-waterdrop-and-glow-restraint.md) — Mandatory `0.3s` CSS3 transitions, zero icon position shift, fade/tint/water-drop feedback, Tree View hover glow cap, pinch-of-salt `text-shadow`, and anti-purple/pink/gradient rules.
+  - Read [`48-compact-buttons-border-radius-and-icon-grouping.md`](./48-compact-buttons-border-radius-and-icon-grouping.md) — `h-6`/`h-7`/`h-8` compact scale, icon-led capsules, `2px`–`4px` reduced radii, borderless `<select>`, and `280px` sidebar width budget.
+  - Read [`49-design-system-dry-architecture-and-anti-patterns.md`](./49-design-system-dry-architecture-and-anti-patterns.md) — Parameterized `SegmentedCapsule` + `CapsuleSelect`, symmetric `PathActionRow`, and tokenized mixins replacing `!important` overrides.
+  - Read [`50-ai-and-reviewer-design-checklist.md`](./50-ai-and-reviewer-design-checklist.md) — Executable Blind-AI gate checklist, Human Reviewer scorecard, and DOM/CSS contract assertions.
+  - Enforce [`../02-coding-guidelines/24-app-ui-design-system/02-compact-tokens-and-dry-rules.md`](../02-coding-guidelines/24-app-ui-design-system/02-compact-tokens-and-dry-rules.md) — Coding-guideline token enforcement rules.
+- [ ] `/learn` **Phase 11: Neuromarketing Highlight and Mind Map (additive — do not drop Phases 1–10)**
+  - Read [`51-neuromarketing-highlight-and-mind-map.md`](./51-neuromarketing-highlight-and-mind-map.md) — Approved chip yellow `#ffda46` with ink `#181208`, three-line highlight headline, thin-border mind map, and the ban on deleting older rules.
+  - Follow [`../../01-prompts/10-ui-and-design/11-neuromarketing-highlight-and-mind-map.md`](../../01-prompts/10-ui-and-design/11-neuromarketing-highlight-and-mind-map.md) when building that headline or map.
+- [ ] `/learn` **Phase 12: Anti-Slop Floor, Hover, Quota Bar, and Design Logger (additive — do not drop Phases 1–11)**
+  - Read [`52-anti-slop-floor.md`](./52-anti-slop-floor.md) — Page floor, named exceptions for the file `51` chip and the quota bar, and the ban on installing skill packs.
+  - Read [`53-hover-progress-and-design-logger.md`](./53-hover-progress-and-design-logger.md) — One hover kind, the approved dark left stripe, the light shade / right stripe / invert, the quota bar, and the development-only design logger.
+  - Execute [`54-weak-ai-build-checklist.md`](./54-weak-ai-build-checklist.md) — Part A then Part B, one box at a time.
+  - Follow [`../../01-prompts/10-ui-and-design/12-ui-floor-hover-and-design-logger.md`](../../01-prompts/10-ui-and-design/12-ui-floor-hover-and-design-logger.md) when building a hover, a quota bar, or the design logger.
+- [ ] `/learn` **Phase 13: Small Card Groups and the Completion Report (additive — do not drop Phases 1–12)**
+  - Read [`55-small-card-groups.md`](./55-small-card-groups.md) — Peer cards are `1`, `2`, or `4`. `3` is a decision trio only. Five or more peer cards fails.
+  - Execute Part C of [`54-weak-ai-build-checklist.md`](./54-weak-ai-build-checklist.md).
+  - Follow [`../../01-prompts/10-ui-and-design/13-small-card-groups-and-completion.md`](../../01-prompts/10-ui-and-design/13-small-card-groups-and-completion.md) and return its completion report.
+- [ ] `/learn` **Phase 14: Form Input Hover and Strict Avoid (additive — do not drop Phases 1–13)**
+  - Read [`56-input-hover-and-strict-avoid.md`](./56-input-hover-and-strict-avoid.md) — Input radius ceiling, small labels, solid green button, and the pass/fail hover table.
+  - Execute Part D of [`54-weak-ai-build-checklist.md`](./54-weak-ai-build-checklist.md).
+  - Follow [`../../01-prompts/10-ui-and-design/14-input-hover-strict-avoid.md`](../../01-prompts/10-ui-and-design/14-input-hover-strict-avoid.md) and return its completion report.
+- [ ] `/learn` **Phase 15: Fact Panel, Call Pair, and Awansoft Slider (additive — do not drop Phases 1–14)**
+  - Read [`58-fact-panel-call-pair-and-slider.md`](./58-fact-panel-call-pair-and-slider.md) — Four facts in two rows of two, one headline phrase, the joined call pair, and the Awansoft slider.
+  - Execute Part F of [`54-weak-ai-build-checklist.md`](./54-weak-ai-build-checklist.md).
+  - Follow [`../../01-prompts/10-ui-and-design/16-fact-panel-and-slider.md`](../../01-prompts/10-ui-and-design/16-fact-panel-and-slider.md) and return its completion report.
+- [ ] `/learn` **Phase 16: Strictly Avoid Index (additive — do not drop Phases 1–15)**
+  - Read [`59-strictly-avoid.md`](./59-strictly-avoid.md) — One ban list for cards, neuromarketing, contrast, hover, CSS3, the fact panel, the call pair, and the slider. Files `46` through `58` stay the contracts.
+- [ ] `/learn` **Phase 17: Universal UI Polish, Mind-Map Canvas, Slides & Bug Recorder HUD (additive — do not drop Phases 1–16)**
+  - Read [`64-universal-ui-polish-mindmap-and-bug-recorder.md`](./64-universal-ui-polish-mindmap-and-bug-recorder.md) — Contrast dual tokens (`wp-exam`), `Apple-Dark`/`Apple-Light` slide tokens (`<= 2px` shadow blur), interactive Mind-Map Bezier contract, and Universal Bug Recorder `[data-recorder-ui="true"]` exclusion.
+- [ ] `/learn` **Phase 18: Spatial Breathing, Proximity & Typography Measure (additive — do not drop Phases 1–17)**
+  - Read [`65-spatial-breathing-proximity-and-whitespace-ux.md`](./65-spatial-breathing-proximity-and-whitespace-ux.md) & [`ui-ux-spatial-breathing-and-whitespace.md`](../../.agents/rules/ui-ux-spatial-breathing-and-whitespace.md) — `30%–50%` negative space floor, Wertheimer `Outer >= 2× Inner` proximity, `Focal >= 2× Standard` isolation, Bringhurst `45–75ch` prose measure, subtract-before-squeezing, and native 6-point UX Breathing Audit.
+- [ ] `/learn` **Phase 19: Tier-1 Contract & Video-Extracted UI/UX KB Cards (`Plan 569` + `Plan 572`, additive — do not drop Phases 1–18)**
+  - Read [`00-universal-ai-contract.md`](./00-universal-ai-contract.md) FIRST on every routine UI task (16 tokens, 6 motion primitives, Krug 7 rules, `z-index` ladder, quick rules table).
+  - Read [`72-contrast-color-spacing-and-border-laws.md`](./72-contrast-color-spacing-and-border-laws.md), [`73-linear-density-iconography-and-ux-laws.md`](./73-linear-density-iconography-and-ux-laws.md), [`74-skeletons-speed-and-motion-catalog.md`](./74-skeletons-speed-and-motion-catalog.md), and [`75-css-units-typography-search-ux-and-f-pattern-layout.md`](./75-css-units-typography-search-ux-and-f-pattern-layout.md).
 
 ---
 
@@ -92,8 +134,8 @@ All animations are hardware-accelerated (`transform` and `opacity`) and include 
 
 | Animation Name | Keyframe / Method | Timing | Visual Effect & Purpose |
 |:---|:---|:---|:---|
-| **Hover Card Lift** | `translateY(-4px)` + shadow | 300ms `@ease-emphasized` | Tactile lift with non-white-blended darkish shade |
-| **Interactive Row Highlight** | `padding-left` + left pill | 250ms `@ease-emphasized` | Vertical accent pill expands; row receives subtle darkish tint |
+| **Hover Card Lift** `[SUPERSEDED BY 56- & 59-]` | `translateY(-4px)` + shadow | 300ms `@ease-emphasized` | Historical note only; active rule bans hover transforms (`transform: none`) |
+| **Interactive Row Highlight** `[SUPERSEDED BY 56- & 59-]` | `padding-left` + left pill | 250ms `@ease-emphasized` | Historical note only; active rule keeps layout geometry fixed (`padding-left` static) |
 | **Infinite Marquee Ticker** | `translateX(-50%)` | 35s linear infinite | Continuous horizontal drift for tech badges (pauses on hover) |
 | **Zero-JS Fluid Accordion** | `grid-template-rows: 0fr -> 1fr` | 300ms `@ease-emphasized` | Smooth height expansion without pixel calculation hacks |
 | **Rotating Neon Border** | `conic-gradient` via `@property` | 6s linear infinite | Continuous electric border sweep around hero containers |
@@ -102,11 +144,11 @@ All animations are hardware-accelerated (`transform` and `opacity`) and include 
 
 ---
 
-## Styling Technology Preference: LESS Preferred Over CSS
+## Styling Technology: CSS Custom Properties & Tailwind (`56-`/`64-`)
 
 > [!IMPORTANT]
-> **LESS is explicitly preferred over CSS across this repository.**
-> LESS provides modular parametric mixins, mathematical color tinting, nested scoping, and zero runtime overhead when compiled. Components must provide LESS mixins alongside raw CSS equivalents. Full implementations, anatomy breakdowns, and parametric LESS mixins are documented in:
+> **Native CSS custom properties + Tailwind utility tokens are active across React and Go UI views.** (Supersedes historical LESS preference below for all new components.)
+> Historical LESS specs preserved:
 - [`23-building-block-components.md`](./23-building-block-components.md) — Curriculum cards, 4-cell subgrids, and interactive list rows.
 - [`38-card-and-pricing-components.md`](./38-card-and-pricing-components.md) — 3-Tier modular pricing tables and floating editorial cards.
 
@@ -206,15 +248,53 @@ All animations and transitions prioritize **GPU-composited CSS3 transforms and o
 | 40 | [40-theme-switch.md](./40-theme-switch.md) | Theme | 8 slide themes, shared color variables, and runtime color switcher |
 | 41 | [41-homepage-and-blog-sections.md](./41-homepage-and-blog-sections.md) | Homepage & Blog | 15 modular homepage inspiration sections, blog index, reading progress, and editorial layout |
 | 42 | [42-slide-step-and-sound-system.md](./42-slide-step-and-sound-system.md) | Slide Steps & Sound | `StepTimelineSlide` vs `AdvanceStepSlide`, focus row, Web Audio API synthesis engine |
+| 42b | [42-slide-quiz-preview-chrome-and-default-shadows.md](./42-slide-quiz-preview-chrome-and-default-shadows.md) | Slide Quiz Chrome | Canonical closed-scope shadow pair (`--text-shadow-rest`, `--elevation-rest`) & presenter shortcuts (`47-` extends app UI badges only, leaving `42-` slide deck contracts intact) |
 | 43 | [43-slide-webcam-overlay.md](./43-slide-webcam-overlay.md) | Webcam PIP | Presenter webcam overlay, squircle gold rim, S/M/L/XL presets, auto-frame face tracker |
 | 44 | [44-slide-presenter-inspector-and-handouts.md](./44-slide-presenter-inspector-and-handouts.md) | Presenter & Print | Presenter inspector route (`/slides/inspector`), 3-up printable handouts, print mode |
+| 45 | [45-ai-visual-whitespace-discipline.md](./45-ai-visual-whitespace-discipline.md) | Images | Whitespace-first mandate for AI-generated visuals |
+| 46 | [46-contrast-play-notification-and-instance-bars.md](./46-contrast-play-notification-and-instance-bars.md) | App Contrast | Contrast play tokens, dark-glass Notification Bar & Toast Deck, 5 severities, 8 categories, Instance/Path/Prompt Tree contrast |
+| 47 | [47-css3-03s-motion-waterdrop-and-glow-restraint.md](./47-css3-03s-motion-waterdrop-and-glow-restraint.md) | App Motion & Restraint | `0.3s` CSS3 transitions, zero icon shift, fade/tint/water-drop feedback, Tree View hover glow cap, pinch-of-salt `text-shadow`, anti-purple/pink/gradient rule |
+| 48 | [48-compact-buttons-border-radius-and-icon-grouping.md](./48-compact-buttons-border-radius-and-icon-grouping.md) | Compact Controls | `h-6`/`h-7`/`h-8` compact scale, icon-led reduction, `2px`–`4px` radii, borderless `<select>`, `280px` TreePanel budget |
+| 49 | [49-design-system-dry-architecture-and-anti-patterns.md](./49-design-system-dry-architecture-and-anti-patterns.md) | DRY Architecture | Unified `SegmentedCapsule` + `CapsuleSelect`, symmetric `PathActionRow`, tokenized mixins replacing `!important` overrides |
+| 50 | [50-ai-and-reviewer-design-checklist.md](./50-ai-and-reviewer-design-checklist.md) | Checklists | Executable Blind-AI gate checklist, Human Reviewer summary scorecard, and DOM/CSS regression tests |
+| 51 | [51-neuromarketing-highlight-and-mind-map.md](./51-neuromarketing-highlight-and-mind-map.md) | Highlight & Map | Additive `#ffda46` chip, `#181208` ink, three-line highlight headline, and thin-border mind map |
+| 52 | [52-anti-slop-floor.md](./52-anti-slop-floor.md) | Floor & Exceptions | Page floor rules, named exceptions for file `51`/`53`/`55`/`58`, and ban on installing skill packs |
+| 53 | [53-hover-progress-and-design-logger.md](./53-hover-progress-and-design-logger.md) | Hover & Telemetry | Closed hover kind (`none`/`shade`/`edge-stripe`/`invert`), `#facc15` dark stripe, quota bar, dev-only design logger |
+| 54 | [54-weak-ai-build-checklist.md](./54-weak-ai-build-checklist.md) | Build Checklist | Step-by-step Parts A–F checklist and Done-when verification gates |
+| 55 | [55-small-card-groups.md](./55-small-card-groups.md) | Card Groups | Closed peer card counts (`1`, `2`, `4`, or `3` decision trio only) and remainder overflow control |
+| 56 | [56-input-hover-and-strict-avoid.md](./56-input-hover-and-strict-avoid.md) | Form Hover | Input radius ceiling (`12px`–`16px`), `14px` label, still hover table, `#16A34A` -> `#166534` solid button |
+| 57 | [57-builder-record.md](./57-builder-record.md) | Builder Record | Live content-builder click record (`before`, `after`, `history`, `where`, `source`, `context`) beside file `36` |
+| 58 | [58-fact-panel-call-pair-and-slider.md](./58-fact-panel-call-pair-and-slider.md) | Fact Panel & Slider | `2×2` `#0d0e12` fact panel, one-phrase accent, joined call pair, Awansoft `7000ms` slider & `38s` logo rail |
+| 59 | [59-strictly-avoid.md](./59-strictly-avoid.md) | Strictly Avoid | Ban list for cards, neuromarketing, contrast, hover, CSS3, the call pair, and the slider. Files `46`–`58` stay the contracts |
+| 60 | [60-darkroom-slide-system-architecture.md](./60-darkroom-slide-system-architecture.md) | Slide Engine | Virtual `1920x1080` `FitStage`, `SlidePreview`, `SlideStage` 6-layer z-stack, 22-type Zod v5 contracts, `densityCheck`, loader, and `BroadcastChannel` sync |
+| 61 | [61-darkroom-step-slides-and-3d-chain.md](./61-darkroom-step-slides-and-3d-chain.md) | Step & 3D Slides | `FocusTimelineHandle`, `StepTimelineSlide`, `StepsChain3DSlide` WAAPI `14/180/1` spring & click-only zero-hover, `FocusTimelineSlide`, and `AdvanceStepSlide` |
+| 62 | [62-darkroom-slide-tokens-surfaces-and-capsules.md](./62-darkroom-slide-tokens-surfaces-and-capsules.md) | Slide Tokens & Capsules | `:root` HSL triplets, 10 themes, light-theme radial washes, text-weight bevels, `--chrome-*` isolation, 9-color `.capsule-*` variants, and `59-` reconciliation |
+| 63 | [63-darkroom-slide-animations-preview-and-examples.md](./63-darkroom-slide-animations-preview-and-examples.md) | Slide Motion & Examples | 5-layer `resolveSlideTransitionConfig`, `NAMED_EASINGS`, `TitleSlide` `DELAY` cascade, `SlideSoundManager`, `data-reduce-motion` / `data-export-mode`, overlays, and examples |
+| 64 | [64-universal-ui-polish-mindmap-and-bug-recorder.md](./64-universal-ui-polish-mindmap-and-bug-recorder.md) | Mind-Map & Recorder | Contrast dual tokens (`wp-exam`), `Apple-Dark`/`Apple-Light` slide tokens, interactive Mind-Map Bezier contract, and Bug Recorder HUD exclusion |
+| 65 | [65-spatial-breathing-proximity-and-whitespace-ux.md](./65-spatial-breathing-proximity-and-whitespace-ux.md) | Spatial UX | `30%–50%` negative space floor, Wertheimer `2×` proximity, `2×` focal room, Bringhurst `45–75ch` measure, subtract-before-squeezing, UX audit |
+| 00b | [00-universal-ai-contract.md](./00-universal-ai-contract.md) | Tier-1 Contract | Single authoritative 16-token, 6-motion, Krug 7-rule, `z-index` ladder & Plan 572 quick-rules entry point |
+| 72 | [72-contrast-color-spacing-and-border-laws.md](./72-contrast-color-spacing-and-border-laws.md) | Contrast & Layout | Robin Williams `1.5×`, `60/30/10` + Blur Test, `4/8/16/24/32/48` scale, Border Elimination + `3:1` input outline, Proximity Binding |
+| 73 | [73-linear-density-iconography-and-ux-laws.md](./73-linear-density-iconography-and-ux-laws.md) | Density & UX Laws | Linear 5 Decisions, ReUI `0px` sidebar alignment, 1-icon-set (`Iconoir`), 6 UX laws, Airbnb 5 search-sheet rules, unified button contract |
+| 74 | [74-skeletons-speed-and-motion-catalog.md](./74-skeletons-speed-and-motion-catalog.md) | Speed & Motion | 6 perceived-speed patterns (`CLS = 0` L->R skeletons, `1 KB` LQIP, `scaleX()`), reconciled ADOPTED vs BANNED micro-interactions |
+| 75 | [75-css-units-typography-search-ux-and-f-pattern-layout.md](./75-css-units-typography-search-ux-and-f-pattern-layout.md) | Units, Fonts, Search & F-Pattern | CSS unit decision matrix (`rem`/`%`/`vw`/`em`/`px`), typeface pairing (`Inter`/`Geist`/`Instrument Serif`/`Space Grotesk`), 5-fix search bar (`⌘K`, `150–200ms` debounce, 2-stage `Esc`), and Nielsen F-pattern layout rules |
 | 05c | [05-bright-gold-tech/readme.md](./05-bright-gold-tech/readme.md) | Theme | Bright gold tech deck and website bands |
 | 98 | [98-confidence-report.md](./98-confidence-report.md) | Meta | What an agent can build, and what it must refuse |
 | 02b | [02-ai-system-design/readme.md](./02-ai-system-design/readme.md) | Sub-System | AI-adaptable modern SaaS theme swapping and section blueprints |
 | 03b | [03-sweet-digs-design-system/readme.md](./03-sweet-digs-design-system/readme.md) | Sub-System | Sweet Digs HSL multi-theme architecture and zoom-free interaction suite |
 | 04b | [04-white-blue-theme/readme.md](./04-white-blue-theme/readme.md) | Sub-System | White Blue Theme 3-format color architecture (`HEX`, `RGB`/`RGBA`, `HSL` + `OKLCH`), 3D flip Mega-Menu, `WhiteBlueButton`, and enterprise section library |
 | 97 | [97-acceptance-criteria.md](./97-acceptance-criteria.md) | Testing | Testable criteria for design system compliance |
-| 99 | `99-consistency-report.md` | Meta | Consistency validation report |
+| 99 | [99-consistency-report.md](./99-consistency-report.md) | Meta | Consistency validation report |
+
+---
+
+## Darkroom Slide & Step-Slide System Reference (`60`–`63`)
+
+Specifications `60` through `63` codify the reverse-engineered `darkroom-slidecraft` runtime additively beside [`24-slide-presentation-system.md`](./24-slide-presentation-system.md)–[`44-slide-presenter-inspector-and-handouts.md`](./44-slide-presenter-inspector-and-handouts.md) while keeping `02`–`59` intact. Any AI agent building or extending regular slides or step slides MUST execute this 4-step sequence:
+
+1. **Stage, Contracts & Sync ([`60-darkroom-slide-system-architecture.md`](./60-darkroom-slide-system-architecture.md)):** Wrap every deck inside `FitStage` (`1920x1080`, `--stage-scale`, `1.18x` typography compensation on `[data-fit-stage="true"]`) and `SlideStage` (6-layer z-stack, 9 `content.gridPreset` wrappers, `resolveBrandStrip() === null`), validate against the 22-type Zod v5 `SLIDE_CONTENT_CONTRACTS` + `densityCheck`, and sync `/present` via `BroadcastChannel('riseup-deck-sync')`.
+2. **Tokens, Themes & Capsules ([`62-darkroom-slide-tokens-surfaces-and-capsules.md`](./62-darkroom-slide-tokens-surfaces-and-capsules.md)):** Use `:root` HSL triplets across all 10 `ThemeId` presets, keep light themes (`github-light`, `paper-ink`) non-white with radial washes and `text-shadow: none` opt-outs, isolate presenter chrome via `--chrome-*`, paint pills exclusively with the 9 `.capsule-*` variants, and scope `.lift-hover`/`.shimmer-sweep` strictly to slide opt-ins so general UI obeys [`59-strictly-avoid.md`](./59-strictly-avoid.md).
+3. **Four Step-Slide Engines ([`61-darkroom-step-slides-and-3d-chain.md`](./61-darkroom-step-slides-and-3d-chain.md)):** Implement `FocusTimelineHandle` (`tryAdvance`) so deck navigation short-circuits through step boundaries across `StepTimelineSlide` (dot lattice, 3 stacked rails, `active`/`adjacent`/`far` depth, `lift`/`slide`/`parallax` + `timelineLand`, `STEP_TIMING_PRESETS`), `StepsChain3DSlide` (WAAPI `14/180/1` spring, `STEPS_CHAIN_3D_DEPTH`, `+80ms` marker overshoot, traveling rail light pulse, `bullets[]`, and **click-only zero-hover**), `FocusTimelineSlide` (3/5-step window), and `AdvanceStepSlide` (vertical reel dolly).
+4. **Motion, Sound, Modes & Examples ([`63-darkroom-slide-animations-preview-and-examples.md`](./63-darkroom-slide-animations-preview-and-examples.md)):** Resolve transitions through 5-layer `resolveSlideTransitionConfig` + 13 `NAMED_EASINGS` + `TitleSlide` `DELAY` cascade, trigger `SlideSoundManager` cues cleanly, flatten variants on `data-reduce-motion="true"` / `data-export-mode="true"`, wire `TransitionInspector` + `AnimationScrubber`, and copy the curated JSON/TSX/CSS templates.
 
 ---
 
@@ -297,4 +377,4 @@ Every heading gradient, link color, button, code block glow, and hover effect up
 
 ## Verification
 
-Full compliance criteria and automated verification suites are defined in [`97-acceptance-criteria.md`](./97-acceptance-criteria.md) and tracked in `99-consistency-report.md`.
+Full compliance criteria and automated verification suites are defined in [`97-acceptance-criteria.md`](./97-acceptance-criteria.md) and tracked in [`99-consistency-report.md`](./99-consistency-report.md).
