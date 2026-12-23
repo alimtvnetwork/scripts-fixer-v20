@@ -17,8 +17,8 @@ Typography rules define font families, size hierarchy, weight usage, and text sp
 |------|-------------|-----------|-------------|
 | **Headings** | Ubuntu | sans-serif | `font-heading` |
 | **Body Text** | Poppins | sans-serif | `font-body` |
-| **Code (Inline)** | JetBrains Mono | Fira Code, ui-monospace, monospace | — |
-| **Code (Blocks)** | Ubuntu Mono | JetBrains Mono, ui-monospace, monospace | — |
+| **Code (Inline)** | Ubuntu Mono | JetBrains Mono, Fira Code, ui-monospace, monospace | `font-mono` |
+| **Code (Blocks)** | Ubuntu Mono | JetBrains Mono, ui-monospace, monospace | `font-mono` |
 | **Keyboard** | Ubuntu | monospace | — |
 
 ### Loading Strategy

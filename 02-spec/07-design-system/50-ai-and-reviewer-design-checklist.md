@@ -196,6 +196,6 @@ Run this after section 8. Do not skip sections 1 through 8.
 Run this after section 9 for web/app UI work. Full spec: [75-css-units-typography-search-ux-and-f-pattern-layout.md](./75-css-units-typography-search-ux-and-f-pattern-layout.md).
 
 - [ ] `rem` for text/spacing/controls, `%` for layouts, `vw` for full-screen sections, `px` for borders/hairlines only; no unintended nested `em` compounding.
-- [ ] Typeface matches product role (`Inter`, `Geist`, `Instrument Serif`, `Space Grotesk`, or [04-typography.md](./04-typography.md) for docs-viewer surfaces) with `<= 2` families.
+- [ ] Typeface follows our house default (`Ubuntu` headers · `Poppins` body · `Ubuntu Mono` code/monospace) or an explicitly approved alternative (`Inter`, `Geist`, `Instrument Serif`, `Space Grotesk`).
 - [ ] Search bars implement all 5 fixes (left-inside magnifier, entity-specific placeholder, right-side global `⌘K`/`/` badge, `150–200ms` debounced live results with highlighted matches, conditional clear button + 2-stage `Esc`).
 - [ ] Layouts follow Nielsen F-pattern rules (key message in first 2 lines, headings/list titles front-load first 2 informative words, primary left / secondary right, visual/heading break every 3–4 paragraphs).

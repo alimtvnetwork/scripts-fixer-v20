@@ -31,19 +31,30 @@ Hardcoding `px` everywhere breaks responsive layouts and ignores user browser fo
 
 ---
 
-## 2. Product Typeface Pairing Matrix (UI/App Selection)
+## 2. Typeface Pairing Matrix (House Default + Optional Alternatives)
 
-Cheap-looking interfaces usually suffer from weak typeface choice, not colors. Select **at most 1–2 fonts** matching product intent (existing docs-viewer surfaces keep [`04-typography.md`](04-typography.md) `Ubuntu` / `Poppins` / `JetBrains Mono` unchanged unless explicitly re-themed):
+Cheap-looking interfaces usually suffer from weak typeface choice, not colors.
+
+### House Default Stack (Preferred Across Our Projects)
+
+| Role | Default Font | Fallbacks | Usage |
+| :--- | :--- | :--- | :--- |
+| **Headers / Headings** | **`Ubuntu`** | `sans-serif` | H1–H6, page titles, section headers, navigation titles |
+| **Body (Default)** | **`Poppins`** | `sans-serif` | Paragraphs, UI copy, tables, labels, forms, buttons |
+| **Coding / Monospace** | **`Ubuntu Mono`** | `JetBrains Mono, ui-monospace, monospace` | Inline code, code blocks, CLI output, paths, logs, IDs |
+
+### Optional Alternative Pairings (Only When a Specific Product Requests a Different Style)
 
 | Typeface | Visual Character | Best For | Decision Guidance |
 | :--- | :--- | :--- | :--- |
-| **`Inter`** | Neutral, crisp, high-legibility UI grotesque | General SaaS, dashboards, dense app interfaces | Default safe choice for product UIs |
-| **`Geist`** *(often dictated as "Gist")* | Clean, technical, geometric precision | Software products, developer tools, CLIs, IDEs | Best choice for dev-facing apps and consoles |
-| **`Instrument Serif`** | Elegant, editorial serif contrast | Editorial headlines, hero display titles, essays | Pair strictly for headings/display with `Inter`/`Geist` body |
-| **`Space Grotesk`** | Modern, distinctive character | Brand-forward headers, marketing sites, identity moments | Use when brand differentiation matters; keep body neutral |
+| **`Inter`** | Neutral, crisp, high-legibility UI grotesque | Generic SaaS, dense dashboards | Use only if opting out of `Poppins` |
+| **`Geist`** *(often dictated as "Gist")* | Clean, technical, geometric precision | Dev-focused external products | Use only if opting out of `Ubuntu`/`Poppins` |
+| **`Instrument Serif`** | Elegant, editorial serif contrast | Editorial headlines, hero display titles, essays | Pair strictly for headings/display with neutral body |
+| **`Space Grotesk`** | Modern, distinctive character | Brand-forward marketing headers | Use when brand differentiation matters; keep body neutral |
 
 - Always define a fallback stack and set `font-display: swap`.
-- Never mix 3+ display/body families in one product view.
+- Never mix 3+ display/body families in one product view (`Ubuntu` + `Poppins` + `Ubuntu Mono` counts as our single canonical system).
+- Canonical size hierarchy remains in [`04-typography.md`](04-typography.md).
 
 ---
 
@@ -92,7 +103,7 @@ Users do not read screens word-by-word — Jakob Nielsen's eye-tracking studies 
 - [ ] Fluid layouts and containers use **`%`**; full-screen sections use **`vw`** safely (no horizontal overflow).
 - [ ] **`px`** is restricted to borders, hairlines, dividers, and subtle `<= 2px` shadow offsets.
 - [ ] No unintended nested **`em`** compounding (`1.5em` nested 3×).
-- [ ] Typeface matches product role (`Inter` / `Geist` / `Instrument Serif` / `Space Grotesk`, or [`04-typography.md`](04-typography.md) for docs-viewer surfaces) with fallback stack and `<= 2` families.
+- [ ] Typeface follows our house default (**`Ubuntu`** headers · **`Poppins`** body · **`Ubuntu Mono`** code/monospace) with fallback stack, or explicitly approved product alternative (`Inter` / `Geist` / `Instrument Serif` / `Space Grotesk`).
 - [ ] Search bar includes: (1) left-inside magnifier, (2) entity-specific placeholder, (3) right-side global `⌘K`/`/` shortcut badge, (4) `150–200ms` debounced live results with matched-character highlight, (5) conditional clear button + 2-stage `Esc` (clear first, close second).
 - [ ] Primary key message sits inside the **first 2 lines**.
 - [ ] Headings and list titles front-load their **2 most informative words**.
