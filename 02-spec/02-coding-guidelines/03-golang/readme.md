@@ -8,6 +8,7 @@
 - [ ] `/goal` Enforce affirmative `is` and `has` boolean prefixes; ban explicit `== true` evaluations and mixed polarity conditionals.
 - [ ] `/learn` Never use multiple `defer` calls in a single function; extract subroutines or use explicit resource management.
 - [ ] `/goal` Use `httpmethodtype.Variant` enum values and methods instead of raw HTTP method string literals (`"GET"`, `"POST"`).
+- [ ] `/goal` Minimize `*` pointers in Go — prefer value semantics (`T` over `*T` on struct fields, params, and returns; see [`04-golang-standards-reference/04-database-and-structs.md`](./04-golang-standards-reference/04-database-and-structs.md)).
 - [ ] `/learn` Verify that all Go packages and specifications comply with `python 03-ai-scripts/05-guideline-autofixer.py 02-spec/02-coding-guidelines/03-golang --check-only`.
 
 . **CRITICAL AI INSTRUCTION:** This specification is an active AI execution directive. All code generated or modified must strictly follow the rules below. This `readme.md` file is the primary entry point for this directory. AI agents MUST read this file first before exploring other files in this folder.

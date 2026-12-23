@@ -9,6 +9,7 @@
 - [ ] `/learn` Never use raw `database/sql` queries directly; execute queries through generic `dbutil` functions returning typed result wrappers.
 - [ ] `/goal` Omit redundant `json:"FieldName"` tags that repeat field names verbatim, retaining only `json:",omitempty"` or `json:"-"`.
 - [ ] `/learn` Restrict function parameters to a maximum of 2-3; refactor functions with 4+ arguments into dedicated parameter/options structs.
+- [ ] `/goal` Prefer value semantics and minimize `*` pointers in Go structs, parameters, and returns (e.g., `User UserProfile` instead of `User *UserProfile`; use `json:",omitzero"` or explicit `Has* bool` when presence matters).
 
 . **CRITICAL AI INSTRUCTION:** This specification is an active AI execution directive. All code generated or modified must strictly follow the rules below.
 
@@ -106,6 +107,40 @@ type PluginDetails struct {
 - **`json:",omitempty"`:** Only when zero-value fields should be excluded from output
 - **`json:"-"`:** Only when a field must be excluded from JSON entirely
 - **`db:"ColumnName"`:** Always required for database-mapped structs (db tags don't auto-derive)
+
+### Prefer Value Semantics — Minimize `*` Pointers
+
+Default to **value types** (`T`) instead of pointers (`*T`) across Go structs, parameters, and return values. Unnecessary `*` pointers add heap allocations, GC pressure, indirection, and nil-dereference panic risks.
+
+```go
+// ❌ AVOID — unnecessary * pointer on a small/value struct field
+type BugAPISession struct {
+    AccessToken  string       `json:"accessToken"`
+    RefreshToken string       `json:"refreshToken"`
+    ExpiresAt    string       `json:"expiresAt,omitempty"`
+    AuthTier     string       `json:"authTier,omitempty"`
+    User         *UserProfile `json:"user,omitempty"`
+}
+
+// ✅ PREFERRED — value struct (zero nil-panic risk; use `omitzero` on Go 1.24+ or `HasUser bool` if presence matters)
+type BugAPISession struct {
+    AccessToken  string      `json:"accessToken"`
+    RefreshToken string      `json:"refreshToken"`
+    ExpiresAt    string      `json:"expiresAt,omitempty"`
+    AuthTier     string      `json:"authTier,omitempty"`
+    User         UserProfile `json:"user,omitzero"`
+}
+```
+
+**Rules:**
+- **Struct fields:** Embed small/medium DTOs and value objects as `T`, never `*T` (for Go `encoding/json`, `omitempty` does **not** omit zero structs — use `omitzero` on Go 1.24+ or an explicit `HasX bool` flag instead of reaching for `*T`).
+- **Primitives, strings, slices, maps, interfaces:** Never pass `*string`, `*int`, `*bool`, `*[]T`, or `*map[K]V` unless the function must mutate the caller's variable or an external API explicitly requires it.
+- **Function returns:** Return `T` (or `Result[T]`) rather than `*T` for value structs.
+- **When `*T` IS justified (explicit exceptions):**
+  1. In-place mutation methods (`func (s *Store) Add(...)`) or caller-visible out-parameters.
+  2. Non-copyable types (`sync.Mutex`, `sync.WaitGroup`, `atomic.*`, open resource handles like `*sql.DB`, `*os.File`, `*http.Client`).
+  3. Structured error types (`*appfault.AppError`, `*apperror.AppError`) and required stdlib/framework signatures.
+  4. Large structs where profiling proves copy overhead matters, or recursive self-referential nodes (`Next *Node`).
 
 ### Function Parameters — Max 2-3
 

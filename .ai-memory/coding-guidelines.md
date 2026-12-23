@@ -219,7 +219,7 @@ The same rules apply to TypeScript, PHP, Rust, C#, PowerShell, and Python. Only 
 
 ## Language One-Liners
 
-- Go: use a result type, not `(T, error)`. Wrap errors with an operation label. Enums are `type X byte` plus `iota`, never string constants.
+- Go: use a result type, not `(T, error)`. Wrap errors with an operation label. Enums are `type X byte` plus `iota`, never string constants. **Minimize `*` pointers — prefer value semantics (`T` over `*T` for struct fields, params, and returns, e.g. `User UserProfile` with `omitzero` or `HasUser bool` rather than `User *UserProfile`); use `*T` only for mutation, non-copyable handles (`*sql.DB`, `sync.Mutex`), recursive nodes, `*appfault.AppError`, or measured hot-path copy cost.**
 - TypeScript: `Promise.all` for independent async, never sequential `await`. No `any`. `readonly` on interface fields by default.
 - Rust: `Result<T, E>` with a `thiserror`-style enum. `let` not `let mut` unless mutation is the point.
 - PHP: enum comparison via method call (`->isEqual()`), never `===`.
