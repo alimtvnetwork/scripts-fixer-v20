@@ -1,0 +1,10 @@
+{
+  "runner": {
+    "starting": "Starting {command} in {workspace}...",
+    "done": "Completed {command} successfully.",
+    "cancelled": "Operation interrupted by user."
+  },
+  "tunnel": {
+    "public_ready": "Public tunnel serving {count} root(s) with OTP protection."
+  }
+}

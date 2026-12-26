@@ -3,18 +3,18 @@
 Official Authoritative References & Technical Documentation:
 
 • Universal Common Foundation Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
+  https://gist.githubusercontent.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
 • Python Any Task Prerequisite Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+  https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
 • WordPress Modernizing Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+  https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
 • Elementor Developer Documentation: https://developers.elementor.com/docs/
 • Elementor Flexbox Containers Developer Reference: https://developers.elementor.com/docs/containers/
 • WordPress REST API Handbook: https://developer.wordpress.org/rest-api/
 • Pillow (PIL Fork) Headless Image Verification: https://pillow.readthedocs.io/
 • Playwright Python Documentation: https://playwright.dev/python/docs/intro
 • Companion Python Reference Scripts Gist (gist-only reference — the repo directory does not exist, so do not create it):
-  https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md
+  https://gist.githubusercontent.com/karim-california/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md
 
 Prompt Version: 1.3.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability) Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Full-Stack WordPress Engineers, QA Automation Leads
 Task Slug: run-iterations-and-compare-screens / universal-elementor-finetune-pixel-perfect-loop
@@ -54,9 +54,9 @@ When an autonomous AI agent is given this prompt to fine-tune, audit, and achiev
 0. **Mandatory Dual-Prerequisite Invariant (NON-NEGOTIABLE GATE):**
    - The AI **MUST CONFIRM** that it has learned and internalized:
      1. Python Prompt (50 Steps):
-        https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+        https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
      2. WordPress Actions Prompt (50 Steps):
-        https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+        https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
    - If not already loaded, the agent must spend the first 50 steps studying these prompts and creating internal memory before modifying code.
 
 1. **Target URLs & RSA Credential Vault in SQLite (`credentials.db`):**
@@ -395,10 +395,10 @@ Before executing any network requests or modifying code, the AI must output the 
 
 ```markdown
 Please learn Python Prompt First (50 Steps learn and update your memory first):
-https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
 
 Please learn WordPress Actions (50 Steps learn and update your memory first):
-https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
 
 # Main Goal Try to understand list out the tasks please - Run Iterations and Compare Screens: high priority instruction, non-negotiable task
 
@@ -498,7 +498,7 @@ Follow this continuous end-to-end engineering lifecycle for the base reference w
 4. **Iterate 100–300 Passes to Diff 0%:** Run Playwright screenshots + Pillow pixel diffs (`visual_diff.py`, §4.5), append each result row to `<elementor-fix-folder>/elementor-comparison.csv` (15 columns, §1A.4), keep the latest `base.png` / `elementor-before.png` / `elementor-after.png` triple in `<elementor-fix-folder>/<page-slug>/<screen>/`, prune stale temporary `iteration-*` PNGs, and regenerate `comparison-viewer.html` after every iteration. Verify `status == "publish"` after every edit. 0.5% is a non-terminal intermediate milestone only; the final bar is 0%.
 5. **Single-Page vs. `loop all`, Conversation Stack & Memory Retrospective:** Report completion after the target page unless `loop all` is explicitly requested (for example "yes please loop"). Persist stacked turn logs under `conversations/` with sequential descriptive names and maintain `conversations/README.md` (§1A.15), emit 5-minute emoji updates as in-run output only (§1A.7), log any deferred choices in `.ai-memory/ambiguity/new/`, record solved root causes in `.ai-memory/rca/resolved/`, and commit + push cleanly.
 
-- **Companion Python Reference (gist-only):** The guide's companion Python modules live ONLY in the companion gist (https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md); the repo directory does not exist and MUST NOT be created. Only `css_saver.py`, `visual_diff.py`, and `finetune_loop.py` share names with the §4 scripts in this prompt, and their contents differ — the §4 scripts in this prompt are canonical for runs driven from this prompt.
+- **Companion Python Reference (gist-only):** The guide's companion Python modules live ONLY in the companion gist (https://gist.githubusercontent.com/karim-california/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md); the repo directory does not exist and MUST NOT be created. Only `css_saver.py`, `visual_diff.py`, and `finetune_loop.py` share names with the §4 scripts in this prompt, and their contents differ — the §4 scripts in this prompt are canonical for runs driven from this prompt.
 - **NOT adopted in v1.2.0:** The guide's enterprise pipeline standard (`ITransformStep`, `@register_transform`, `pipeline.json`, `EnumStrBase`, `Result[T]`/`AppError`, `ScopedCssBuilder`, `elementor_schema.py`) is dropped for v1.2.0 — adopting it would rewrite §4. The multi-site profile registry (`SiteProfiles`) is deferred for v1.2.0.
 
 ---

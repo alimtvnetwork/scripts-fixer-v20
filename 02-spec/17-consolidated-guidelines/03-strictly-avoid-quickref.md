@@ -42,7 +42,7 @@ Sequence numbers are stable — never renumber, only append.
 |---------|------|--------|
 | Create `.ai-memory/learned/` | Use `.ai-memory/learned/` (no trailing `s`) | `04-spec-authoring.md` §`.ai-memory/` |
 | Create per-task folders under `.ai-memory/` (`completed-tasks/`, `pending-tasks/`, free-form `suggestions/`) | One file per kind: `29-plan.md`, `suggestions.md`, with `## Completed` / `## Implemented` sections | `.ai-memory/learned/avoid/01-avoid-per-task-folders.md` |
-| Reference `coding-guidelines-v24` / any `v1` namespace | Use `alimtvnetwork/coding-guidelines-v24` | `mem://constraints/avoid-app-sync` |
+| Reference `coding-guidelines-v24` / any `v1` namespace | Use `karim-california/coding-guidelines-v24` | `mem://constraints/avoid-app-sync` |
 | Touch `.release/` | Externally managed | repo policy |
 | Sync `01-app`, `02-app-issues`, `03-general`, `03-tasks`, `12-consolidated-guidelines` from sibling repos | Maintain locally | `mem://constraints/avoid-app-sync` |
 | Hand-edit `version.json` auto fields | Run `node scripts/sync-version.mjs` | `04-spec-authoring.md` §X.3 |

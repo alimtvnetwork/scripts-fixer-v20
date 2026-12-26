@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 71-install-git-compact -- git-compact CLI (curl one-liner from alimtvnetwork/git-compact)
+# 71-install-git-compact -- git-compact CLI (curl one-liner from karim-california/git-compact)
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -26,7 +26,7 @@ Commands:
   uninstall   Remove the binary and its install marker
 
 Flags:
-  --tag <ref> Pin a git ref (branch / tag / commit) on alimtvnetwork/git-compact.
+  --tag <ref> Pin a git ref (branch / tag / commit) on karim-california/git-compact.
               Numeric values like 1.2.0 are normalised to v1.2.0. Default: main.
   --help      Show this help text and exit.
 
@@ -38,7 +38,7 @@ Examples:
   ./run.sh install --tag v1.2.0
   ./run.sh check
   ./run.sh uninstall
-  curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/karim-california/git-compact/main/install.sh | sh
 EOF
 }
 
@@ -71,7 +71,7 @@ esac
 
 URL_TEMPLATE="$CONFIG_URL_TEMPLATE"
 if [ -z "$URL_TEMPLATE" ]; then
-  URL_TEMPLATE="https://raw.githubusercontent.com/alimtvnetwork/git-compact/{tag}/install.sh"
+  URL_TEMPLATE="https://raw.githubusercontent.com/karim-california/git-compact/{tag}/install.sh"
 fi
 
 INSTALL_URL="${URL_TEMPLATE//\{tag\}/$EFFECTIVE_TAG}"

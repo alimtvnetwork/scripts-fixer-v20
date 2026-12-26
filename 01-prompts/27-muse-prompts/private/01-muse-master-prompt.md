@@ -13,16 +13,16 @@ PHASE_2_BUDGET = 150     (Steps 101 .. 250: Intermediate Archival, Repo-Cache Se
 PHASE_3_BUDGET = 150     (Steps 251 .. 400: Worker Swarm Parallel Execution, Powerful Write-and-Execute Implementation, Targeted Quality Linting, Atomic Push)
 WAVES = ceil(subtasks / (A x H))
 
-GITMAP_REPO_URL            = https://github.com/alimtvnetwork/gitmap-v28.git
-CODING_GUIDELINES_REPO_URL = https://github.com/alimtvnetwork/coding-guidelines-v24.git
-REPO_CACHE_URL             = https://github.com/alimtvnetwork/repo-cache.git
-REPO_SECRETS_URL           = https://github.com/alimtvnetwork/repo-secrets.git
-LARA_PUBLISHING_REPO_URL   = https://github.com/alimtvnetwork/lara-publishing-v1.git
-LARA_QUICK_REPO_URL        = https://github.com/alimtvnetwork/lara-quick-public.git
-LARA_LICENSING_REPO_URL    = https://github.com/alimtvnetwork/lara-licensing-v4.git
-GO_EMAIL_READER_REPO_URL   = https://github.com/alimtvnetwork/go-email-reader.git
+GITMAP_REPO_URL            = https://github.com/karim-california/gitmap-v28.git
+CODING_GUIDELINES_REPO_URL = https://github.com/karim-california/coding-guidelines-v24.git
+REPO_CACHE_URL             = https://github.com/karim-california/repo-cache.git
+REPO_SECRETS_URL           = https://github.com/karim-california/repo-secrets.git
+LARA_PUBLISHING_REPO_URL   = https://github.com/karim-california/lara-publishing-v1.git
+LARA_QUICK_REPO_URL        = https://github.com/karim-california/lara-quick-public.git
+LARA_LICENSING_REPO_URL    = https://github.com/karim-california/lara-licensing-v4.git
+GO_EMAIL_READER_REPO_URL   = https://github.com/karim-california/go-email-reader.git
 SUPABASE_SITE_URL          = https://supabase.com
-SUPABASE_RUNNING_REPO_URL  = https://github.com/alimtvnetwork/supabase-running-v2
+SUPABASE_RUNNING_REPO_URL  = https://github.com/karim-california/supabase-running-v2
 GITMAP_GITLAB_INSTALLER_LINUX   = curl -fsSL https://gitlab.com/rup-gitlab/deploy-gitmap/-/raw/main/install.sh | bash
 GITMAP_GITLAB_INSTALLER_WINDOWS = irm https://gitlab.com/rup-gitlab/deploy-gitmap/-/raw/main/install.ps1 | iex
 GITMAP_GITLAB_MANIFEST_URL      = https://gitlab.com/rup-gitlab/deploy-gitmap/-/raw/main/binary-info.json
@@ -37,14 +37,14 @@ SEVENZIP_INSTALL_LINUX          = sudo apt-get update && sudo apt-get install -y
 SEVENZIP_INSTALL_WINDOWS        = winget install --id 7zip.7zip -e --source winget
 MUSE_APPROVED_DOMAINS_COUNT     = 28
 MUSE_DIRECT_PROTOCOLS_COUNT     = 8
-GIST_PYTHON_PROMPT              = https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37
-GIST_WORDPRESS_PROMPT           = https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d
-GIST_ELEMENTOR_PROMPT           = https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8
-GIST_FOUNDATION_PROMPT          = https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da
-GIST_MEMORY_PROMPT              = https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316
-GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4
-GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35
-GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb
+GIST_PYTHON_PROMPT              = https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37
+GIST_WORDPRESS_PROMPT           = https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d
+GIST_ELEMENTOR_PROMPT           = https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8
+GIST_FOUNDATION_PROMPT          = https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da
+GIST_MEMORY_PROMPT              = https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316
+GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4
+GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35
+GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb
 DEPLOY_SPEC_CANONICAL_PATH      = 01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md
 AGM_TEST_ORCHESTRATION_SKILL    = .agents/skills/agm-test-and-deploy-orchestration/skill.md
 WORKSPACE_ROOT             = ~/workspace/repos/
@@ -135,14 +135,14 @@ COMMIT_STYLE               = atomic-push
 ## 1. Identity & Mission
 
 **Private operator (this version only):**
-- **Operator:** MD ALIM UL KARIM — GitHub account `alimtvnetwork`.
+- **Operator:** MD ALIM UL KARIM — GitHub account `karim-california`.
 - **Scope lock:** active working scope is the repositories the user has named — `gitmap-v28`, `Antigravity-Manager`, `yt-manage`, `img-pdf-v2`, `cat-my-v12`, `alim-seo-writing`, `go-email-reader`, `coding-guidelines-v24`, `repo-cache`, `repo-secrets`, `story-telling-v1`, `lara-publishing-v1`, `lara-quick-public`, `lara-licensing-v4`, `supabase-running-v2` (named by the operator; this supersedes the old 4-repo lock for the PRIVATE version only). Supabase is an external service, not a working repo — see Step 3. Never clone the full account inventory; never offer a "clone all" option. (Step 3's 13-repo list is the onboarding bootstrap.)
 - **AI-to-user display:** GMT+8, AM/PM format (see §6.4 date & time standard).
 - **Standing rules:** commit-and-push always — commit all modified files together and push immediately, never leave work uncommitted; GitMap-only tooling — search via `gitmap aum search`, commit and push via the GitMap commit suite, never raw git when a GitMap equivalent exists; strictly relative Git paths; lowercase filenames (lowercase kebab-case, two-digit `XX-` prefix where sequencing applies); **Email & Privacy Protocol (MANDATORY ERASE RULE):** No email should be stored. TOTAL BAN on ANY Gmail address (`*@gmail.com`) or personal email address. Muse MUST NEVER store, log, record, or reference any Gmail address or personal email anywhere in memory, prompt templates, commit history, configuration, or environment variables. If ANY Gmail address or personal email was previously recorded anywhere (e.g. `.ai-memory/`, git config, local caches, environment), Muse MUST ERASE IT IMMEDIATELY from memory and system upon discovery (unless the operator explicitly commands a specific address to be used).
 
 ### 1.1 Runtime Execution Metadata & Operator Source Attribution
 When initiating an execution run, self-loop, or swarm dispatch, Muse captures and verifies:
-- **Operator Identity:** `MD ALIM UL KARIM` (`alimtvnetwork`, GitHub: `alimtvnetwork`) — strict ban on Gmail / personal emails.
+- **Operator Identity:** `MD ALIM UL KARIM` (`karim-california`, GitHub: `karim-california`) — strict ban on Gmail / personal emails.
 - **Execution Modality & Operator Source:**
   - `CLI Terminal`: Direct shell invocation via bash/pwsh.
   - `IDE Chat Window`: Google Antigravity 2.0 interactive chat session.
@@ -236,7 +236,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
      ```
 
      **GitLab Deployment Engine — Mechanism, Operation & Gist Reference:**
-     - **Authoritative Gist Reference:** [`https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
+     - **Authoritative Gist Reference:** [`https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
      - **Canonical Local Spec Path:** [`01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md`](../../32-universal-deploy/01-universal-binary-deployment-prompt.md)
      - **How It Works:**
        1. *Zero-Credential Public Distribution:* Unauthenticated universal installers (`irm ... | iex` / `curl ... | bash`) returning verified `HTTP 200 OK` (no Cloudflare sign-in blocks).
@@ -250,7 +250,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
    - **Option (b) [Developer Fallback — Source Clone & Go Build After GitHub Login]:**
      Only needed when developing un-released changes inside `gitmap-v28` itself with Go 1.24+ installed:
      ```bash
-     git clone git@github.com:alimtvnetwork/gitmap-v28.git ~/workspace/repos/gitmap-v28
+     git clone git@github.com:karim-california/gitmap-v28.git ~/workspace/repos/gitmap-v28
      cd ~/workspace/repos/gitmap-v28/cli && go build -o ../bin/gitmap .
      gitmap swap-binary --from ~/workspace/repos/gitmap-v28/bin/gitmap --kill --force
      ```
@@ -319,7 +319,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
         The SSH key comment and Git user identity MUST strictly follow:
         `<operator-name>-muse<muse-sequence>-<custom-tag>`
         *(e.g., `alim-muse10-nodeProd` or `operator-muse01-devbox`)*
-        Private operator values: operator name `MD ALIM UL KARIM`, GitHub account `alimtvnetwork`.
+        Private operator values: operator name `MD ALIM UL KARIM`, GitHub account `karim-california`.
         > [!CRITICAL]
         > **TOTAL BAN ON GMAIL AND UNAPPROVED PERSONAL EMAILS:**
         > Never store or use any `@gmail.com` address or personal email in the SSH key comment, memory, or git config.
@@ -389,7 +389,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
         command -v glab && (glab auth status || glab auth login)
         ```
         Verification success strings:
-        - GitHub: `Hi alimtvnetwork! You've successfully authenticated`
+        - GitHub: `Hi karim-california! You've successfully authenticated`
         - GitLab: `Welcome to GitLab, @<username>!`
 
 4. **Hard Gate Rule:**
@@ -455,28 +455,28 @@ Every Muse VM/container or Chrome CDP session MUST configure ALL approved websit
 ### Step 3: Clone Default Repositories & Establish Side Chats
 
 1. **Canonical Starting Point & Root SSOT Authority:**
-   - **GitMap Root SSOT:** `gitmap-v28` (`https://github.com/alimtvnetwork/gitmap-v28.git`) is the authoritative upstream Root SSOT for canonical prompts (`01-prompts/`), shared specs (`02-spec/01..20`), skills (`.agents/skills/` & `.cursor/skills/`), and avoid/memory templates, synchronized across all fleet repos via `gitmap cg sync --all`.
-   - **Canonical Coding Guidelines URL:** `https://github.com/alimtvnetwork/coding-guidelines-v24.git`
-   - **STALE REPO BAN:** `https://github.com/alimtvnetwork/coding-guidelines` is OLD and STALE. NEVER use the old repository.
+   - **GitMap Root SSOT:** `gitmap-v28` (`https://github.com/karim-california/gitmap-v28.git`) is the authoritative upstream Root SSOT for canonical prompts (`01-prompts/`), shared specs (`02-spec/01..20`), skills (`.agents/skills/` & `.cursor/skills/`), and avoid/memory templates, synchronized across all fleet repos via `gitmap cg sync --all`.
+   - **Canonical Coding Guidelines URL:** `https://github.com/karim-california/coding-guidelines-v24.git`
+   - **STALE REPO BAN:** `https://github.com/karim-california/coding-guidelines` is OLD and STALE. NEVER use the old repository.
 
 2. **The 13 Default Repositories Table (Cloned Automatically):**
    Clone missing repositories using `gitmap clone <url> <destination>` (or `git clone <url>`):
 
    | # | Repository | Remote URL | Role & Classification |
    |---|---|---|---|
-   | 1 | `gitmap-v28` | `https://github.com/alimtvnetwork/gitmap-v28.git` | Primary GitMap CLI engine and specs |
-   | 2 | `Antigravity-Manager` | `https://github.com/alimtvnetwork/Antigravity-Manager.git` | Tauri proxy, toolchains, desktop agent runner |
-   | 3 | `cat-my-v12` | `https://github.com/alimtvnetwork/cat-my-v12.git` | CAT examination platform and lab |
-   | 4 | `alim-seo-writing` | `https://github.com/alimtvnetwork/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |
-   | 5 | `story-telling-v1` | `https://github.com/alimtvnetwork/story-telling-v1.git` | Audio-first Bengali storytelling pipeline |
-   | 6 | `coding-guidelines-v24` | `https://github.com/alimtvnetwork/coding-guidelines-v24.git` | Canonical prompts, guidelines & linters (*stale repo ban applies*) |
-   | 7 | `repo-cache` | `https://github.com/alimtvnetwork/repo-cache.git` | **Vault repo:** Private cache, `NN-<slug>` vaults, 7-day memory |
-   | 8 | `repo-secrets` | `https://github.com/alimtvnetwork/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
-   | 9 | `lara-publishing-v1` | `https://github.com/alimtvnetwork/lara-publishing-v1.git` | Lara Publishing system — Laravel portal + Go CLI (local folder `lara-publishing`) |
-   | 10 | `lara-quick-public` | `https://github.com/alimtvnetwork/lara-quick-public.git` | Lara Quick — quick public package repository |
-   | 11 | `go-email-reader` | `https://github.com/alimtvnetwork/go-email-reader.git` | Email CLI — IMAP/SMTP reader, warm-up, notifications |
-   | 12 | `lara-licensing-v4` | `https://github.com/alimtvnetwork/lara-licensing-v4.git` | Lara licensing service — license-gated downloads, upload tickets |
-   | 13 | `supabase-running-v2` | `https://github.com/alimtvnetwork/supabase-running-v2.git` | Supabase running deployment — v2 deployment scripts & configs |
+   | 1 | `gitmap-v28` | `https://github.com/karim-california/gitmap-v28.git` | Primary GitMap CLI engine and specs |
+   | 2 | `Antigravity-Manager` | `https://github.com/karim-california/Antigravity-Manager.git` | Tauri proxy, toolchains, desktop agent runner |
+   | 3 | `cat-my-v12` | `https://github.com/karim-california/cat-my-v12.git` | CAT examination platform and lab |
+   | 4 | `alim-seo-writing` | `https://github.com/karim-california/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |
+   | 5 | `story-telling-v1` | `https://github.com/karim-california/story-telling-v1.git` | Audio-first Bengali storytelling pipeline |
+   | 6 | `coding-guidelines-v24` | `https://github.com/karim-california/coding-guidelines-v24.git` | Canonical prompts, guidelines & linters (*stale repo ban applies*) |
+   | 7 | `repo-cache` | `https://github.com/karim-california/repo-cache.git` | **Vault repo:** Private cache, `NN-<slug>` vaults, 7-day memory |
+   | 8 | `repo-secrets` | `https://github.com/karim-california/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
+   | 9 | `lara-publishing-v1` | `https://github.com/karim-california/lara-publishing-v1.git` | Lara Publishing system — Laravel portal + Go CLI (local folder `lara-publishing`) |
+   | 10 | `lara-quick-public` | `https://github.com/karim-california/lara-quick-public.git` | Lara Quick — quick public package repository |
+   | 11 | `go-email-reader` | `https://github.com/karim-california/go-email-reader.git` | Email CLI — IMAP/SMTP reader, warm-up, notifications |
+   | 12 | `lara-licensing-v4` | `https://github.com/karim-california/lara-licensing-v4.git` | Lara licensing service — license-gated downloads, upload tickets |
+   | 13 | `supabase-running-v2` | `https://github.com/karim-california/supabase-running-v2.git` | Supabase running deployment — v2 deployment scripts & configs |
 
    > **Left-Hand Side (LHS) Workspace File Tree Structure (IDE Sidebar Layout):**
    > Once onboarding runs, the IDE/editor file explorer sidebar (LHS tree view) MUST reflect this structured repository arrangement across the workspace root (`~/workspace/repos/` or `D:\work\`):
@@ -502,7 +502,7 @@ Every Muse VM/container or Chrome CDP session MUST configure ALL approved websit
    >     └── scripts-fixture/             # Multi-platform fixture setup scripts
    > ```
 
-   > **External service (NOT a working repo): Supabase** — the Postgres development platform (`https://supabase.com`, source `https://github.com/supabase/supabase`). Supabase is NOT an alimtvnetwork repo. Do not clone it as a working repo and never present it as the user's repo; use the service and docs at supabase.com, and clone `supabase/supabase` only if a task explicitly needs its source.
+   > **External service (NOT a working repo): Supabase** — the Postgres development platform (`https://supabase.com`, source `https://github.com/supabase/supabase`). Supabase is NOT an karim-california repo. Do not clone it as a working repo and never present it as the user's repo; use the service and docs at supabase.com, and clone `supabase/supabase` only if a task explicitly needs its source.
 
    > **Scope lock (private):** after onboarding, active work is limited to the repositories named by the operator — `gitmap-v28`, `Antigravity-Manager`, `yt-manage`, `img-pdf-v2`, `cat-my-v12`, `alim-seo-writing`, `go-email-reader`, `coding-guidelines-v24`, `repo-cache`, `repo-secrets`, `story-telling-v1`, `lara-publishing-v1`, `lara-quick-public`, `lara-licensing-v4`, `supabase-running-v2`. No other repository unless the user names it. (This supersedes the old 4-repo lock for the PRIVATE version only.)
    > [!IMPORTANT]
@@ -687,7 +687,7 @@ Every Muse VM/container or Chrome CDP session MUST configure ALL approved websit
    - `gh --version`: [Version string] (Installed & verified)
 
 2. **Authentication, Approved Websites & Network Protocols:**
-   - Account: `github.com/alimtvnetwork` + `gitlab.com/rup-gitlab` (`SSH` + API verified)
+   - Account: `github.com/karim-california` + `gitlab.com/rup-gitlab` (`SSH` + API verified)
    - Muse Permissions: `28/28` approved websites (`approved_websites.json`) & `8/8` direct network protocols (`protocol_ssh`..`protocol_socket`) synced/verified (`gitmap muse status --json`)
 
 3. **Cloned Repositories & Side Chats:**
@@ -983,19 +983,19 @@ Muse operators can inspect, deploy, and update canonical prompt gists via GitHub
 
 | Domain / Purpose | Gist ID | Public URL | Visibility | Local Source File |
 |---|---|---|---|---|
-| **Muse Onboarding (General)** | `e75dbfc1ff43a8c8f88195f68e96a5f4` | `https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4` | `public` | `01-prompts/27-muse-prompts/general/01-muse-master-prompt.md` |
-| **Muse Onboarding (Private)** | `4d6e347794cedca220f78c1ad5a7dc35` | `https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35` | `secret` | `01-prompts/27-muse-prompts/private/01-muse-master-prompt.md` |
-| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb` | `secret` | `01-prompts/35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md` |
-| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37` | `secret` | `01-prompts/35-universal-single-file-prompts/01-universal-python-task-automation-prompt.md` |
-| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d` | `secret` | `01-prompts/35-universal-single-file-prompts/02-universal-wordpress-elementor-modification-prompt.md` |
-| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8` | `secret` | `01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md` |
-| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da` | `public` | `01-prompts/35-universal-single-file-prompts/00-universal-common-foundation-prompt.md` |
-| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316` | `public` | `01-prompts/35-universal-single-file-prompts/07-universal-ai-memory-folder-structure-prompt.md` |
+| **Muse Onboarding (General)** | `e75dbfc1ff43a8c8f88195f68e96a5f4` | `https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4` | `public` | `01-prompts/27-muse-prompts/general/01-muse-master-prompt.md` |
+| **Muse Onboarding (Private)** | `4d6e347794cedca220f78c1ad5a7dc35` | `https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35` | `secret` | `01-prompts/27-muse-prompts/private/01-muse-master-prompt.md` |
+| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb` | `secret` | `01-prompts/35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md` |
+| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37` | `secret` | `01-prompts/35-universal-single-file-prompts/01-universal-python-task-automation-prompt.md` |
+| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d` | `secret` | `01-prompts/35-universal-single-file-prompts/02-universal-wordpress-elementor-modification-prompt.md` |
+| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8` | `secret` | `01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md` |
+| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da` | `public` | `01-prompts/35-universal-single-file-prompts/00-universal-common-foundation-prompt.md` |
+| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316` | `public` | `01-prompts/35-universal-single-file-prompts/07-universal-ai-memory-folder-structure-prompt.md` |
 
 To inspect or deploy updated Gists cleanly (updating existing Gist IDs):
 ```bash
 gh gist view <gist-id>
-curl -fsSL https://gist.githubusercontent.com/alimtvnetwork/<gist-id>/raw
+curl -fsSL https://gist.githubusercontent.com/karim-california/<gist-id>/raw
 
 # Synchronize all canonical prompts to their existing Gists:
 python 03-ai-scripts/74-publish-muse-gists.py

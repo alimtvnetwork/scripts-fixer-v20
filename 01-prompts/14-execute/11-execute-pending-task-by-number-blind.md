@@ -3,7 +3,7 @@
 ```text
 Instruction Version: 1.2.0
 Date: 2026-11-25 (v1.2.0: review lifecycle — done means "Done — In Review")
-Repo: gitmap-v28 (GitHub alimtvnetwork/gitmap-v28, branch main)
+Repo: gitmap-v28 (GitHub karim-california/gitmap-v28, branch main)
 Task list snapshot: 2026-11-25 16:50 SGT, HEAD 9a7df6e5a, 36 plans in .ai-memory/plans/pending/
 ```
 

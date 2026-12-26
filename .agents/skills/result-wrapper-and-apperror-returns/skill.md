@@ -62,8 +62,8 @@ All fallible operations MUST return a single strongly-typed monadic container fr
 package store
 
 import (
-	"github.com/alimtvnetwork/gitmap-v28/cli/model"
-	"github.com/alimtvnetwork/gitmap-v28/cli/result"
+	"github.com/karim-california/gitmap-v28/cli/model"
+	"github.com/karim-california/gitmap-v28/cli/result"
 )
 
 type (
@@ -144,8 +144,8 @@ for _, rec := range res.Value { // ❌ Banned: raw Value access
 package store
 
 import (
-	"github.com/alimtvnetwork/gitmap-v28/cli/model"
-	"github.com/alimtvnetwork/gitmap-v28/cli/result"
+	"github.com/karim-california/gitmap-v28/cli/model"
+	"github.com/karim-california/gitmap-v28/cli/result"
 )
 
 type (
@@ -205,8 +205,8 @@ if res.IsSuccess() {
 package store
 
 import (
-	"github.com/alimtvnetwork/gitmap-v28/cli/model"
-	"github.com/alimtvnetwork/gitmap-v28/cli/result"
+	"github.com/karim-california/gitmap-v28/cli/model"
+	"github.com/karim-california/gitmap-v28/cli/result"
 )
 
 type (

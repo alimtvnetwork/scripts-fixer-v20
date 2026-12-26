@@ -28,7 +28,7 @@ Fresh Muse AI Session
 
 ### 2. Which Variant to Choose
 
-- **Private Variant (`private/`):** For MD ALIM UL KARIM (`alimtvnetwork`). Pre-filled with identity, named repository scope, GMT+8 display timezone, `go-email-reader` setup, Literally / Letterly title convention, and standing rules.
+- **Private Variant (`private/`):** For MD ALIM UL KARIM (`karim-california`). Pre-filled with identity, named repository scope, GMT+8 display timezone, `go-email-reader` setup, Literally / Letterly title convention, and standing rules.
 - **General Variant (`general/`):** For any other operator. All personal details are replaced with bracketed placeholders (`<your-github-org>`, `[your-guidelines-repo]`, `[your-primary-cli-repo]`) to fill in before first use.
 
 ---
@@ -107,11 +107,11 @@ The `private/` and `general/` variants are the same prompt with personal details
 
 ### Section-by-section differences — `01-muse-master-prompt.md` (15 items)
 
-1. **Title header + opening block** — variant label `(PRIVATE)` vs `(GENERAL)`; operator-specific URLs (`alimtvnetwork`) vs placeholders (`<your-github-org>` / `[your-primary-cli-repo]`).
+1. **Title header + opening block** — variant label `(PRIVATE)` vs `(GENERAL)`; operator-specific URLs (`karim-california`) vs placeholders (`<your-github-org>` / `[your-primary-cli-repo]`).
 2. **Actionable Agent Checklist** (6 lines) — Step 3 side-chat counts & custom-skill repo path (`gitmap-v28` vs `[your-primary-cli-repo]`).
-3. **§1 Identity & Mission** (10 lines) — operator: MD ALIM UL KARIM (`alimtvnetwork`, GMT+8) vs `[your name]`, `[your email]`, `[your-github-username]`.
+3. **§1 Identity & Mission** (10 lines) — operator: MD ALIM UL KARIM (`karim-california`, GMT+8) vs `[your name]`, `[your email]`, `[your-github-username]`.
 4. **§1.1 Runtime Execution Metadata & Operator Source Attribution** (2 lines) — operator identity line.
-5. **Step 1: GitLab Script Runner FIRST, AGM & 7-Zip** (3 lines) — source-build fallback clone URL (`alimtvnetwork/gitmap-v28` vs `<your-github-org>/[your-primary-cli-repo]`).
+5. **Step 1: GitLab Script Runner FIRST, AGM & 7-Zip** (3 lines) — source-build fallback clone URL (`karim-california/gitmap-v28` vs `<your-github-org>/[your-primary-cli-repo]`).
 6. **Step 2: Login Before Cloning & Hard Gate Protocol** (8 lines) — operator name / GitHub account and node-name examples.
 7. **Step 3: Clone Default Repositories & Establish Side Chats** (90 lines, the largest difference) — repo table (13 named repos + Supabase external-service note vs placeholder names), canonical guidelines URL, STALE REPO BAN target, repo counts, side-chat seeding.
 8. **Step 5: Read Master Prompt, Custom Skills & Ingest Operating Contract** (2 lines) — custom-skill paths (`gitmap-v28` vs `[your-primary-cli-repo]`).
@@ -123,7 +123,7 @@ The `private/` and `general/` variants are the same prompt with personal details
 14. **Phase 8 — Muse Memory IO** (2 lines) — standing SMTP pre-approval tool: `go-email-reader` (private) vs `[your email CLI/tool]` (general).
 15. **Phase 9 — Master Verification Checklist** (6 lines) — V-05 canonical repo URL, V-10 email tool name.
 
-*(Note: Both Step 2.5 Muse Approved Websites/Direct Protocols and §7.8 Gist Catalog now share authoritative `alimtvnetwork` Gist links & `approved_websites.json` / `buttons.json` defaults identically across `private/` and `general/`.)*
+*(Note: Both Step 2.5 Muse Approved Websites/Direct Protocols and §7.8 Gist Catalog now share authoritative `karim-california` Gist links & `approved_websites.json` / `buttons.json` defaults identically across `private/` and `general/`.)*
 
 ### Section-by-section differences — `02-muse-execute-task.md` (2 items)
 
@@ -163,7 +163,7 @@ GitMap installs FIRST via the public zero-credential GitLab deployment script ru
 - **Developer Source Build Fallback:**
   1. Establish GitHub authentication (`gh auth login` / SSH key).
   2. Ensure Golang is installed on the host machine (`go version`, Go 1.24+).
-  3. Clone `gitmap-v28` (`git clone git@github.com:alimtvnetwork/gitmap-v28.git ~/workspace/repos/gitmap-v28`).
+  3. Clone `gitmap-v28` (`git clone git@github.com:karim-california/gitmap-v28.git ~/workspace/repos/gitmap-v28`).
   4. Build from source (`cd cli && go build -o ../bin/gitmap .`) and swap cleanly:
      ```bash
      gitmap swap-binary --from bin/gitmap --kill --force
@@ -174,14 +174,14 @@ Muse leverages `repo-cache/01-os-optimization/scripts/` and `repo-cache/17-muse-
 
 ### 5. Universal Public Prompt & Muse Onboarding Gists
 Authoritative GitHub Gists (updated in-place via `03-ai-scripts/74-publish-muse-gists.py` and `03-ai-scripts/72-update-gist-prompts.py`):
-- **Muse Onboarding (General, public):** [`e75dbfc1ff43a8c8f88195f68e96a5f4`](https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4)
-- **Muse Onboarding (Private, secret):** [`4d6e347794cedca220f78c1ad5a7dc35`](https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35)
-- **Universal Binary Deployment (secret):** [`029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
-- **Python Universal Prompt:** [`fd0953a5f2bfbbc91ae6e3666c5f7c37`](https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37)
-- **WordPress Universal Prompt:** [`11900295ef222d921bd646923fbcff3d`](https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d)
-- **Elementor Universal Prompt:** [`9ee32e9568d0afc4ee4c49c86bedb9e8`](https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8)
-- **Common Foundation Prompt:** [`9fe8c6fb25ab0e409a22e9c2624915da`](https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da)
-- **AI Memory Digest Prompt:** [`faa0881913e4029b36951828418f5316`](https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316)
+- **Muse Onboarding (General, public):** [`e75dbfc1ff43a8c8f88195f68e96a5f4`](https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4)
+- **Muse Onboarding (Private, secret):** [`4d6e347794cedca220f78c1ad5a7dc35`](https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35)
+- **Universal Binary Deployment (secret):** [`029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
+- **Python Universal Prompt:** [`fd0953a5f2bfbbc91ae6e3666c5f7c37`](https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37)
+- **WordPress Universal Prompt:** [`11900295ef222d921bd646923fbcff3d`](https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d)
+- **Elementor Universal Prompt:** [`9ee32e9568d0afc4ee4c49c86bedb9e8`](https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8)
+- **Common Foundation Prompt:** [`9fe8c6fb25ab0e409a22e9c2624915da`](https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da)
+- **AI Memory Digest Prompt:** [`faa0881913e4029b36951828418f5316`](https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316)
 
 ### 6. Muse Codebase Learning Invariant
 Muse must learn GitMap commands, LLM training workflows, and skills directly from the cloned codebase paths:

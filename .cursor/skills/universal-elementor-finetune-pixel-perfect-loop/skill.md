@@ -44,5 +44,5 @@ This skill provides authoritative architectural guidance, code navigation, and e
 
 ## Canonical Documentation & Reference Prompt
 - **Scope:** First-Party / Client Websites (**Our Base Reference & Elementor Target Websites**)
-- **Single Canonical Execution Prompt & Main Gist:** [elementor-modify-pixel-perfect-loop.md](../../../01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md) ([Raw Gist](https://gist.githubusercontent.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md))
-- **Companion Python Scripts Directory:** [elementor-loop-scripts](../../../01-prompts/35-universal-single-file-prompts/elementor-loop-scripts) ([Companion Code Gist](https://gist.githubusercontent.com/alimtvnetwork/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md))
+- **Single Canonical Execution Prompt & Main Gist:** [elementor-modify-pixel-perfect-loop.md](../../../01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md) ([Raw Gist](https://gist.githubusercontent.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md))
+- **Companion Python Scripts Directory:** [elementor-loop-scripts](../../../01-prompts/35-universal-single-file-prompts/elementor-loop-scripts) ([Companion Code Gist](https://gist.githubusercontent.com/karim-california/6a055a4516da1232a2b1ba1e92845cb9/raw/elementor-loop-python-scripts.md))

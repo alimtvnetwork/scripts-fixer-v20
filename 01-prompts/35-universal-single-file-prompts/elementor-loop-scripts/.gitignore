@@ -1,0 +1,8 @@
+screenshots/
+checks/**/iteration-*/
+data/
+.env
+*.pem
+*.key
+__pycache__/
+*.pyc

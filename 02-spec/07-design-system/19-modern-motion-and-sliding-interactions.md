@@ -192,3 +192,9 @@ When the user specifies `prefers-reduced-motion: reduce`:
 - [ ] `/learn` Verify all entrance animations fire once in reading order and do not replay when scrolling upward.
 - [ ] `/goal` Verify `prefers-reduced-motion: reduce` completely removes transforms and renders complete static UI.
 - [ ] `/learn` Verify 60fps frame rate without layout thrashing on throttled devices.
+
+---
+
+## 8. Awansoft Slider
+
+Leave sections 1 through 7. The measured Awansoft rotator and logo rail are [58-fact-panel-call-pair-and-slider.md](./58-fact-panel-call-pair-and-slider.md). That slider advances every `7000ms`, pauses on hover, and does not translate its arrows. Its logo rail runs `38s` and pauses on hover. Section 7 still applies to other carousels.

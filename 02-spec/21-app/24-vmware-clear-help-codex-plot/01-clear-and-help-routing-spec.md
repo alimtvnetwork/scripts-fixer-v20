@@ -253,7 +253,7 @@ In `scripts-linux/run.sh`:
            exit $?
        fi
        printf "\n\033[33m  [ NOTE ] GitMap CLI is not installed.\033[0m\n"
-       printf "  Install via: curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh\n"
+       printf "  Install via: curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh\n"
        printf "  Or run:      ./run.sh install gitmap\n\n"
        exit 1
        ;;

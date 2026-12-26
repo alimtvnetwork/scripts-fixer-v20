@@ -2,7 +2,7 @@
 
 > [!IMPORTANT]
 > **Category:** `32-universal-deploy`
-> **Official GitHub Gist:** [https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
+> **Official GitHub Gist:** [https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
 > **Architecture:** Dynamic Identity Discovery, 7z LZMA2 Multi-Volume Chunking, Cryptographic SHA-256 Hashing, Public Distribution Folder Anchoring, and Universal One-Liner Installers
 > **Scope:** Cross-platform software distribution for ANY repository (GitMap, Antigravity Manager, CLI tools, desktop apps, microservices)
 
@@ -31,7 +31,7 @@ Rather than relying on fragile manual repository settings or missing CLI flags:
 | :--- | :---: | :--- | :--- |
 | **Universal Binary Deployment Prompt** | Prompt | [`01-universal-binary-deployment-prompt.md`](01-universal-binary-deployment-prompt.md) | Master autonomous execution prompt (v4.0.0) parameterized with variable repo `<REPO_NAME>` and explicit public visibility |
 | **Single-File Standalone Edition** | Prompt | [`../35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md`](../35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md) | 100% sovereign single-file edition copy-pasteable anywhere with embedded Python deployment engine |
-| **Official GitHub Gist** | Gist | [alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb) | Published public Gist for easy sharing across teams, repositories, and instances |
+| **Official GitHub Gist** | Gist | [karim-california/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb) | Published public Gist for easy sharing across teams, repositories, and instances |
 | **Workflow Deployment Engine** | Script | `03-ai-scripts/55-deploy-workflow-engine.py` | Advanced automation script for multi-OS slicing, 10 GB rollover check, manifest synthesis, tag creation, and push |
 | **Distribution Python Engine** | Script | `03-ai-scripts/54-deploy-folder-distribution.py` | Automated CLI script to chunk, hash, generate manifests/installers, and push to GitLab |
 | **GitMap Native CLI Command** | Command | `gitmap deploy-folder` / `gitmap deploy-public` | Native GitMap CLI command implementing the universal folder deployment flow |
@@ -65,7 +65,7 @@ gitmap deploy-folder `
 ```
 
 ### Method 3: Using the Canonical Execution Prompt
-Feed [`01-universal-binary-deployment-prompt.md`](01-universal-binary-deployment-prompt.md) (or the [GitHub Gist](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)) directly to any AI agent. The agent will discover the active GitLab CLI login, request confirmation, package the application, verify HTTP 200 reachability, and deliver the live installation one-liners.
+Feed [`01-universal-binary-deployment-prompt.md`](01-universal-binary-deployment-prompt.md) (or the [GitHub Gist](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)) directly to any AI agent. The agent will discover the active GitLab CLI login, request confirmation, package the application, verify HTTP 200 reachability, and deliver the live installation one-liners.
 
 ---
 

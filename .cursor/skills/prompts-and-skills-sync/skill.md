@@ -11,12 +11,12 @@ description: >-
 
 > **Invocation:** `@[prompts-and-skills-sync](directory;.agents/skills/prompts-and-skills-sync)`
 
-> **[/goal](slashCommand:goal)** Propagate canonical prompt templates, 1:1 Antigravity/Cursor skills, shared coding-guideline specs, and `.gitkeep` sample screenshot folders from `gitmap` (`alimtvnetwork/gitmap-v28`) across connected target repositories.
+> **[/goal](slashCommand:goal)** Propagate canonical prompt templates, 1:1 Antigravity/Cursor skills, shared coding-guideline specs, and `.gitkeep` sample screenshot folders from `gitmap` (`karim-california/gitmap-v28`) across connected target repositories.
 > **[/learn](slashCommand:learn)** Execute `gitmap cg sync` or `03-ai-scripts/76-sync-shared-from-gitmap.py` safely while preserving local repo memory, `temp-agents/` swarm databases, and target-owned screenshots.
 
 **Version:** 2.0.0
 **Updated:** 2026-12-01
-**Source of Truth Anchor:** `gitmap` (`alimtvnetwork/gitmap-v28`)
+**Source of Truth Anchor:** `gitmap` (`karim-california/gitmap-v28`)
 **Status:** Active
 **AI Confidence:** High
 **Ambiguity:** None
@@ -41,7 +41,7 @@ Activate this skill when:
 - **`.ai-memory/avoid/` & `.ai-memory/templates/`** -> shared constraints and `<!-- gitmap-local -->` headers (`what-to-read.md`, `strictly-avoid.md`)
 - **`.ai-memory/coding-guidelines.md`, `.cursorrules` & `.ai-memory/folder-structure.md`** -> canonical guideline mirrors (`34-compiled-simple-coding-guidelines.md`) & folder topology mirrors
 - **`03-ai-scripts/`** -> additive-only shared automation scripts (never overwrite repo-modified scripts or `bump*` scripts)
-- **`coding-guideline.json`** -> identity-only manifest (`source: "gitmap"`, `repoUrl: "https://github.com/alimtvnetwork/gitmap-v28"`, zero `syncManifest` bloat)
+- **`coding-guideline.json`** -> identity-only manifest (`source: "gitmap"`, `repoUrl: "https://github.com/karim-california/gitmap-v28"`, zero `syncManifest` bloat)
 - **`.ai-memory/screenshots/.gitkeep` & `assets/screenshots/.gitkeep`** -> sample directory placeholders ONLY (`gitmap`'s `.png`/`.jpg`/`.webp`/`.svg` images are NEVER copied to other repos; target-owned screenshots remain untouched)
 
 ---
@@ -84,7 +84,7 @@ gitmap push
 
 ## 4. Non-Negotiable Safety Checklist
 
-- [ ] **GitMap is Root SSOT (`alimtvnetwork/gitmap-v28`):** Outbound synchronization flows from `gitmap`, never from retired `coding-guidelines-v24` roots.
+- [ ] **GitMap is Root SSOT (`karim-california/gitmap-v28`):** Outbound synchronization flows from `gitmap`, never from retired `coding-guidelines-v24` roots.
 - [ ] **NEVER Sync `02-spec/21-*`..`25-*`:** Private application specs remain 100% isolated per repository.
 - [ ] **NEVER Copy `gitmap` Screenshot Images:** Provision `.ai-memory/screenshots/.gitkeep` and `assets/screenshots/.gitkeep` only when empty; never copy source `.png`/`.jpg` assets or delete target screenshots.
 - [ ] **NEVER Delete `.ai-memory/temp-agents/`:** Active Tier-1/Tier-2 SQLite swarm ledgers must never be removed by sync scripts.

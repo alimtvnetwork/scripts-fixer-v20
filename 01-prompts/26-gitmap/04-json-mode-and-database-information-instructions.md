@@ -4,7 +4,7 @@
 > **Prompt Sequence:** `448`
 > **Slug:** `json-mode-and-database-information-instructions`
 > **Target Command:** `gitmap agy steps [id] [--json|--yaml|-y|--wide|--summary]`
-> **Repository:** `github.com/alimtvnetwork/gitmap-v28`
+> **Repository:** `github.com/karim-california/gitmap-v28`
 
 ---
 

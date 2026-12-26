@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # --------------------------------------------------------------------------
 #  Scripts Fixer -- One-liner bootstrap installer (Unix/macOS)
-#  Usage:  curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.sh | bash
+#  Usage:  curl -fsSL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.sh | bash
 #
 #  Auto-discovery: probes scripts-fixer-vN repos (N = current+1..current+30)
 #  in parallel and redirects to the newest published version.
@@ -12,7 +12,7 @@
 # --------------------------------------------------------------------------
 set -e
 
-OWNER="alimtvnetwork"
+OWNER="karim-california"
 # Repo slug is auto-derived so this file never needs hand-editing on a
 # vN -> v(N+1) bump. Detection order:
 #   1. The URL the user piped into bash (scraped from the parent process

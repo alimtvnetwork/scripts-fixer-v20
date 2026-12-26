@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "sourcePlan": "569",
+  "tokens": {
+    "dark": {
+      "bg": "#080A0F",
+      "subpanel": "#0A0D13",
+      "surface": "#0B0E14",
+      "elevated": "#131722",
+      "border": "rgba(255,255,255,0.08)",
+      "borderHover": "rgba(255,255,255,0.16)",
+      "text": "#F4F6FA",
+      "textMuted": "#A1A8B8",
+      "brand": "#22C55E",
+      "brandHover": "#16A34A",
+      "onBrand": "#052E16",
+      "info": "#38BDF8",
+      "warn": "#F5BF58",
+      "danger": "#F43F5E",
+      "highlight": "#FFDA46",
+      "stripe": "#FACC15"
+    },
+    "light": {
+      "bg": "#F4F8F5",
+      "subpanel": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "elevated": "#F1F5F9",
+      "border": "#E2E8F0",
+      "borderHover": "#CBD5E1",
+      "text": "#0F172A",
+      "textMuted": "#475569",
+      "brand": "#15803D",
+      "brandHover": "#166534",
+      "onBrand": "#FFFFFF",
+      "info": "#0284C7",
+      "warn": "#B45309",
+      "danger": "#DC2626",
+      "highlight": "#FFDA46",
+      "stripe": "#1D4ED8"
+    }
+  },
+  "radii": { "sm": "4px", "md": "8px", "lg": "12px" },
+  "fonts": {
+    "heading": "Ubuntu",
+    "body": "Poppins",
+    "mono": "JetBrains Mono"
+  }
+}

@@ -81,7 +81,7 @@ jobs:
 ```yaml
 jobs:
   guards:
-    uses: alimtvnetwork/coding-guidelines-v24/.github/workflow-templates/ci-guards.reusable.yml@v3.44.0
+    uses: karim-california/coding-guidelines-v24/.github/workflow-templates/ci-guards.reusable.yml@v3.44.0
     with:
       phase: all
       languages: "go"

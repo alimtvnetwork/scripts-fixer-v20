@@ -1,16 +1,28 @@
-"""scripts/visual_diff.py — Headless browser screenshot capture and pixel diffing."""
+"""scripts/visual_diff.py — Playwright headless screenshot capture (NEVER Selenium) and pixel diffing."""
 
 from pathlib import Path
 from PIL import Image, ImageChops
-import subprocess
 
 
-def capture_screenshot_headless(url: str, output_png: Path) -> bool:
-    cmd = ["chrome.exe", "--headless", "--disable-gpu", "--window-size=1920,1080", f"--screenshot={output_png}", url]
+def capture_screenshot_headless(url: str, output_png: Path, width: int = 1920, height: int = 1080) -> bool:
+    """Capture scroll-hydrated page screenshot using Playwright Chromium."""
     try:
-        res = subprocess.run(cmd, capture_output=True, timeout=30)
-        return res.returncode == 0 and output_png.exists()
-    except (subprocess.SubprocessError, FileNotFoundError):
+        from playwright.sync_api import sync_playwright
+
+        output_png.parent.mkdir(parents=True, exist_ok=True)
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(headless=True)
+            try:
+                ctx = browser.new_context(viewport={"width": width, "height": height})
+                ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+                page = ctx.new_page()
+                page.goto(url, wait_until="domcontentloaded", timeout=30000)
+                page.wait_for_selector("body", timeout=15000)
+                page.screenshot(path=str(output_png), full_page=True)
+            finally:
+                browser.close()
+        return output_png.exists() and output_png.stat().st_size > 0
+    except Exception:
         return False
 
 

@@ -1,0 +1,10 @@
+{
+  "account": {
+    "summary": "Manage Git author profiles, SSH host stanzas, and remote auth tests.",
+    "examples": "gitmap account switch work --local"
+  },
+  "search": {
+    "summary": "Query SQLite FTS5 live-snapshot repository index.",
+    "examples": "gitmap aum search --fts --stats"
+  }
+}

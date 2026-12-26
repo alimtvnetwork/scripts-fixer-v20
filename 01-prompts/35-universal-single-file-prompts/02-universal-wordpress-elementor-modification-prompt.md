@@ -3,11 +3,11 @@
 Official Authoritative References & Technical Documentation:
 
 • Universal Common Foundation Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
+  https://gist.githubusercontent.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
 • Python Any Task Prerequisite Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+  https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
 • WordPress Modernizing Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+  https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
 • WordPress REST API Handbook: https://developer.wordpress.org/rest-api/
 • WordPress REST API Schema & Endpoints: https://developer.wordpress.org/rest-api/reference/pages/
 • WordPress Application Passwords Integration Guide: https://make.wordpress.org/core/2020/11/05/application-passwords-integration-guide/
@@ -45,7 +45,7 @@ PHASE_3_BUDGET = 150     (Steps 251 .. 400: REST Push, CSS Persistence, Local FS
 When an autonomous AI agent is given this prompt to modify, redesign, convert, or repair **ANY** WordPress website or Elementor page:
 
 0. **Mandatory Python Task Prerequisite Invariant (NON-NEGOTIABLE GATE):**
-   - Before taking any modifying action or scaffolding files, the AI **MUST ASSERT** that the Universal Python Task Automation engine has been executed (`01-prompts/33-universal-python-task/01-universal-python-task-automation-prompt.md` or Gist: `https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md`).
+   - Before taking any modifying action or scaffolding files, the AI **MUST ASSERT** that the Universal Python Task Automation engine has been executed (`01-prompts/33-universal-python-task/01-universal-python-task-automation-prompt.md` or Gist: `https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md`).
    - If the Python prompt has not been executed, the AI **MUST HALT IMMEDIATELY** and output verbatim:
      > **"Please run the Python prompt first and then the WordPress prompt."**
    - The AI must wait until the user confirms or executes the Python automation prompt before continuing.

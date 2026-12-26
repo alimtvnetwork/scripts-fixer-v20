@@ -192,7 +192,7 @@ package cmd
 import (
     "fmt"
 
-    "github.com/alimtvnetwork/gitmap-v28/cli/pkg/strutil"
+    "github.com/karim-california/gitmap-v28/cli/pkg/strutil"
 )
 
 func confirmUndoRelease(tag string) bool {

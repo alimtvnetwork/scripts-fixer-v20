@@ -3,13 +3,13 @@
 ### Windows (PowerShell)
 
 ```powershell
-Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.52.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.52.0"
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.52.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.52.0"
 ```
 
 ### Unix / Linux / macOS (Bash)
 
 ```bash
-curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.52.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.52.0"
+curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.52.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.52.0"
 ```
 
 ---

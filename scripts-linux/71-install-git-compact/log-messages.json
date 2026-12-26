@@ -21,7 +21,7 @@
       "uninstall": "Remove the binary and its install marker"
     },
     "flags": {
-      "--tag <ref>": "Pin a git ref (branch / tag / commit) on alimtvnetwork/git-compact. Default: main.",
+      "--tag <ref>": "Pin a git ref (branch / tag / commit) on karim-california/git-compact. Default: main.",
       "--help":      "Show this help text and exit."
     },
     "env": {
@@ -32,7 +32,7 @@
       "./run.sh install --tag v1.2.0",
       "./run.sh check",
       "./run.sh uninstall",
-      "curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.sh | sh"
+      "curl -fsSL https://raw.githubusercontent.com/karim-california/git-compact/main/install.sh | sh"
     ]
   }
 }

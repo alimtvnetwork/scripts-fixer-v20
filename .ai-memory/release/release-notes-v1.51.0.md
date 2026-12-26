@@ -2,12 +2,12 @@
 
 ### Windows (PowerShell)
 ```powershell
-irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.51.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.51.0/install.ps1 | iex
 ```
 
 ### Linux / macOS (Bash)
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.51.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.51.0/install.sh | bash
 ```
 
 ---

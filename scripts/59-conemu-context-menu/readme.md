@@ -7,10 +7,10 @@
 
 **Part of the Dev Tools Setup Scripts toolkit**
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/alimtvnetwork/gitmap-v6#requirements)
-[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/alimtvnetwork/gitmap-v6#requirements)
-[![Script](https://img.shields.io/badge/Script-59-8b5cf6)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/scripts/registry.json)
-[![License](https://img.shields.io/badge/License-MIT-eab308)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/LICENSE)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/karim-california/gitmap-v6#requirements)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/karim-california/gitmap-v6#requirements)
+[![Script](https://img.shields.io/badge/Script-59-8b5cf6)](https://github.com/karim-california/gitmap-v6/blob/main/scripts/registry.json)
+[![License](https://img.shields.io/badge/License-MIT-eab308)](https://github.com/karim-california/gitmap-v6/blob/main/LICENSE)
 
 *Mandatory spec header — see [02-spec/00-spec-writing-guide](../../02-spec/00-spec-writing-guide/readme.md).*
 

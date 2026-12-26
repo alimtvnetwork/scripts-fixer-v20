@@ -2,13 +2,13 @@
 
 Official Authoritative References & Technical Standards:
 • Python Any Task Prerequisite Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+  https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
 • WordPress Modernizing Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+  https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
 • Elementor Pixel-Perfect Loop Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md
+  https://gist.githubusercontent.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md
 • Universal AI Memory Folder Structure Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/faa0881913e4029b36951828418f5316/raw/07-universal-ai-memory-folder-structure-prompt.md
+  https://gist.githubusercontent.com/karim-california/faa0881913e4029b36951828418f5316/raw/07-universal-ai-memory-folder-structure-prompt.md
 • PEP 8 – Style Guide for Python Code: https://peps.python.org/pep-0008/
 • SQLite Documentation & DDL Standards: https://www.sqlite.org/lang.html
 

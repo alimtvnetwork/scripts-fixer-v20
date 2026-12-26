@@ -299,7 +299,7 @@ if res.Has("gitmap") {
 package mydomain
 
 import (
-	"github.com/alimtvnetwork/gitmap-v28/cli/result"
+	"github.com/karim-california/gitmap-v28/cli/result"
 )
 
 type (

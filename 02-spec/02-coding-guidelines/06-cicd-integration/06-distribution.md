@@ -40,7 +40,7 @@ linters-cicd/
 Install one-liner (Linux / macOS):
 
 ```bash
-curl -fsSL https://github.com/alimtvnetwork/coding-guidelines-v24/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/karim-california/coding-guidelines-v24/releases/latest/download/install.sh | bash
 ```
 
 The installer:
@@ -63,7 +63,7 @@ Flags:
 `linters-cicd/action.yml` lets GitHub users skip the install entirely:
 
 ```yaml
-- uses: alimtvnetwork/coding-guidelines-v24/linters-cicd@v3.9.0
+- uses: karim-california/coding-guidelines-v24/linters-cicd@v3.9.0
 ```
 
 GitHub clones the repo at the specified ref and runs `action.yml`. Zero

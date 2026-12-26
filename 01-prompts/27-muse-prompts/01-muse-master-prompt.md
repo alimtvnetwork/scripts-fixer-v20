@@ -12,10 +12,10 @@ PHASE_2_BUDGET = 150     (Steps 101 .. 250: Intermediate Archival, Repo-Cache Se
 PHASE_3_BUDGET = 150     (Steps 251 .. 400: Worker Swarm Parallel Execution, Powerful Write-and-Execute Implementation, Targeted Quality Linting, Atomic Push)
 WAVES = ceil(subtasks / (A x H))
 
-GITMAP_REPO_URL            = https://github.com/alimtvnetwork/gitmap-v28.git
-CODING_GUIDELINES_REPO_URL = https://github.com/alimtvnetwork/coding-guidelines-v24.git
-REPO_CACHE_URL             = https://github.com/alimtvnetwork/repo-cache.git
-REPO_SECRETS_URL           = https://github.com/alimtvnetwork/repo-secrets.git
+GITMAP_REPO_URL            = https://github.com/karim-california/gitmap-v28.git
+CODING_GUIDELINES_REPO_URL = https://github.com/karim-california/coding-guidelines-v24.git
+REPO_CACHE_URL             = https://github.com/karim-california/repo-cache.git
+REPO_SECRETS_URL           = https://github.com/karim-california/repo-secrets.git
 WORKSPACE_ROOT             = ~/workspace/repos/
 MODE                       = turbo
 COMMIT_STYLE               = atomic-push
@@ -138,9 +138,9 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
      ```bash
      # Unauthenticated GitHub API rate-limits with 403 on releases/latest. Do not rely on 'latest'.
      # Discover working tag via git ls-remote:
-     git ls-remote --tags https://github.com/alimtvnetwork/gitmap-v28.git
+     git ls-remote --tags https://github.com/karim-california/gitmap-v28.git
      # Pinned installation (v6.98.1):
-     curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
+     curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
      ```
    - **Installer ~/.bashrc Side-Effect Remediation:**
      ```bash
@@ -150,7 +150,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
      ```
    - **Windows PowerShell:**
      ```powershell
-     irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex
+     irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex
      ```
    - **Update GitMap:** If GitMap is already installed, update to the latest release before touching repositories:
      ```bash
@@ -247,7 +247,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
         # Test default:
         ssh -T git@github.com
         ```
-        Verification success string: `Hi alimtvnetwork! You've successfully authenticated`.
+        Verification success string: `Hi karim-california! You've successfully authenticated`.
 
 4. **Hard Gate Rule:**
    The agent is **STRICTLY PROHIBITED** from advancing to Step 3 until authentication succeeds. Cloning without authentication will fail or prompt interactively in background tasks.
@@ -260,22 +260,22 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
 ### Step 3: Clone Default Repositories & Establish Side Chats
 
 1. **Canonical Starting Point & Stale Repo Warning:**
-   - **Canonical Coding Guidelines URL:** `https://github.com/alimtvnetwork/coding-guidelines-v24.git`
-   - **STALE REPO BAN:** `https://github.com/alimtvnetwork/coding-guidelines` is OLD and STALE (since 2026-03-31). NEVER use the old repository. All prompts and guidelines live strictly in `coding-guidelines-v24`.
+   - **Canonical Coding Guidelines URL:** `https://github.com/karim-california/coding-guidelines-v24.git`
+   - **STALE REPO BAN:** `https://github.com/karim-california/coding-guidelines` is OLD and STALE (since 2026-03-31). NEVER use the old repository. All prompts and guidelines live strictly in `coding-guidelines-v24`.
 
 2. **The 8 Default Repositories Table (Cloned Automatically):**
    Clone missing repositories using `gitmap clone <url> --ssh --no-vscode-sync --target-dir ~/workspace/repos`:
 
    | # | Repository | Remote URL | Role & Classification |
    |---|---|---|---|
-   | 1 | `gitmap-v28` | `https://github.com/alimtvnetwork/gitmap-v28.git` | Primary GitMap CLI engine and specs |
-   | 2 | `Antigravity-Manager` | `https://github.com/alimtvnetwork/Antigravity-Manager.git` | Tauri proxy, toolchains, desktop agent runner |
-   | 3 | `cat-my-v12` | `https://github.com/alimtvnetwork/cat-my-v12.git` | CAT examination platform and lab |
-   | 4 | `alim-seo-writing` | `https://github.com/alimtvnetwork/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |
-   | 5 | `story-telling-v1` | `https://github.com/alimtvnetwork/story-telling-v1.git` | Audio-first Bengali storytelling pipeline |
-   | 6 | `coding-guidelines-v24` | `https://github.com/alimtvnetwork/coding-guidelines-v24.git` | Canonical prompts, guidelines & linters (*stale repo ban applies*) |
-   | 7 | `repo-cache` | `https://github.com/alimtvnetwork/repo-cache.git` | **Vault repo:** Private cache, `NN-<slug>` vaults, 7-day memory |
-   | 8 | `repo-secrets` | `https://github.com/alimtvnetwork/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
+   | 1 | `gitmap-v28` | `https://github.com/karim-california/gitmap-v28.git` | Primary GitMap CLI engine and specs |
+   | 2 | `Antigravity-Manager` | `https://github.com/karim-california/Antigravity-Manager.git` | Tauri proxy, toolchains, desktop agent runner |
+   | 3 | `cat-my-v12` | `https://github.com/karim-california/cat-my-v12.git` | CAT examination platform and lab |
+   | 4 | `alim-seo-writing` | `https://github.com/karim-california/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |
+   | 5 | `story-telling-v1` | `https://github.com/karim-california/story-telling-v1.git` | Audio-first Bengali storytelling pipeline |
+   | 6 | `coding-guidelines-v24` | `https://github.com/karim-california/coding-guidelines-v24.git` | Canonical prompts, guidelines & linters (*stale repo ban applies*) |
+   | 7 | `repo-cache` | `https://github.com/karim-california/repo-cache.git` | **Vault repo:** Private cache, `NN-<slug>` vaults, 7-day memory |
+   | 8 | `repo-secrets` | `https://github.com/karim-california/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
 
    > [!IMPORTANT]
    > **Do Not Get Stuck on One Repo (`alim-seo-writing` Disconnect Invariant):**

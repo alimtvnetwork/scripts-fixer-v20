@@ -88,7 +88,7 @@ Read ALL of these (skip only the ones that don't exist — fresh machine):
 
 Context that is always true (use when memory files are missing):
 - User: **MD ALIM UL KARIM**, developer, Malaysia (timezone **Asia/Kuala_Lumpur**), uses Cursor editor and an Android phone.
-- GitHub: `alimtvnetwork`. Turbo mode always on. Never delete anything unasked.
+- GitHub: `karim-california`. Turbo mode always on. Never delete anything unasked.
 - Layout: `~/.local/bin` holds the `gitmap` binary (must be on PATH); `~/go/bin` holds the Go toolchain; `~/workspace/repos` is the handpicked work directory and gitmap's default scan root.
 
 ---
@@ -97,8 +97,8 @@ Context that is always true (use when memory files are missing):
 
 1. Run `gh auth status`. If authenticated, print the username and continue.
 2. If not authenticated: run `gh auth login` and follow the device/OAuth flow. If the terminal can't complete it, tell the user plainly: "GitHub needs your login — run `gh auth login` on your machine and tell me when done," then continue with everything that doesn't need GitHub and retry at the end.
-3. Verify with `gh api user --jq .login` — it must print `alimtvnetwork`.
-4. Never put tokens in remote URLs, files, chat, or memory. If a local clone has a token embedded in its origin URL, rewrite the origin to the clean `https://github.com/alimtvnetwork/<repo>.git` form after auth works.
+3. Verify with `gh api user --jq .login` — it must print `karim-california`.
+4. Never put tokens in remote URLs, files, chat, or memory. If a local clone has a token embedded in its origin URL, rewrite the origin to the clean `https://github.com/karim-california/<repo>.git` form after auth works.
 
 ---
 
@@ -106,7 +106,7 @@ Context that is always true (use when memory files are missing):
 
 1. Run `gitmap version`. If it prints a version, skip to step 5.
 2. **Option A — quick installer (recommended for bootstrap):** installs the latest release binary, no Go toolchain needed:
-   - `eval "$(curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh)"`
+   - `eval "$(curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh)"`
    - If `curl` is missing or the download fails, fall through to Option B.
 3. **Option B — build from source** (use when developing gitmap, or when Option A fails):
    - Ensure Go (concrete commands — run as one block):
@@ -124,7 +124,7 @@ Context that is always true (use when memory files are missing):
      if [ -d ~/workspace/repos/gitmap-v28/.git ]; then
        git -C ~/workspace/repos/gitmap-v28 pull
      else
-       git clone https://github.com/alimtvnetwork/gitmap-v28.git ~/workspace/repos/gitmap-v28
+       git clone https://github.com/karim-california/gitmap-v28.git ~/workspace/repos/gitmap-v28
      fi
      ```
    - Build and install (same shell — the PATH export above must still be active, or use `~/go/bin/go` directly):
@@ -153,16 +153,16 @@ gitmap clone <url> ~/workspace/repos/<dir>
 
 | dir | url |
 |---|---|
-| gitmap-v28 | https://github.com/alimtvnetwork/gitmap-v28.git |
-| Antigravity-Manager | https://github.com/alimtvnetwork/Antigravity-Manager.git |
-| coding-guidelines-v24 | https://github.com/alimtvnetwork/coding-guidelines-v24.git |
-| alim-seo-writing | https://github.com/alimtvnetwork/alim-seo-writing.git |
-| go-email-reader | https://github.com/alimtvnetwork/go-email-reader.git |
-| cat-my-v12 | https://github.com/alimtvnetwork/cat-my-v12.git |
-| wp-exam-v2 | https://github.com/alimtvnetwork/wp-exam-v2.git |
-| image-generate-v2 | https://github.com/alimtvnetwork/image-generate-v2.git |
-| white-presentation-v1 | https://github.com/alimtvnetwork/white-presentation-v1.git |
-| scripts-fixer-v20 | https://github.com/alimtvnetwork/scripts-fixer-v20.git |
+| gitmap-v28 | https://github.com/karim-california/gitmap-v28.git |
+| Antigravity-Manager | https://github.com/karim-california/Antigravity-Manager.git |
+| coding-guidelines-v24 | https://github.com/karim-california/coding-guidelines-v24.git |
+| alim-seo-writing | https://github.com/karim-california/alim-seo-writing.git |
+| go-email-reader | https://github.com/karim-california/go-email-reader.git |
+| cat-my-v12 | https://github.com/karim-california/cat-my-v12.git |
+| wp-exam-v2 | https://github.com/karim-california/wp-exam-v2.git |
+| image-generate-v2 | https://github.com/karim-california/image-generate-v2.git |
+| white-presentation-v1 | https://github.com/karim-california/white-presentation-v1.git |
+| scripts-fixer-v20 | https://github.com/karim-california/scripts-fixer-v20.git |
 
 Rules:
 - Private repos need a token for git: prefix the command — `GITHUB_TOKEN=$(gh auth token) gitmap clone <url> ~/workspace/repos/<dir>`. The `gh` token works for git operations.

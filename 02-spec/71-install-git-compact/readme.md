@@ -7,11 +7,11 @@
 
 **Part of the Dev Tools Setup Scripts toolkit**
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/alimtvnetwork/git-compact#requirements)
-[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/alimtvnetwork/git-compact#requirements)
-[![Script](https://img.shields.io/badge/Script-71-8b5cf6)](https://github.com/alimtvnetwork/git-compact)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/karim-california/git-compact#requirements)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/karim-california/git-compact#requirements)
+[![Script](https://img.shields.io/badge/Script-71-8b5cf6)](https://github.com/karim-california/git-compact)
 [![License](https://img.shields.io/badge/License-MIT-eab308)](../../LICENSE)
-[![Repo](https://img.shields.io/badge/Repo-git--compact-22c55e?logo=github&logoColor=white)](https://github.com/alimtvnetwork/git-compact)
+[![Repo](https://img.shields.io/badge/Repo-git--compact-22c55e?logo=github&logoColor=white)](https://github.com/karim-california/git-compact)
 
 </div>
 
@@ -23,7 +23,7 @@
 
 Script 71 installs the **git-compact CLI**, a small tool that compacts and prunes local
 git repositories (aggressive `gc`, `reflog expire`, `repack`). It uses the upstream
-remote installer from `alimtvnetwork/git-compact`, with a release-ZIP fallback on Windows.
+remote installer from `karim-california/git-compact`, with a release-ZIP fallback on Windows.
 
 ## Install commands
 
@@ -39,7 +39,7 @@ remote installer from `alimtvnetwork/git-compact`, with a release-ZIP fallback o
 .\run.ps1 -I 71 -- -Help
 
 # Direct upstream one-liner (standalone)
-irm https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/git-compact/main/install.ps1 | iex
 ```
 
 ```bash
@@ -49,7 +49,7 @@ irm https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.ps1
 ./scripts-linux/71-install-git-compact/run.sh --help
 
 # Direct upstream one-liner (standalone)
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/karim-california/git-compact/main/install.sh | sh
 ```
 
 ## Commands
@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/inst
 
 | Flag | Platform | Description |
 |------|----------|-------------|
-| `-Tag <ref>` | Windows | Pin a branch, tag, or commit on `alimtvnetwork/git-compact`. |
+| `-Tag <ref>` | Windows | Pin a branch, tag, or commit on `karim-california/git-compact`. |
 | `-Version <ref>` | Windows | Back-compat alias for `-Tag`. |
 | `-Help` | Windows | Print the help block from `log-messages.json` and exit. |
 | `--tag <ref>` / `--tag=<ref>` | Linux / macOS | Same as `-Tag`. |

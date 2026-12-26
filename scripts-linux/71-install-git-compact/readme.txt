@@ -2,7 +2,7 @@
 ======================
 
 Title:    git-compact -- compacts and prunes local git repositories (gc, reflog expire, repack)
-Method:   curl one-liner from https://raw.githubusercontent.com/alimtvnetwork/git-compact/{tag}/install.sh
+Method:   curl one-liner from https://raw.githubusercontent.com/karim-california/git-compact/{tag}/install.sh
 Deps:     git, curl
 Target:   ~/.local/bin/git-compact
 Verify:   git-compact --version

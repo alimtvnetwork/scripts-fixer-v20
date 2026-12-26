@@ -15,7 +15,7 @@ Autonomously resolves authentication freezes, browser sign-in modals, and permis
 Activate this skill when:
 - GitHub Desktop displays: `"Sign in using your browser: Git requesting credentials to access https://github.com/ ."`.
 - Git commands hang indefinitely on `git-credential-desktop get`.
-- Pushes fail with `ERROR: Permission to <owner>/<repo>.git denied to alimtvnetwork`.
+- Pushes fail with `ERROR: Permission to <owner>/<repo>.git denied to karim-california`.
 - Remote repositories have HTTPS URLs or embedded tokens (`https://ghp_...@github.com/...`) instead of SSH.
 - `url."git@github.com:".insteadOf` rules in `~/.gitconfig` fail to rewrite HTTPS requests.
 
@@ -38,21 +38,21 @@ git config --global --add "url.git@github.com:.insteadOf" "ssh://git@github.com/
 ```
 Also mirror to `/root/.gitconfig` when operating in elevated Linux environments.
 
-### Step 3: Enforce `alimtvnetwork` Namespace Ownership
+### Step 3: Enforce `karim-california` Namespace Ownership
 1. For any repository belonging to an upstream or third-party namespace (`aukgit`, `garrytan`, `Evatix`):
    ```bash
    gh repo fork <upstream>/<repo> --clone=false
    ```
 2. Update the local `origin` remote:
    ```bash
-   git -C <repo-path> remote set-url origin git@github.com:alimtvnetwork/<repo>.git
+   git -C <repo-path> remote set-url origin git@github.com:karim-california/<repo>.git
    ```
 
 ### Step 4: Convert HTTPS Remotes to SSH
 Ensure all local repositories in developer directories (`~/git-work/`) use pure SSH:
 - No `https://github.com/...` remotes.
 - No embedded PAT tokens (`https://ghp_...@github.com/...`).
-- Pure SSH format: `git@github.com:alimtvnetwork/<repo>.git`.
+- Pure SSH format: `git@github.com:karim-california/<repo>.git`.
 
 ### Step 5: Synchronize SSH Agent & Keyring
 1. **Load SSH Identity:**
@@ -61,7 +61,7 @@ Ensure all local repositories in developer directories (`~/git-work/`) use pure 
    ```
 2. **Store GitHub Token in GNOME Keyring:**
    ```bash
-   echo "<github_token>" | secret-tool store --label="GitHub - https://api.github.com" service "GitHub - https://api.github.com" account "alimtvnetwork"
+   echo "<github_token>" | secret-tool store --label="GitHub - https://api.github.com" service "GitHub - https://api.github.com" account "karim-california"
    ```
 3. **Mirror SSH Credentials to Root:**
    ```bash
@@ -74,7 +74,7 @@ Ensure all local repositories in developer directories (`~/git-work/`) use pure 
    ```bash
    ssh -T git@github.com
    ```
-   Expected output: `Hi alimtvnetwork! You've successfully authenticated`.
+   Expected output: `Hi karim-california! You've successfully authenticated`.
 2. Inspect fleet status:
    ```bash
    gitmap status

@@ -21,7 +21,7 @@ Note: two runtime artifacts under `scripts-linux/.logs/` and `scripts-linux/.sum
 
 ## 2. Repoint gitmap from gitmap-v23 to gitmap-v28
 
-Every reference to `alimtvnetwork/gitmap-v23` becomes `alimtvnetwork/gitmap-v28`, keeping the `{tag}` substitution and `-Tag` / `--tag` pinning behaviour intact.
+Every reference to `karim-california/gitmap-v23` becomes `karim-california/gitmap-v28`, keeping the `{tag}` substitution and `-Tag` / `--tag` pinning behaviour intact.
 
 Files touched:
 - `scripts/35-install-gitmap/config.json` (installUrl, repo, releaseZipUrl)
@@ -36,8 +36,8 @@ Files touched:
 Canonical one-liners after the change:
 
 ```text
-Windows: irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex
-Unix:    curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh
+Windows: irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex
+Unix:    curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh
 ```
 
 The Linux script currently deploys a bundled `payload/gitmap.sh` stub. It will be switched to the upstream `install.sh` one-liner (matching its own `config.json`, which already declares `curlOneLiner`), with the bundled payload kept as an offline fallback when the download fails.
@@ -68,7 +68,7 @@ Registration:
 - shell completions regenerated (`completions/run.bash|zsh|ps1`)
 - root `readme.md` script table gets a row
 
-Assumption to confirm at build time: upstream is `https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.ps1` and `.../install.sh`, same layout as gitmap. If the repo name or org differs, only `config.json` on both platforms needs updating.
+Assumption to confirm at build time: upstream is `https://raw.githubusercontent.com/karim-california/git-compact/main/install.ps1` and `.../install.sh`, same layout as gitmap. If the repo name or org differs, only `config.json` on both platforms needs updating.
 
 ## 4. Version bump
 

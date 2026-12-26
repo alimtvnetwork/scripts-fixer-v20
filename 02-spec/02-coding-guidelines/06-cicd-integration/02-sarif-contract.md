@@ -32,13 +32,13 @@ conforming to this contract when run with `--format sarif`.
         "driver": {
           "name": "coding-guidelines-<check-id>",
           "version": "1.0.0",
-          "informationUri": "https://github.com/alimtvnetwork/coding-guidelines-v24",
+          "informationUri": "https://github.com/karim-california/coding-guidelines-v24",
           "rules": [
             {
               "id": "CODE-RED-001",
               "name": "NoNestedIf",
               "shortDescription": { "text": "Nested if statements are forbidden" },
-              "helpUri": "https://github.com/alimtvnetwork/coding-guidelines-v24/blob/main/02-spec/02-coding-guidelines/01-cross-language/04-code-style/readme.md"
+              "helpUri": "https://github.com/karim-california/coding-guidelines-v24/blob/main/02-spec/02-coding-guidelines/01-cross-language/04-code-style/readme.md"
             }
           ]
         }

@@ -11,7 +11,7 @@ GitMap enforces a strict separation of concerns across repository subsystems:
 2. **Canonical Specifications (`02-spec/`):** Layered architecture specifications (modules 01 through 21).
 3. **Persistent Automation Toolchain (`03-ai-scripts/`):** High-speed, dependency-free cross-platform Python scripts for formatting, verification, and synchronization.
 4. **AI Memory Core (`.ai-memory/`):** The 7-domain cognitive workspace governing plans, ambiguities, RCAs, avoid rules, and institutional memory.
-5. **GitMap (`alimtvnetwork/gitmap-v28`) is the Root-of-All SSOT for shared text.** Prompts (`01-prompts/`), shared specs (`02-spec/01-*`..`20-*`), agent skills (`.agents/skills/` & `.cursor/skills/`), `.ai-memory/avoid/` (`00`–`06`), and `.ai-memory/templates/` (`what-to-read.md` & `strictly-avoid.md` above `<!-- gitmap-local -->`) are authored in `gitmap` and propagated outward. Downstream repositories receive `.gitkeep` sample placeholders in `.ai-memory/screenshots/` and `assets/screenshots/` without inheriting `gitmap`-specific images. `coding-guidelines-v24` is retired as an outbound distribution root.
+5. **GitMap (`karim-california/gitmap-v28`) is the Root-of-All SSOT for shared text.** Prompts (`01-prompts/`), shared specs (`02-spec/01-*`..`20-*`), agent skills (`.agents/skills/` & `.cursor/skills/`), `.ai-memory/avoid/` (`00`–`06`), and `.ai-memory/templates/` (`what-to-read.md` & `strictly-avoid.md` above `<!-- gitmap-local -->`) are authored in `gitmap` and propagated outward. Downstream repositories receive `.gitkeep` sample placeholders in `.ai-memory/screenshots/` and `assets/screenshots/` without inheriting `gitmap`-specific images. `coding-guidelines-v24` is retired as an outbound distribution root.
 
 ```text
 gitmap/

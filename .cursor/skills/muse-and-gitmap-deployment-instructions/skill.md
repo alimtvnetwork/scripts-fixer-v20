@@ -32,7 +32,7 @@ irm https://gitlab.com/rup-gitlab/deploy-antigravity-manager/-/raw/main/install.
 - **NO-CLONE Deploy Invariant:** Strictly forbids `git clone` on distribution repositories. All interactions use `glab api` or direct raw HTTP downloads to prevent disk exhaustion and untrusted script execution.
 
 ### 1.2 GitMap Universal Binary Deployment Gist
-- **Authoritative Gist:** `https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb`
+- **Authoritative Gist:** `https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb`
 - **Canonical Local Path:** `01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md`
 - Inspect this canonical spec for complete cross-platform binary deployment patterns, installer generation, and release packaging.
 

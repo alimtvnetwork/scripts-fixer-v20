@@ -31,7 +31,7 @@ If forbidden and no release exists, exit code `2` with
   ```json
   {
     "source": "main",
-    "owner": "alimtvnetwork",
+    "owner": "karim-california",
     "repo": "scripts-fixer-v20",
     "ref": "main",
     "commit": "abc123...",

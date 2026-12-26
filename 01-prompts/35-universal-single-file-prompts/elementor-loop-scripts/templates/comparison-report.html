@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elementor Side-by-Side Comparison Report</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; }
+    .filters button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+    .filters button.active { background: #2563eb; border-color: #3b82f6; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #94a3b8; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    figure { margin: 0; background: #0f172a; padding: 8px; border-radius: 8px; border: 1px solid #334155; }
+    figcaption { font-size: 12px; font-weight: 700; color: #94a3b8; margin-bottom: 6px; text-transform: uppercase; }
+    img { width: 100%; height: auto; border-radius: 4px; display: block; }
+    .issue-row { margin-top: 12px; display: flex; gap: 10px; align-items: flex-start; }
+    textarea { flex: 1; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 6px; padding: 8px; min-height: 54px; }
+    button.copy-btn { background: #10b981; color: #052e16; font-weight: 700; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 style="margin:0;">Our Elementor Website — Visual Parity Report</h1>
+      <small style="color:#94a3b8;">Desktop Home & Navigation Menu Prioritized First</small>
+    </div>
+    <div class="filters">
+      <button class="active" onclick="filterCards('all', this)">All</button>
+      <button onclick="filterCards('fail', this)">Needs Fix (&gt;0.5%)</button>
+      <button onclick="filterCards('pass', this)">Passed (&le;0.5%)</button>
+    </div>
+  </header>
+  <main id="cards"></main>
+  <script id="snapshot-data" type="application/json">__SNAPSHOT_JSON__</script>
+  <script>
+    const rows = JSON.parse(document.getElementById("snapshot-data").textContent || "[]");
+    function render(filter) {
+      const root = document.getElementById("cards");
+      root.innerHTML = "";
+      rows.forEach((r) => {
+        const diff = parseFloat(r.diff_percent || "0");
+        const passed = diff <= 0.5;
+        if (filter === "fail" && passed) return;
+        if (filter === "pass" && !passed) return;
+        const card = document.createElement("section");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="meta">
+            <strong>Page: ${r.page_slug}</strong>
+            <span>Viewport: ${r.viewport}</span>
+            <span>Iteration: ${r.iteration}</span>
+            <span>Diff: ${r.diff_percent}% (${passed ? "PASS" : "FIX"})</span>
+            <span>Status: ${r.status}</span>
+          </div>
+          <div class="grid">
+            <figure><figcaption>Our Base Reference</figcaption><img src="${r.screenshot_base}" alt="Base" /></figure>
+            <figure><figcaption>Our Elementor Page</figcaption><img src="${r.screenshot_elementor}" alt="Elementor" /></figure>
+            <figure><figcaption>Visual Diff Heatmap</figcaption><img src="${r.screenshot_diff}" alt="Diff" /></figure>
+          </div>
+          <div class="issue-row">
+            <textarea placeholder="Describe visual discrepancy to resume fixing on ${r.page_slug} (${r.viewport})..."></textarea>
+            <button class="copy-btn" onclick="copyReport(this, '${r.page_slug}', '${r.viewport}', '${r.iteration}', '${r.diff_percent}', '${r.base_url}', '${r.elementor_url}')">Copy Issue Report</button>
+          </div>`;
+        root.appendChild(card);
+      });
+    }
+    function filterCards(mode, btn) {
+      document.querySelectorAll(".filters button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(mode);
+    }
+    function copyReport(btn, slug, vp, iter, diff, baseUrl, elUrl) {
+      const text = btn.previousElementSibling.value.trim();
+      const payload = `Base URL: ${baseUrl}\nElementor URL: ${elUrl}\nPage: ${slug}\nScreen: ${vp}\nIteration: ${iter} (${diff}% diff)\nIssue: ${text}`;
+      navigator.clipboard.writeText(payload);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Issue Report"; }, 1800);
+    }
+    render("all");
+  </script>
+</body>
+</html>

@@ -70,7 +70,7 @@ install_via_upstream() {
         return 0
     fi
 
-    local install_url="https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.sh"
+    local install_url="https://raw.githubusercontent.com/karim-california/git-compact/main/install.sh"
     curl -fsSL "$install_url" 2>/dev/null | sh -s -- --dir "$bin_dir" || return 1
 
     return 0

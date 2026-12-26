@@ -39,7 +39,7 @@ import (
 \t"fmt"
 \t"os"
 
-\t"github.com/alimtvnetwork/gitmap-v28/cli/helpdoc"
+\t"github.com/karim-california/gitmap-v28/cli/helpdoc"
 )
 
 func main() {

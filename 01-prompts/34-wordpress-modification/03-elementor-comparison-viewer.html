@@ -1,0 +1,293 @@
+<!--
+  Elementor Comparison Viewer — template (03-elementor-comparison-viewer.html)
+  =============================================================================
+  HOW THE AGENT GENERATES IT FOR A PROJECT
+  1. Copy this file into the project's elementor-fix folder as
+     05-elementor-fix/comparison-viewer.html (do not rename the template).
+  2. Fill the window.COMPARISON_DATA block below from
+     05-elementor-fix/elementor-comparison.csv: one JSON object per CSV row,
+     using the exact CSV column names as keys (base_slug, elementor_slug,
+     backup_slug, page_title, page_type, screen, base_url, elementor_url,
+     base_screenshot, elementor_screenshot, after_screenshot,
+     diff_score_pct, status, issue, notes).
+  3. Screenshot paths are relative to the 05-elementor-fix folder, e.g.
+     "home/desktop-fhd/base.png" lives at
+     05-elementor-fix/home/desktop-fhd/base.png. When a screenshot column
+     is empty the viewer falls back to
+     <base_slug>/<screen>/base.png (or elementor-before.png /
+     elementor-after.png).
+  4. Open 05-elementor-fix/comparison-viewer.html in a browser (file://
+     works — no server and no external dependencies are needed).
+  5. The operator writes the issue on the row that is wrong, picks a
+     status, presses "Copy this issue", and pastes the line back to the
+     agent. "Copy all reported issues" copies every row with a
+     non-empty issue, one line per row.
+  Screen values are the screens.json viewport ids: desktop-4k,
+  desktop-fhd, desktop-laptop, tablet-landscape, tablet-portrait,
+  mobile-landscape, mobile-landing-tab, mobile-landing-standard,
+  mobile-small.
+  Example row:
+    { "base_slug": "home", "elementor_slug": "home",
+      "backup_slug": "home-old", "page_title": "Home",
+      "page_type": "page", "screen": "desktop-fhd",
+      "base_url": "https://base.example/home",
+      "elementor_url": "https://elementor.example/home",
+      "base_screenshot": "home/desktop-fhd/base.png",
+      "elementor_screenshot": "home/desktop-fhd/elementor-before.png",
+      "after_screenshot": "home/desktop-fhd/elementor-after.png",
+      "diff_score_pct": 4.2, "status": "fail",
+      "issue": "", "notes": "" }
+  See 01-prompts/34-wordpress-modification/elementor-comparison-tracking.md
+  for the full CSV schema, folder layout, and operator flow.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementor Comparison Viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #1e293b; line-height: 1.45; }
+  header { max-width: 1200px; margin: 0 auto 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 4px 0; color: #475569; }
+  #message { max-width: 1200px; margin: 0 auto 12px; font-weight: 600; color: #0369a1; min-height: 1.2em; }
+  #app { max-width: 1200px; margin: 0 auto; }
+  .summary { font-weight: 600; }
+  .page { margin: 24px 0; padding: 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; }
+  .page h2 { margin: 0 0 2px; font-size: 18px; }
+  .slugs { margin: 0 0 12px; color: #475569; font-size: 13px; }
+  .card { border-top: 1px solid #e2e8f0; padding: 14px 0; }
+  .card:first-of-type { border-top: 0; }
+  .meta, .links, .notes { margin: 4px 0; font-size: 14px; }
+  .links a { color: #0369a1; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+  .shot { margin: 0; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; min-height: 120px; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot img.is-missing { display: none; }
+  .shot figcaption { padding: 6px 8px; font-size: 13px; font-weight: 600; background: #ffffff; border-top: 1px solid #e2e8f0; }
+  label { display: block; margin: 8px 0; font-size: 14px; font-weight: 600; }
+  input[type="text"], select { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; font-weight: 400; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; }
+  button { margin-top: 8px; padding: 9px 14px; font: inherit; font-weight: 600; color: #ffffff; background: #0369a1; border: 0; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #075985; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Elementor Comparison Viewer</h1>
+  <p>Base vs Elementor screenshots, one card per page and screen. Write what is wrong on the row, pick a status, press <strong>Copy this issue</strong>, and paste the line back to the agent.</p>
+  <p>Copy format: <code>Base slug: &lt;base_slug&gt; | Elementor slug: &lt;elementor_slug&gt; | Screen: &lt;screen&gt; | Issue: &lt;operator text&gt;</code></p>
+</header>
+<p id="message" role="status"></p>
+<main id="app"></main>
+<script>
+"use strict";
+window.COMPARISON_DATA = { "project": "", "rows": [] };
+
+const STATUS = { PENDING: "pending", IN_PROGRESS: "in-progress", PASS: "pass", FAIL: "fail", BLOCKED: "blocked" };
+const STATUS_ORDER = [STATUS.PENDING, STATUS.IN_PROGRESS, STATUS.PASS, STATUS.FAIL, STATUS.BLOCKED];
+const STATUS_LABELS = { pending: "Pending", "in-progress": "In progress", pass: "Pass (OK)", fail: "Fail (Needs fix)", blocked: "Blocked" };
+const SCREEN_INFO = {
+  "desktop-4k": "Desktop 4K / Ultra-Wide — 3840x2160",
+  "desktop-fhd": "Desktop Full HD (Standard) — 1920x1080",
+  "desktop-laptop": "Laptop / MacBook Standard — 1440x900",
+  "tablet-landscape": "Tablet Landscape — 1024x768",
+  "tablet-portrait": "Tablet Portrait / Vertical — 768x1024",
+  "mobile-landscape": "Mobile Landscape View — 844x390",
+  "mobile-landing-tab": "Mobile Large / Phablet View — 428x926",
+  "mobile-landing-standard": "Mobile Landing Standard — 390x844",
+  "mobile-small": "Mobile Compact — 320x568"
+};
+const FILE_NAMES = { BASE: "base.png", BEFORE: "elementor-before.png", AFTER: "elementor-after.png" };
+const FIELD = { BASE: "base_screenshot", BEFORE: "elementor_screenshot", AFTER: "after_screenshot" };
+const TEXT = {
+  EMPTY: "No comparison rows yet. Fill window.COMPARISON_DATA from elementor-comparison.csv and reload.",
+  COPIED: "Copied to clipboard.",
+  COPY_FAILED: "Copy failed — select the text and copy it manually.",
+  NO_ISSUES: "No rows have an issue written yet.",
+  COPIED_ALL: "Copied all reported issues to clipboard."
+};
+const SEPARATOR = " | ";
+const NEWLINE = "\n";
+const APP_ID = "app";
+const MESSAGE_ID = "message";
+const ACTION_COPY_ROW = "copy-row";
+const ACTION_COPY_ALL = "copy-all";
+const FIELD_ISSUE = "issue";
+const FIELD_STATUS = "status";
+const UNKNOWN_SLUG = "unknown";
+const MISSING_DIFF = "—";
+
+let currentRows = [];
+
+function getComparisonData() {
+  const data = window.COMPARISON_DATA;
+  if (data === undefined || data === null) { return { rows: [] }; }
+  return data;
+}
+function getRows(data) {
+  if (Array.isArray(data)) { return data; }
+  if (Array.isArray(data.rows)) { return data.rows; }
+  return [];
+}
+function hasRows(rows) {
+  return rows.length > 0;
+}
+function getIssueText(row) {
+  return String(row.issue || "").trim();
+}
+function hasIssue(row) {
+  return getIssueText(row).length > 0;
+}
+function formatReportLine(row) {
+  const parts = ["Base slug: " + row.base_slug, "Elementor slug: " + row.elementor_slug, "Screen: " + row.screen, "Issue: " + getIssueText(row)];
+  return parts.join(SEPARATOR);
+}
+function getReportedRows(rows) {
+  return rows.filter(hasIssue);
+}
+function getScreenLabel(screen) {
+  const label = SCREEN_INFO[screen];
+  if (label !== undefined) { return label; }
+  return screen;
+}
+function buildScreenshotPath(row, field, fileName) {
+  const value = String(row[field] || "").trim();
+  if (value.length > 0) { return value; }
+  return row.base_slug + "/" + row.screen + "/" + fileName;
+}
+function escapeHtml(value) {
+  const text = String(value === undefined || value === null ? "" : value);
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function imageFigure(label, src) {
+  return '<figure class="shot"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(label) + '" loading="lazy"><figcaption>' + escapeHtml(label) + '</figcaption></figure>';
+}
+function statusOptions(selected) {
+  return STATUS_ORDER.map(function (value) {
+    const selectedAttr = value === selected ? " selected" : "";
+    return '<option value="' + value + '"' + selectedAttr + '>' + STATUS_LABELS[value] + '</option>';
+  }).join("");
+}
+function rowCard(row, index) {
+  const baseSrc = buildScreenshotPath(row, FIELD.BASE, FILE_NAMES.BASE);
+  const beforeSrc = buildScreenshotPath(row, FIELD.BEFORE, FILE_NAMES.BEFORE);
+  const afterSrc = buildScreenshotPath(row, FIELD.AFTER, FILE_NAMES.AFTER);
+  const diff = row.diff_score_pct === undefined || row.diff_score_pct === null ? MISSING_DIFF : String(row.diff_score_pct) + "%";
+  const shots = imageFigure("Base", baseSrc) + imageFigure("Elementor before", beforeSrc) + imageFigure("Elementor after", afterSrc);
+  const meta = '<p class="meta">Screen: <strong>' + escapeHtml(getScreenLabel(row.screen)) + '</strong> · Diff: <strong>' + escapeHtml(diff) + '</strong> · Status: <strong>' + escapeHtml(row.status || STATUS.PENDING) + '</strong></p>';
+  const links = '<p class="links"><a href="' + escapeHtml(row.base_url || "#") + '">Base page</a> · <a href="' + escapeHtml(row.elementor_url || "#") + '">Elementor page</a></p>';
+  const notes = String(row.notes || "").trim().length > 0 ? '<p class="notes">Notes: ' + escapeHtml(row.notes) + '</p>' : "";
+  const controls = '<label>Issue <input type="text" data-field="issue" data-index="' + index + '" value="' + escapeHtml(getIssueText(row)) + '" placeholder="Describe what is wrong on this screen"></label><label>Status <select data-field="status" data-index="' + index + '">' + statusOptions(row.status || STATUS.PENDING) + '</select></label><button type="button" data-action="copy-row" data-index="' + index + '">Copy this issue</button>';
+  return '<article class="card">' + meta + links + notes + '<div class="shots">' + shots + '</div>' + controls + '</article>';
+}
+function groupRows(rows) {
+  const groups = new Map();
+  rows.forEach(function (row, index) {
+    const key = row.base_slug || UNKNOWN_SLUG;
+    if (groups.has(key) === false) { groups.set(key, { slug: key, title: row.page_title || key, entries: [] }); }
+    groups.get(key).entries.push({ row: row, index: index });
+  });
+  return Array.from(groups.values());
+}
+function groupSection(group) {
+  const cards = group.entries.map(function (entry) { return rowCard(entry.row, entry.index); }).join("");
+  const first = group.entries[0].row;
+  const heading = '<h2>' + escapeHtml(group.title) + '</h2><p class="slugs">Base: ' + escapeHtml(first.base_slug) + ' · Elementor: ' + escapeHtml(first.elementor_slug) + ' · Backup: ' + escapeHtml(first.backup_slug || MISSING_DIFF) + '</p>';
+  return '<section class="page">' + heading + cards + '</section>';
+}
+function summaryHtml(rows) {
+  const reported = getReportedRows(rows).length;
+  const passCount = rows.filter(function (row) { return row.status === STATUS.PASS; }).length;
+  const failCount = rows.filter(function (row) { return row.status === STATUS.FAIL; }).length;
+  return '<p class="summary">' + rows.length + ' rows · ' + reported + ' with an issue · ' + passCount + ' pass · ' + failCount + ' fail</p><button type="button" data-action="copy-all">Copy all reported issues</button>';
+}
+function renderApp() {
+  const app = document.getElementById(APP_ID);
+  if (app === null) { return; }
+  if (hasRows(currentRows) === false) { app.innerHTML = "<p>" + TEXT.EMPTY + "</p>"; return; }
+  const sections = groupRows(currentRows).map(groupSection).join("");
+  app.innerHTML = summaryHtml(currentRows) + sections;
+}
+function copyTextFallback(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  let isCopied = false;
+  try { isCopied = document.execCommand("copy"); } catch (error) { isCopied = false; }
+  document.body.removeChild(area);
+  return isCopied;
+}
+async function copyText(text) {
+  try {
+    if (navigator.clipboard !== undefined) { await navigator.clipboard.writeText(text); return true; }
+    return copyTextFallback(text);
+  } catch (error) {
+    try { return copyTextFallback(text); } catch (fallbackError) { return false; }
+  }
+}
+function showMessage(text) {
+  const box = document.getElementById(MESSAGE_ID);
+  if (box === null) { return; }
+  box.textContent = text;
+}
+function handleCopyRow(index) {
+  const row = currentRows[index];
+  if (row === undefined) { return; }
+  if (hasIssue(row) === false) { showMessage(TEXT.NO_ISSUES); return; }
+  copyText(formatReportLine(row)).then(function (isCopied) {
+    showMessage(isCopied ? TEXT.COPIED : TEXT.COPY_FAILED);
+  });
+}
+function handleCopyAll() {
+  const lines = getReportedRows(currentRows).map(formatReportLine);
+  if (lines.length === 0) { showMessage(TEXT.NO_ISSUES); return; }
+  copyText(lines.join(NEWLINE)).then(function (isCopied) {
+    showMessage(isCopied ? TEXT.COPIED_ALL : TEXT.COPY_FAILED);
+  });
+}
+function handleClick(event) {
+  const target = event.target.closest("[data-action]");
+  if (target === null) { return; }
+  const action = target.getAttribute("data-action");
+  const index = Number(target.getAttribute("data-index"));
+  if (action === ACTION_COPY_ALL) { handleCopyAll(); return; }
+  if (action === ACTION_COPY_ROW) { handleCopyRow(index); return; }
+}
+function handleInput(event) {
+  const target = event.target;
+  if (target.getAttribute("data-field") !== FIELD_ISSUE) { return; }
+  const row = currentRows[Number(target.getAttribute("data-index"))];
+  if (row === undefined) { return; }
+  row.issue = target.value;
+}
+function handleChange(event) {
+  const target = event.target;
+  if (target.getAttribute("data-field") !== FIELD_STATUS) { return; }
+  const row = currentRows[Number(target.getAttribute("data-index"))];
+  if (row === undefined) { return; }
+  row.status = target.value;
+}
+function handleImageError(event) {
+  const target = event.target;
+  if (target.tagName !== "IMG") { return; }
+  target.classList.add("is-missing");
+  target.alt = "Screenshot missing: " + target.getAttribute("src");
+}
+function init() {
+  currentRows = getRows(getComparisonData());
+  renderApp();
+  const app = document.getElementById(APP_ID);
+  if (app === null) { return; }
+  app.addEventListener("click", handleClick);
+  app.addEventListener("input", handleInput);
+  app.addEventListener("change", handleChange);
+  app.addEventListener("error", handleImageError, true);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

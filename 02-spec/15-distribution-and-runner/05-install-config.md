@@ -23,7 +23,7 @@
 
 | Field | Type | Required | Default | Notes |
 |-------|------|----------|---------|-------|
-| `repo` | string | yes | `"alimtvnetwork/coding-guidelines-v24"` | GitHub `owner/repo` |
+| `repo` | string | yes | `"karim-california/coding-guidelines-v24"` | GitHub `owner/repo` |
 | `branch` | string | yes | `"main"` | Branch to install from when no `--version` is given |
 | `folders` | string[] | yes | `["02-spec","linters","linter-scripts","linters-cicd"]` | Top-level folders to fetch |
 
@@ -37,7 +37,7 @@ The committed `install-config.json` at the repo root MUST equal:
 
 ```json
 {
-  "repo": "alimtvnetwork/coding-guidelines-v24",
+  "repo": "karim-california/coding-guidelines-v24",
   "branch": "main",
   "folders": [
     "02-spec",

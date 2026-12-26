@@ -57,7 +57,7 @@ Tight polling loops (`while true { gh run view }`) burn API rate limits, consume
 1. **Query Pipeline Status**: Execute `gitmap pipeline-ai status --json` to inspect the live run state.
    ```json
    {
-     "repo": "alimtvnetwork/Antigravity-Manager",
+     "repo": "karim-california/Antigravity-Manager",
      "branch": "main",
      "run_id": 35749889288,
      "status": "in_progress",
@@ -128,12 +128,12 @@ Every release description MUST present quick-install commands in separate, isola
 
 #### Direct Latest Install (Auto-Updating)
 ```powershell
-irm https://raw.githubusercontent.com/alimtvnetwork/Antigravity-Manager/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/Antigravity-Manager/main/install.ps1 | iex
 ```
 
 #### Pinned Version Install
 ```powershell
-irm https://raw.githubusercontent.com/alimtvnetwork/Antigravity-Manager/v4.60.0/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/Antigravity-Manager/v4.60.0/install.ps1 | iex
 ```
 
 ---

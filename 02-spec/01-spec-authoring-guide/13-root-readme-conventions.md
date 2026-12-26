@@ -85,7 +85,7 @@ only the bracketed values substituted:
   <strong>By <a href="https://alimkarim.com/">Md. Alim Ul Karim</a></strong> — Chief Software Engineer, <a href="https://riseup-asia.com/">Riseup Asia LLC</a><br/>
   <a href="https://www.linkedin.com/in/alimkarim">LinkedIn</a> ·
   <a href="https://stackoverflow.com/users/513511/md-alim-ul-karim">Stack Overflow</a> ·
-  <a href="https://github.com/alimtvnetwork">GitHub</a> ·
+  <a href="https://github.com/karim-california">GitHub</a> ·
   <a href="docs/author.md">Full bio</a>
 </p>
 ```

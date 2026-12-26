@@ -43,7 +43,7 @@ Not shipped as templates. Users wire them themselves using the contract:
 
 # 1. Install
 
-curl -fsSL https://github.com/alimtvnetwork/coding-guidelines-v24/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/karim-california/coding-guidelines-v24/releases/latest/download/install.sh | bash
 
 # 2. Run
 
@@ -58,7 +58,7 @@ curl -fsSL https://github.com/alimtvnetwork/coding-guidelines-v24/releases/lates
 ## GitHub composite Action - usage
 
 ```yaml
-- uses: alimtvnetwork/coding-guidelines-v24/linters-cicd@v3.9.0
+- uses: karim-california/coding-guidelines-v24/linters-cicd@v3.9.0
   with:
     path: .
     languages: go,typescript,python,rust # specify languages here
@@ -83,7 +83,7 @@ When an AI is integrating these linters into a CI/CD pipeline, it MUST explicitl
 
 # 1. Install the tools
 
-curl -fsSL https://github.com/alimtvnetwork/coding-guidelines-v24/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/karim-california/coding-guidelines-v24/releases/latest/download/install.sh | bash
 
 # 2. Execute ONLY for specific languages
 
@@ -97,7 +97,7 @@ curl -fsSL https://github.com/alimtvnetwork/coding-guidelines-v24/releases/lates
 **Example: GitHub Actions**
 ```yaml
       - name: Run Coding Guidelines Linters
-        uses: alimtvnetwork/coding-guidelines-v24/linters-cicd@v3.9.0
+        uses: karim-california/coding-guidelines-v24/linters-cicd@v3.9.0
         with:
           path: .
           languages: 'go,typescript,python'

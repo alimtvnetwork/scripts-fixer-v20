@@ -1,11 +1,13 @@
 ---
 name: gitmap
-description: "Autonomous developer companion and CLI for ultra-fast repository scanning, polyglot automation (AUM), pipeline self-healing, process management, and coding guideline enforcement."
+description: >-
+  Autonomous developer companion and CLI for ultra-fast repository scanning, polyglot automation (AUM),
+  pipeline self-healing, process management, coding guideline enforcement, and OS workstation hygiene and optimization.
 ---
 
 # GitMap Autonomous Engineering Skill
 
-> **Invocation:** `@[gitmap](file;.agents/skills/gitmap)`
+> **Invocation:** `@[gitmap](directory;.agents/skills/gitmap)`
 
 ## Non-Negotiable Command Replacement Matrix (DO NOT USE X; USE GITMAP Y)
 
@@ -30,7 +32,7 @@ All AI agents operating within GitMap-managed repositories MUST strictly adhere 
 | ❌ Raw `bash -c "..."` or `sh -c "..."` | ✅ `gitmap bash "<cmd>"` or `gitmap bash -c "<cmd>"` | Uniform POSIX execution with cross-platform environment isolation across Windows, macOS, and Linux. |
 | ❌ Multi-repo `git status` loops or manual directory scanning | ✅ `gitmap status --dirty` / `gitmap status --json` / `gitmap st` | Single-shot multi-repository audit matrix displaying dirty counts, ahead/behind branches, and uncommitted stashes. |
 | ❌ `gh auth login` interactive prompts or plaintext `.env` files | ✅ `gitmap login --web`, `gitmap login --status`, `gitmap login --token <PAT>` | Token validated via GitHub API before writing; auto-resolved for all clone, pull, and push commands. |
-| ❌ Ad-hoc `git config --global user.name` / `user.email` or manual shell identity toggling for bots | ✅ `gitmap login set global ai-auto` or `gitmap login set ai-auto [agent-name]` | Locks standardized AI automation bot credentials (`gitmap automation bot - runs autonomously <info@rgitmap.com>` or named agent persona) machine-wide or per-repo with automatic original user backup. |
+| ❌ Ad-hoc `git config --global user.name` / `user.email` or manual shell identity toggling for bots | ✅ `gitmap login set global ai-auto` or `gitmap login set ai-auto [agent-name]` | Locks standardized AI automation bot credentials (`gitmap-bot <info@rgitmap.com>`) machine-wide or per-repo with automatic original user backup. |
 | ❌ Manual commit author flags (`git commit --author="..."`) or uncredited subagent commits | ✅ `gitmap cpf/cpb/cpc/cfr/cpr --ai-agent <name>` | Attaches designated subagent identity to commit provenance, Git author metadata, Split-DB telemetry, and cognitive heatmap tables. |
 | ❌ Raw `git pull`, `git pull origin <branch>`, `git pull --rebase` | ✅ `gitmap pull [repo]` (or `gitmap pull` in current repo, alias `gitmap p`), `gitmap pull-all` (alias `gitmap pa`) | High-speed multi-phase pull with conflict detection, branch tracking, and auto-stash/rebase handling. TOTAL BAN on raw `git pull` without attempting `gitmap pull` first. |
 | ❌ Third brackets, lowercase conventional syntax, colons in arguments, or misusing commit verbs (`gitmap cpf "chore(release): ..."` or `gitmap cpf "[module]: feat: ..."` or `git commit -m "..."`) | ✅ `gitmap cpr "<module> - <summary>"` (release), `gitmap cpc "<module> - <summary>"` (chore), `gitmap cbf "<module> - <summary>"` (bug fix), `gitmap cfr "<module> - <summary>"` (refactor), `gitmap cpf "<module> - <summary>"` (feature) | Strict verb taxonomy: NEVER use `cpf` for releases, chores, or bugs. GitMap automatically prepends the sovereign type. TOTAL BAN on square brackets `[...]`, colons in arguments, raw `git commit`, and conventional prefixes (`chore(...)`, `feat(...)`, `fix(...)`) inside arguments. |
@@ -56,6 +58,22 @@ All AI agents operating within GitMap-managed repositories MUST strictly adhere 
 | ❌ `taskkill /F /PID <pid>`, `tasklist`, `kill -9`, raw `Stop-Process` | ✅ `gitmap kill <pid|name|:port> [--force] [--tree]` (alias: `gitmap terminate`), `gitmap ports [port]` | Safe cross-platform process termination with PID/port/name validation, caller self-protection guards, and graceful or forced two-stage shutdown. |
 | ❌ Manual pwsh "Move-Item ...; Copy-Item ...", taskkill + copy on locked running binaries | ✅ `gitmap swap-binary [--from <path>] [--to <path>] [--kill] [--reopen]` | Safely generates an OS script (.ps1 or .sh), closes locking PIDs, rotates active binary to .old, copies new binary, and reopens/verifies version without locked file crashes. |
 | ❌ Raw directory inspection of Tauri apps (`dir src-tauri`, `Get-ChildItem src-tauri`) | ✅ `gitmap lf src-tauri`, `gitmap aum search "<pattern>" src-tauri`, `gitmap pe -f tauri` | High-speed directory inventory and pipeline error filtering optimized for Tauri/Rust desktop projects. |
+| ❌ Ad-hoc manual OS temp file deletion (`Remove-Item $env:TEMP\*`, `rm -rf /tmp/*`), terminal history clearing, or unmanaged temp sweeps | ✅ `gitmap os clean [temp\|dev\|sys\|terminal] [-n] [-v]` (alias `gitmap os clear`) | Multi-platform OS cache and temp cleaner purging temp files, crash dumps, system thumbnail caches, and shell history with dry-run support. |
+| ❌ Manual developer cache purging (`npm cache clean --force`, `cargo clean` across directories, deleting `~/.pnpm-store` or Go build caches manually) | ✅ `gitmap os dev-clean [flags]` (aliases: `gitmap clean-dev`, `gitmap devtools clear`, `gitmap os dev clean`) | Discovers and purges developer tool caches across npm, pnpm, yarn, cargo, go, pip, and nuget, with `--root` scanning for stale `target/` and `dist/` build artifacts, `--older-than <dur>`, and tree visualization. |
+| ❌ Manually deleting AI agent scratch spaces, `.ai-memory/temp-agents`, or dumping Antigravity brain caches by hand | ✅ `gitmap os ai-clean [flags]` (alias: `gitmap ai-clean`) | Safely scans and purges Antigravity brain caches, system generated tasks, OS temp AI dumps, and GitMap installer temp caches with interactive confirmation or `--yes`. |
+| ❌ Running multiple uncoordinated cleanup scripts or manual PowerShell disk defragmentation / cleanup loops | ✅ `gitmap os optimization [-y]` (aliases: `gitmap os optimize-update`, `gitmap os optimize`, `gitmap os opt-update`) | Unified workstation optimization suite: interactive or unattended (`--yes`) execution performing Antigravity chat retention pruning (`--max-age-days N`), temp clearance, editor/tool cache purging, browser profile caches, squirrel app cleanup, DNS flush, recycle bin clearance, and disk space reclamation on C:. |
+| ❌ Deleting Antigravity conversation databases or editing `conversation_summaries.db` by hand (causing database corruption or orphaned brain directories) | ✅ `gitmap os agy clear [flags]` (alias: `gitmap os agy-clear`) | Deep purge of Antigravity conversation databases and brain folders, safely preserving running/locked sessions and `--protected-ids` without corrupting SQLite summaries or FTS indexes. |
+| ❌ Ad-hoc Python repo cloner/synchronizer (`sync_repos.py`) or PowerShell scripts for cloning repo lists | ✅ `gitmap repo-clone-sync [file] [-d <dir>] [-w <N>] [--dry-run]` (alias: `gitmap rcs`) | High-performance Go parallel SSH cloner supporting `.json`, `.md`, `.txt` with auto-detection, URL conversion, target persistence, and terminal reporting. |
+| ❌ Manual editing of Notepad++ `stylers.xml` or copying theme files by hand / Python scripts | ✅ `gitmap notepad theme-add [size]` or `gitmap notepad font <size>` | Automated native Go installation of Photon High Contrast theme, `stylers.xml` synchronization, and flexible font size adjustment (`16pt`, `18pt`). |
+| ❌ Querying disk usage and partition mounts via PowerShell `Get-PSDrive` or raw `df -h` | ✅ `gitmap os storage` or `gitmap os disk` (alias: `gitmap storage`) | Instant drive space, partition status, and mount point telemetry with formatted ANSI cards and storage utilization metrics. |
+| ❌ Running legacy `29-cloudstrike-logs/` scripts or raw CrowdStrike / Game Bar AppX queries | ✅ `gitmap cloudstrike <status\|scan\|correlate\|history\|ls\|export\|inspect\|investigate\|commands\|gamebar\|setup\|doctor>` (aliases: `cloud-strike`, `csl`, `falcon`) & MCP `gitmap_cloudstrike` | Native Go Falcon Event ID 3 correlation, Devin session matching, Game Bar AppX toggle (safe `isDryRun = true` default), and `cloudstrikedb` Split-DB persistence. |
+| ❌ Legacy `conversation_repository.py` or manual Devin `.jsonl` / Copilot `chatSessions/*.json` parsing | ✅ `gitmap cursor <list\|extract\|export\|transition\|analytics> [--format devin-jsonl\|copilot-json]` & MCP `gitmap_cursor` | Native Go stream parsing, `devin-jsonl` / `copilot-json` export, any-to-any tool transitions, and unified cross-tool analytics (`cursor`, `antigravity`, `devin`, `copilot`). |
+| ❌ Manual bug tracking or un-scored defect notes | ✅ `gitmap bug record --title "..." [--stack-trace "..."]`, `gitmap bug rca <id>`, `gitmap bug stats` & MCP `gitmap_bug_record` | Structured `ErrorsTelemetry` + origin frame extraction, 4-part RCA lifecycle (`RcaStateType`), and deterministic `CalculateRcaScore` telemetry in `.gitmap/bugs.db`. |
+| ❌ Ad-hoc SQLite queries or manual CSV/Markdown table dumps on domain DBs | ✅ `gitmap db stats [--db <alias>]`, `gitmap db query "<SQL>" --db <alias> --format json\|csv\|md --out <file>` | Read-only Split-DB stats and multi-format exports across domain aliases (`bug`, `cloudstrike`, `muse`, `vmware`, `agyopt`, `cursormem`, plus core aliases). |
+| ❌ Legacy `muse.py` injection or manual CDP inspection without Web UI telemetry | ✅ `gitmap muse inject` & Muse Web UI (`/muse`, `/api/muse/status`, `/api/muse/chats`, `/api/muse/inject`, `/api/muse/doctor`) | Unified React UI + Go HTTP API for fleet account status, cached IndexedDB chats, and SHA-256 deduplicated prompt injection. |
+| ❌ Ad-hoc GitLab release packaging or unverified manual binary replacement | ✅ `scripts/deploy-gitlab.ps1`, `scripts/deploy-gitlab.sh`, `03-ai-scripts/78-gitmap-gitlab-deploy.py`, `gitmap update --url <manifest-url>`, `gitmap self-update --url <manifest-url>`, `gitmap self-deploy` | Enforces version gate, `.zip` + `.7z.*` chunking, `binary-info.json` + HTTP 200 verification, custom manifest URL updates, and atomic self-deploy with `.old` rollback. |
+| ❌ Writing, committing, or syncing into external `setup` (`lxdc/setup`) | ✅ Strictly read-only unless explicitly requested by user (`IsNonOwnedRepo` & `EXCLUDED_REPOS = {"setup", "lxdc/setup"}`) | Prevents accidental writes or template propagation into external `setup` repo during `gitmap sync` or `03-ai-scripts/76-sync-shared-from-gitmap.py`. |
+| ❌ Ad-hoc scripts or manual deletes across `.ai-memory/` and `02-spec/` | ✅ `gitmap consolidate <audit\|plan\|prompt\|apply\|verify>` (`aimem`, `ai-memory`, `compact-memory`) | Pure-Go `consolidatedb` Split-DB compaction, backup-gated `--execute` guard, protection locks, `what-to-read <= 25 KB` trimmer, and code-vs-spec drift probes. |
 
 ---
 
@@ -102,8 +120,8 @@ All styles automatically print Tokyo Night formatted lines with gutter line numb
 - `gitmap login --token <PAT>` — Non-interactive token ingestion (pre-validated against `api.github.com/user` before saving to global git config).
 - `gitmap login --token <PAT> --no-verify` — Offline token ingestion without network probe.
 - `gitmap login --status` — Displays current masked credential state and active user.
-- `gitmap login set global ai-auto` — Locks workstation-global Git identity to `gitmap automation bot - runs autonomously <info@rgitmap.com>` while safely preserving the original developer identity in `original_user.json`.
-- `gitmap login set ai-auto [agent-name]` — Locks Git identity to `gitmap automation bot - <agent-name> - runs autonomously <info@rgitmap.com>` (defaults to `gitmap automation bot - runs autonomously <info@rgitmap.com>` if agent name omitted).
+- `gitmap login set global ai-auto` — Locks workstation-global Git identity to `gitmap-bot <info@rgitmap.com>` while safely preserving the original developer identity in `original_user.json`.
+- `gitmap login set ai-auto [agent-name]` — Locks Git identity to `gitmap-bot <info@rgitmap.com>` while recording the active agent in telemetry.
 - `gitmap token list` — Resolves active GitHub token and shows credential origin.
 - `gitmap logout` — Purges stored GitHub credentials from Git global configuration.
 
@@ -145,11 +163,16 @@ All styles automatically print Tokyo Night formatted lines with gutter line numb
 - `gitmap rc file <filepath> [--repo <name>]` — Copies reusable script into `repo-cache` (`repo-storage`) and auto-pushes.
 - `gitmap rc folder <folderpath> [--repo <name>]` — Copies reusable fixture directory into `repo-cache`.
 - `gitmap rc text "<content>" --slug <slug> --ext <.ps1|.py>` — Writes test harnesses into `repo-cache` for permanent cross-repo reuse.
+- `gitmap rc heatmap [status|tree|live|sync]` / `gitmap rc agent [status|tree|live|sync]` — Multi-agent execution tree tracking, conflict-free SQLite sync, in-flight action logging, and live visualization inside `repo-cache` (or local fallback).
 - `gitmap cd rs` / `gitmap cd rc` — Navigates directly to `repo-secrets` or `repo-cache`.
 
 ### 5. High-Performance Automation (AUM) & File Discovery
-- `gitmap aum search "<pattern>" [dir] [--ext <ext>] [-r] [-i]` (alias: `gitmap aum grep`) — Multi-core streaming live search with lazy regex and binary filtering. ALWAYS scope with target `[dir]` and `--ext`. Replaces slow PowerShell `Select-String`, `Get-ChildItem -Recurse`, and `git grep`. TOTAL BAN on PowerShell `Select-String`, `rg`, `ripgrep`, and `git grep`.
+- `gitmap aum search "<pattern>" [dir] [--ext <ext>] [-r] [-i] [-l <limit>]` (alias: `gitmap aum grep`) — Multi-core streaming live search with lazy regex and binary filtering. ALWAYS scope with target `[dir]` and `--ext`. Replaces slow PowerShell `Select-String`, `Get-ChildItem -Recurse`, and `git grep`. TOTAL BAN on PowerShell `Select-String`, `rg`, `ripgrep`, and `git grep`.
   * **Named-Flag Support:** Fully supports `--query <pattern>` (or `-q <pattern>`, `--pattern <pattern>`) and `--root <dir>` (or `--dir <dir>`, `-d <dir>`, `--path <dir>`, `-p <dir>`) in any argument position (e.g. `gitmap aum search --root "cli" --query "cmdpipeline"`, `gitmap aum search --query "func Run" --dir cli -e .go`). Positional and named flags can be freely interchanged.
+  * **Flexible Extension Syntax & Wildcards:** Supports `-e <ext>`, `--ext <ext>`, `--extension <ext>` (e.g. `-e .go`, `--ext go`, `-ext *.go`, `-ext *.go,.md`, `-e .go,.ts`, `-e go,ts`). Leading dot or wildcard asterisk `*` is stripped and normalized automatically; multiple comma-separated extensions are split cleanly, and matching is case-insensitive.
+  * **Match Truncation Limit:** Supports `-l <N>`, `--limit <N>` to display only the top $N$ matching lines with a clear truncation notice (e.g. `gitmap aum search "txt" -p cli -ext *.go,.md -limit 5`).
+  * **PowerShell Profile Safety:** Shell wrapper passes all flags and parameters directly via `@args` without Advanced Function parameter binding, completely preventing `-e` collisions with PowerShell's `-ErrorAction` / `-ErrorVariable`.
+  * **MCP Tool Integration:** Native MCP tool `gitmap_aum_search` directly supports optional `"ext"` filter (e.g. `{"query": "cursor", "path": "cli", "ext": ".go"}`).
 - `gitmap aum search-commits "<pattern>" [path] [-S] [--grep] [-n limit] [--oneline]` (aliases: `gitmap aum commits`, `gitmap aum search-history`) — High-speed native Go git commit search engine. Supports pickaxe code changes (`-S`), commit message grep (`--grep`), path filtering, and compact oneline display without invoking Python interpreters or slow shell loops.
 - `gitmap log -S "<pattern>" [path]` — Native Tokyo Night formatted git log pickaxe search.
 - `gitmap search "<query>" [--limit <n>]` — Instant SQLite cached symbol & keyword search across scanned repositories using DH2D split-db hot cache (also accepts `--query <q>`, `-q <q>`, `--pattern <p>`, `--root <r>`).
@@ -209,7 +232,7 @@ Disciplined atomic commit workflow enforcing hyphen-separated messages (`<Module
   `gitmap cpr "v2.18.0 - bump minor version and update changelog"`
 - `gitmap pcp "<Module> - <summary>"` — Pull latest with rebase, stage all, commit, and push with preflight verification:
   `gitmap pcp "Skills - sync cross-platform runner templates"`
-- `gitmap cpf/cpb/cpc/cfr/cpr "<Module> - <summary>" --ai-agent <name>` — Attaches designated subagent identity (e.g. `--ai-agent "worker-01"`) to commit author metadata, GitMap Split-DB commit history (`repodb/commit_history.db`), and cognitive heatmap tables (`repodb/heatmap.db`). Default author becomes `gitmap automation bot - <name> - runs autonomously <info@rgitmap.com>`:
+- `gitmap cpf/cpb/cpc/cfr/cpr "<Module> - <summary>" --ai-agent <name>` — Attaches designated subagent identity (e.g. `--ai-agent "worker-01"`) to commit author metadata, GitMap Split-DB commit history (`repodb/commit_history.db`), and cognitive heatmap tables (`repodb/heatmap.db`). Default author is `gitmap-bot <info@rgitmap.com>`:
   `gitmap cpf "Module - implement feature" --ai-agent "worker-01"`
 - `gitmap merge-right <left> <right> [-y]` (alias `gitmap mr`) — One-way file-level merge writing only into RIGHT.
 - `gitmap merge-left <left> <right> [-y]` (alias `gitmap ml`) — One-way file-level merge writing only into LEFT.
@@ -454,6 +477,14 @@ GitMap provides a native pure Go RFC 6455 WebSocket client and JavaScript evalua
 - `gitmap ram` — Live & 5s cached memory capacity, free/used MB, and visual utilization meter.
 - `gitmap network [--json]` — Network adapter configuration, IPs, MAC addresses, link speeds, and throughput metrics.
 
+### 12. OS Maintenance, Workstation Hygiene & Workstation Optimization
+- `gitmap os clean [temp|dev|sys|terminal] [flags]` (alias: `gitmap os clear`) — OS cache cleaner purging temp directories, crash reports, logs, thumbnail caches, and shell history. Supports `-n, --dry-run` and `-v, --verbose`.
+- `gitmap os dev-clean [flags]` (aliases: `gitmap os dev clean`, `gitmap clean-dev`, `gitmap devtools clear`, `gitmap devclean`) — Discovers and purges developer tool caches across npm, pnpm, yarn, cargo, go, pip, and nuget. Supports `--root <dir>` for stale `target/` and `dist/` scanning, `--older-than <dur>`, `-f, --force`, `-t, --tree`, `-n, --dry-run`, `-y, --yes`, `--json`, and `--only <cats>`.
+- `gitmap os ai-clean [flags]` (aliases: `gitmap ai-clean`, `gitmap aiclean`, `gitmap clean-ai`) — Scans and purges Antigravity brain caches, system-generated tasks, OS temp AI dumps, and GitMap installer temp caches. Supports `-n, --dry-run`, `-y, --yes`, and `--json`.
+- `gitmap os optimize-update [flags]` (aliases: `gitmap os optimize`, `gitmap os opt-update`) — Full workstation optimization suite. Retires chats older than `--max-age-days N` (default 5; open and locked chats stay), cleans temp directories, purges editor/tool caches, deletes stale build targets under `--root`, cleans dev package caches, runs optional repo scan, and reclaims drive space on C:. Supports `-y, --yes`, `-n, --dry-run`, `--json`, `--read-all <project>`, and `--protected-ids <id>`.
+- `gitmap os agy clear [flags]` (alias: `gitmap os agy-clear`) — Deep purge of Antigravity conversations and brain directories while preserving locked/active chats and `--protected-ids`. Age does not matter; fresh chats are removed too. Supports `-y, --yes`, `-n, --dry-run`, and `--json`.
+- `gitmap os storage` / `gitmap os disk` (aliases: `gitmap os space`, `gitmap storage`) — Drive storage usage, partition capacities, mount point telemetry, and Split-DB database file listings.
+
 ---
 
 ## Autonomous AI Identity & Agent Attribution
@@ -461,12 +492,12 @@ GitMap provides a native pure Go RFC 6455 WebSocket client and JavaScript evalua
 Autonomous multi-agent swarms (e.g. V6 and V7 orchestrators) and automated pipelines require distinct identity tracking and commit provenance to differentiate automated AI agent contributions from human developer work.
 
 ### 1. Identity Locking Commands
-- `gitmap login set global ai-auto`: locks global Git identity to `gitmap automation bot - runs autonomously <info@rgitmap.com>`. Safely backs up original human developer credentials to `original_user.json` before applying changes.
-- `gitmap login set ai-auto [agent-name]`: locks Git identity to `gitmap automation bot - <agent-name> - runs autonomously <info@rgitmap.com>` (e.g. `gitmap login set ai-auto muse` sets `gitmap automation bot - muse - runs autonomously <info@rgitmap.com>`). If no agent name is specified, defaults to `gitmap automation bot - runs autonomously <info@rgitmap.com>`.
+- `gitmap login set global ai-auto`: locks global Git identity to `gitmap-bot <info@rgitmap.com>`. Safely backs up original human developer credentials to `original_user.json` before applying changes.
+- `gitmap login set ai-auto [agent-name]`: locks Git identity to `gitmap-bot <info@rgitmap.com>` while recording the active agent in telemetry.
 
 ### 2. Semantic Commit Provenance with `--ai-agent`
 - `gitmap cpf/cpb/cpc/cfr/cpr --ai-agent <name>`: attaches designated subagent identity to commit and Split-DB heatmap tables.
-- Example: `gitmap cpf "Module - implement feature" --ai-agent "worker-01"` automatically sets the author to `gitmap automation bot - worker-01 - runs autonomously <info@rgitmap.com>` if `--author` was omitted, recording `meta.AIName` and `meta.IsAIMode`.
+- Example: `gitmap cpf "Module - implement feature" --ai-agent "worker-01"` sets the author to `gitmap-bot <info@rgitmap.com>` if `--author` was omitted, recording `meta.AIName` and `meta.IsAIMode`.
 
 ### 3. Heatmap Attribution Mechanics
 GitMap cognitive heatmaps natively capture agent attribution across both local Split-DB (`repodb/heatmap.db` and `.ai-memory/heatmap.db`) and companion `repo-cache` databases:
@@ -1174,6 +1205,148 @@ gitmap swap-binary ./bin/gitmap --kill
 gitmap swap-binary --from ./dist/gitmap.exe --script-only
 ```
 
+### 18. OS Maintenance, Workstation Hygiene & Workstation Optimization
+Autonomous developer companion and workstation maintenance suite providing safe, cross-platform cache purging, developer tool cache cleanup, AI scratch space hygiene, unified optimization, Antigravity conversation management, and storage telemetry.
+
+```bash
+# 1. System Temp & OS Cache Cleaner (gitmap os clean)
+# Clean system temp directories, logs, crash dumps, and system thumbnail caches
+gitmap os clean
+
+# Preview temp files and space to be freed without deleting (dry-run)
+gitmap os clean --dry-run
+gitmap os clean -n
+
+# Detailed cleanup output with individual file reports
+gitmap os clean --verbose
+gitmap os clean -v
+
+# Target specific cleanup domains
+gitmap os clean temp                 # OS and user temporary directories
+gitmap os clean dev                  # Hand off directly to developer tools cache cleaner
+gitmap os clean sys                  # Linux package manager & system journal cleanup
+gitmap os clean terminal             # Shell history, console logs, and terminal caches
+
+# 2. Developer Tools & Package Manager Cache Cleaner (gitmap os dev-clean)
+# Discover and purge caches across npm, pnpm, yarn, cargo, go, pip, and nuget
+gitmap os dev-clean
+
+# Non-interactive developer cache clean bypassing confirmation prompt
+gitmap os dev-clean --yes
+gitmap os dev-clean -y
+
+# Preview space reclaimed without deleting
+gitmap os dev-clean --dry-run
+gitmap os dev-clean -n
+
+# Invalidate Split-DB cache and force fresh dynamic filesystem discovery
+gitmap os dev-clean --force
+gitmap os dev-clean -f
+
+# Render hierarchical directory tree view with file counts and sizes
+gitmap os dev-clean --tree
+gitmap os dev-clean -t
+
+# Output structured JSON summary for automated agent pipelines
+gitmap os dev-clean --json
+
+# Restrict cleanup to specific ecosystem categories
+gitmap os dev-clean --only go,cargo,npm,pnpm
+
+# Scan project trees for stale build targets (cargo target/, dist/, artifacts/)
+gitmap os dev-clean --root d:\work --older-than 30d
+gitmap os dev-clean --root /home/user/work --older-than 72h -y
+
+# Shorthand aliases for agent ergonomics
+gitmap clean-dev -y
+gitmap devtools clear -y
+gitmap os dev clean -n
+
+# 3. AI Temp & Agent Scratch Cleaner (gitmap os ai-clean)
+# Scan and purge Antigravity brain caches, system generated tasks, OS temp AI dumps, and GitMap installer temp caches
+gitmap os ai-clean
+
+# Preview AI cache files to be deleted without deleting
+gitmap os ai-clean --dry-run
+gitmap os ai-clean -n
+
+# Non-interactive AI cache cleanup bypassing prompt
+gitmap os ai-clean --yes
+gitmap os ai-clean -y
+
+# Output structured JSON summary of discovered AI cache categories
+gitmap os ai-clean --json
+
+# Shorthand alias
+gitmap ai-clean -y
+
+# 4. Workstation Optimization Suite (gitmap os optimize-update)
+# Full interactive optimization: age-window chat pruning, temp clearance, tool cache purging, stale target deletion, package manager cache cleanup, optional repo scan, and disk space reclamation
+gitmap os optimize-update
+
+# Unattended / non-interactive optimization suite (answers yes to prompts, uses default 5-day chat retention)
+gitmap os optimize-update --yes
+gitmap os optimize-update -y
+
+# Preview optimization plan and disk space calculations without modifying files
+gitmap os optimize-update --dry-run
+gitmap os optimize-update -n
+
+# Customize Antigravity chat retention age window (e.g. 7 days or 3 days; open and locked chats stay)
+gitmap os optimize-update --max-age-days 7 -y
+gitmap os optimize-update --max-age-days 3 --dry-run
+
+# Explicitly protect sensitive conversation IDs from retirement
+gitmap os optimize-update --protected-ids conv-id-1,conv-id-2 -y
+
+# Send automated read-all prompts to specific projects post-optimization
+gitmap os optimize-update --read-all gitmap,coding-guidelines -y
+
+# Specify project root for stale build targets and optional quiet repo scan
+gitmap os optimize-update --root d:\work -y
+
+# Output chat counts and run log as machine-readable JSON
+gitmap os optimize-update --json --dry-run
+
+# Shorthand aliases for fast CLI invocation
+gitmap os optimize -y
+gitmap os opt-update -y
+
+# 5. Antigravity Conversation Purge (gitmap os agy clear)
+# Deep purge of Antigravity conversations and brain directories while strictly preserving locked/active chats
+# (Distinct from optimize-update: age does not matter, fresh unopenable chats are removed too)
+gitmap os agy clear
+
+# Unattended / non-interactive purge bypassing confirmation prompt
+gitmap os agy clear --yes
+gitmap os agy clear -y
+
+# Preview chat counts to be removed and kept without deleting
+gitmap os agy clear --dry-run
+gitmap os agy clear -n
+
+# Protect specific conversation IDs during purge
+gitmap os agy clear --protected-ids conv-id-1,conv-id-2 -y
+
+# Output chat classification counts as JSON
+gitmap os agy clear --json --dry-run
+
+# Shorthand alias
+gitmap os agy-clear -y
+
+# 6. Drive Storage Usage & Disk Telemetry (gitmap os storage / gitmap os disk)
+# Inspect drive space, workspace path, system temp, and partition status
+gitmap os storage
+gitmap os disk
+
+# Inspect registered Split-DB database storage sizes and query metrics
+gitmap os storage list
+gitmap storage ls
+
+# Inspect disk space telemetry and utilization metrics
+gitmap os storage space
+```
+
 ---
 
 ## Skill Activation Bands & Guardrails (When to Use GitMap)
@@ -1188,6 +1361,7 @@ gitmap swap-binary --from ./dist/gitmap.exe --script-only
 - Querying, mutating, or serving SQLite Split-DB architectures (`gitmap db-read`, `gitmap db-find`, `gitmap db-view`).
 - Downloading screenshot assets (`gitmap prnt`) or fetching remote URLs with caching (`gitmap url read`).
 - Safe process termination (`gitmap kill`) and binary rotation (`gitmap swap-binary`).
+- Performing OS maintenance, developer cache cleaning, AI scratch purging, and workstation optimization (`gitmap os clean`, `gitmap os dev-clean`, `gitmap os ai-clean`, `gitmap os optimize-update`, `gitmap os agy clear`, `gitmap os storage`).
 
 ### ⛔ When NOT to Use / Out of Bounds (Red Band)
 - Subagents must NEVER execute raw `git` commands (`git commit`, `git add`, `git push`, `git checkout`); only the lead orchestrator invokes GitMap semantic commit verbs.
@@ -1281,7 +1455,7 @@ AI agents are STRICTLY PROHIBITED from running ad-hoc Python subprocess snippets
   👉 **MANDATORY REPLACEMENT:** `gitmap aum search "<pattern>" [path] [--ext <ext>]` or native MCP tool `gitmap_aum_search`.
 - ✅ **MANDATORY MCP SERVE FIRST:** When operating inside an MCP-enabled IDE (Google Antigravity, Cursor, Claude Desktop), start and interact with `gitmap mcp serve` first. It serves on HTTP port 8765 (with automatic failover to 8766, 8767), displays active running info, and subsequent calls exit immediately without pausing. Utilize the native 17 MCP tools (`gitmap_aum_search`, `gitmap_find`, `gitmap_cat`, `gitmap_log`, etc.) for zero-disk, sub-millisecond workspace exploration.
 
-22. **Total Ban on Ad-Hoc Python Database Scripts Querying SQLite / Antigravity Databases:**
+23. **Total Ban on Ad-Hoc Python Database Scripts Querying SQLite / Antigravity Databases:**
 - **❌ BANNED:** Creating scratch Python scripts (e.g. `check_summaries.py`, `query.py`, `brain/.../scratch/*.py`) or executing inline Python one-liners (`python -c "import sqlite3..."`, `gitmap py -c "import sqlite3..."`) to query `conversation_summaries.db`, `gitmap.db`, or any Split-DB SQLite database.
 - 👉 **MANDATORY REPLACEMENTS:**
   - `gitmap dbsql "<SQL>" --path <alias|path> [--json]` (direct SQL execution; flags: `--path` / `-p`, `--db` / `-d`, `--json` / `-j`; aliases: `dbsql`, `db-sql`, `dbs`)
@@ -1291,7 +1465,7 @@ AI agents are STRICTLY PROHIBITED from running ad-hoc Python subprocess snippets
   - **Supported System Aliases:** `--path remediation` (`repodb/remediation.db`), `--path agy` (`conversation_summaries.db`), `--path master` (`gitmap.db`), `--path heatmap` (`heatmap.db`), `--path pipeline` (`pipeline/sql.db`), `--path tasks` (`tasks/sql.db`).
   - See `@[ai_code_execution_restrictions](file;.agents/rules/ai_code_execution_restrictions.md)` for full specifications.
 
-23. **Mandatory Heatmap Inspection & Auto-Touch on File Read (Zero UDFs):**
+24. **Mandatory Heatmap Inspection & Auto-Touch on File Read (Zero UDFs):**
 - Whenever an AI agent begins reading, inspecting, or analyzing a source code file or specification during troubleshooting, research, or planning, the agent SHOULD use:
   ```bash
   # Inspect and automatically touch heatmap (Zero UDF flags needed):
@@ -1304,7 +1478,7 @@ AI agents are STRICTLY PROHIBITED from running ad-hoc Python subprocess snippets
 - The file content is printed directly to the terminal, and the heatmap record is stored atomically in SQLite.
 - **TOTAL BAN on ad-hoc Python reading:** `gitmap py -c "lines = open('...').readlines()"` is strictly prohibited. Use `gitmap heatmap <filepath>` or `gitmap cat <filepath>`.
 
-24. **Total Ban on Ad-Hoc Python Shutil Scripts, PIL/Pillow Invocations, and PowerShell Image Copying:**
+25. **Total Ban on Ad-Hoc Python Shutil Scripts, PIL/Pillow Invocations, and PowerShell Image Copying:**
 AI agents are STRICTLY PROHIBITED from running ad-hoc Python one-liners, PowerShell pipeline scripts, or Bash utilities to copy, move, inspect, or stage image files and screenshots into documentation.
 - ❌ **BANNED:** `python -c "import os, shutil; os.makedirs('assets/screenshots', exist_ok=True); shutil.copyfile('...', 'assets/screenshots/shot.png')"`
   👉 **MANDATORY REPLACEMENT:** `gitmap image transfer "<src>" assets/screenshots/shot.png --markdown`
@@ -1312,6 +1486,163 @@ AI agents are STRICTLY PROHIBITED from running ad-hoc Python one-liners, PowerSh
   👉 **MANDATORY REPLACEMENT:** `gitmap image transfer "<src>" assets/screenshots/shot.png`
 - ❌ **BANNED:** `python -c "from PIL import Image; im = Image.open('...'); print(im.size)"`
   👉 **MANDATORY REPLACEMENT:** `gitmap image transfer "<file>" --inspect` (or `gitmap cat "<file>" --info`)
-- ❌ **BANNED:** Markdown image embeds with absolute paths: `![Shot](D:\work\gitmap\assets\screenshots\shot.png)` or `![Shot](file:///C:/Users/...)`
+- ❌ **BANNED:** Markdown image embeds with absolute paths or `file://` URIs (`/<user>/.../shot.png` or `file:///<drive>/...`)
   👉 **MANDATORY REPLACEMENT:** Strict relative repository paths only: `![Shot](assets/screenshots/shot.png)` or `![Shot](assets/<name>.png)`. Absolute Windows drive letters (`C:\`, `D:\`), Unix absolute roots (`/home/...`), and `file:///` URIs are AGGRESSIVELY FORBIDDEN.
 
+26. **Total Ban on Manual OS Temp / Cache Deletion & Raw Manipulation of Antigravity Databases:**
+AI agents MUST NOT execute raw shell deletion commands (`rm -rf ~/.npm`, `rmdir /s /q $env:TEMP`, `Remove-Item`, etc.) or manually delete Antigravity conversation databases (`~/.gemini/antigravity/conversations/*.db`) and brain folders. Such ad-hoc deletions cause orphaned FTS rows, corrupted summaries, and locked file sharing violations. Agents MUST use native compiled GitMap OS maintenance commands: `gitmap os clean` for OS temp files; `gitmap os dev-clean` for developer package caches and stale targets; `gitmap os ai-clean` for ephemeral agent caches; `gitmap os optimize-update` (aliases: `gitmap os optimize`, `gitmap os opt-update`) for comprehensive workstation optimization; `gitmap os agy clear` (alias: `gitmap os agy-clear`) for purging old Antigravity conversations while preserving locked/active chats; and `gitmap os storage` / `gitmap os disk` for drive telemetry.
+
+27. **Native Cross-Platform Replacement for Legacy Repo-Cache Python/PowerShell Automation (`Spec 538`):**
+Never shell out to legacy Python or PowerShell scripts (`manage-vm.ps1`, `migrate-cursor-memories-conversations.py`, `muse.py`, `optimize_update.py`). Use the native cross-platform (Windows + Linux + macOS) Go subcommands and their matching MCP tools (`gitmap_os`, `gitmap_agy`, `gitmap_cursor`, `gitmap_muse`, `gitmap_vmware`):
+- **OS Optimization & Hygiene:** `gitmap os optimize-update [--only|--skip|--clean-xcode|--expand-blast-radius|--max-age-days 20]`, `gitmap os cargo-target`, `gitmap os clean-stray`, `gitmap os gh-desktop-sync`.
+- **Antigravity Chat Immunity & Cycle:** `gitmap agy doctor [--fix]`, `gitmap agy clear --min-convs 2 [--execute]`, `gitmap agy restore-sessions`, `gitmap agy cycle --min-turns 20`, `gitmap agy pin-common`, `gitmap agy halt-all`.
+- **Cursor Chat Memory & Cross-Tool Transition:** `gitmap cursor list|extract|memorize|pending|tree|verify|export|transition|serve|fetch|repair|prune`.
+- **Muse Automation, 2FA/OTP & Pins:** `gitmap muse status|ls|inject|pa|send-ssh|poll-ssh|register-ssh|quota|sync-permissions|harvest-websites|approve|login|onboard|pin|verify-shortcuts|doctor|heal|add-account`.
+- **VMware Standalone, Linked Clones & Snapshot Repair:** `gitmap vmware orchestrate|provision-all|vdisk|clone|compact|archive|audit|repair|verify|full-fix|history|ls --tree`.
+
+28. **Spec 539 Subsystems, GitLab Deployment & External `setup` Read-Only Invariant (`Spec 539`):**
+- **Permanent External `setup` Read-Only Rule:** Never write to, commit to, push to, or sync into the external `setup` repository (`lxdc/setup`) unless explicitly requested by the user. Both `IsNonOwnedRepo` (`cli/cmdsync/boundary.go`) and `EXCLUDED_REPOS = {"setup", "lxdc/setup"}` (`03-ai-scripts/76-sync-shared-from-gitmap.py`) reject `setup` targets by default.
+- **CloudStrike (`gitmap cloudstrike`, aliases: `cloud-strike`, `csl`, `falcon`):** Inspect CrowdStrike Falcon Event ID 3 detections, correlate blocked PowerShell runs with Devin CLI sessions, manage Xbox Game Bar AppX state, and persist runs in `cloudstrikedb` (`status|scan|correlate|history|ls|list|export|inspect|investigate|commands|gamebar|setup|doctor`). Matching MCP tool: `gitmap_cloudstrike` (mutating actions default to `isDryRun = true`).
+- **Devin CLI `.jsonl` & VS Code Copilot `chatSessions/*.json` (`gitmap cursor`):** Run `gitmap cursor analytics` for unified cross-tool conversation metrics (`cursor`, `antigravity`, `devin`, `copilot`) and `gitmap cursor export|transition --format devin-jsonl|copilot-json` (MCP `gitmap_cursor`).
+- **Bug Telemetry, 4-Part RCA & Weighted Scoring (`gitmap bug`):** Capture stack traces via `gitmap bug record --title "..." --stack-trace "..." [--telemetry "..."]`, attach/inspect 4-part RCA via `gitmap bug rca <bug-id> [--root-cause ...] [--evidence ...] [--fix ...] [--verify ...] [--state new|review|completed]`, and inspect aggregate telemetry/scores via `gitmap bug stats` (MCP `gitmap_bug_record` actions `rca`, `stats`).
+- **Split-DB Stats, Export Formats & Domain Aliases (`gitmap db`):** Run `gitmap db stats [--db <alias>] [--json]` for non-destructive table/row/size telemetry and `gitmap db query "<SQL>" --db <alias|path> --format table|json|csv|md [--out <file>]` across core and domain aliases (`bug`, `cloudstrike`, `muse`, `vmware`, `agyopt`, `cursormem`).
+- **Muse Web & React UI (`/muse`, `/api/muse/*`):** Inspect Muse fleet accounts, cached IndexedDB chats, and run `gitmap muse inject` via the React UI page `/muse` (`src/pages/MuseAutomation.tsx`) backed by `GET /api/muse/status`, `GET /api/muse/chats`, `POST /api/muse/inject`, and `POST /api/muse/doctor`.
+- **GitLab Deployment & URL Self-Update:** Deploy release bundles (`version.json` gate, `.zip` + `.7z.*` chunks, `binary-info.json`, `install.ps1`/`install.sh`, REST API fallback, HTTP 200 verification) via `scripts/deploy-gitlab.ps1`, `scripts/deploy-gitlab.sh`, and `03-ai-scripts/78-gitmap-gitlab-deploy.py`. Update binaries from custom manifests via `gitmap update --url <manifest-url>` / `gitmap update --manifest-url <url>` / `gitmap self-update --url <manifest-url>`, and build/swap locally with `gitmap self-deploy` (atomic swap, `--version` check, automatic `.old` rollback).
+
+29. **5-Minute Antigravity Manager / Antigravity Tools Watchdog & Reasoning Decision Tree (`Spec 554` / `Spec 760`):**
+- Manage and inspect the host-safe 5-minute OS watchdog scheduler (`AntigravityManagerWatchdog` on Windows Task Scheduler `/IT`, `com.antigravity.manager.watchdog` LaunchAgent on macOS, `antigravity-manager-watchdog.timer` on Linux) using `gitmap agm watchdog <status|run|tick|install|uninstall|enable|disable|daemon|logs> [--dry-run] [--json] [--interval 5m] [--limit 10]` (plus `agm watchdog ...` and `agm-ui watchdog-tick --source scheduled_task_5m`).
+- The pure Reasoning Decision Tree verifies all criteria before auto-launching `Antigravity Manager` or `Antigravity Tools`: enabled check -> taskbar / healthy tray UI absence (excluding bare `agm.exe` CLI and `watchdog-tick` workers) -> prior startup recorded (`has_started`) -> not cleanly closed by user (`!user_closed`, immune to deploy `WM_CLOSE` via `agm_deploy_marker.json`) -> no deploy/build lock in progress -> branches cleanly between `restart_after_deploy` (deploy/hash/mtime/version update detected) and `restart_after_unexpected_exit` (no update detected, unexpected crash/kill recovery).
+- Every tick logs structured JSONL (`logs/watchdog_decisions.jsonl`) and readable tree (`logs/watchdog.log`) under host `<agm-data-dir>`; every actionable recovery or backoff records a Markdown Reasoning Decision Tree notification row inside `notifications/category-system-update.db` (or `category-error-alert.db`).
+- `gitmap daemon run` throttles and evaluates `EvaluateWatchdogIfDue(5m)` inside `PollFunc`, and `gitmap agm install/update` wraps swaps with `MarkDeployStarted`/`MarkDeployCompleted`.
+
+30. **Spec 555 Pure-Go Parity, WebAuto CDP, MCP Probe & Setup Toolchain (`Spec 555`):**
+- **MCP Probe & `_npx` Repair:** `gitmap mcp probe [--timeout 12s] [--json]`, `gitmap mcp repair [--prewarm] [--dry-run]`, `gitmap mcp prewarm [--timeout 45s] [--dry-run]` (also `gitmap_webauto` `probe-mcp`/`prewarm-npx`). Healthy `_npx` hash directories are preserved during `gitmap os clean`.
+- **WebAuto Browser Automation (`webauto` Split-DB):** `gitmap webauto`, `gitmap gmail-web`, `gitmap outlook-web`, `gitmap fb-auto` (`--dry-run` default, `--execute`/`--apply` for mutations, `--dock` for `TrustedHTML`-safe Shadow DOM docks) + MCP `gitmap_webauto` (`webauto`).
+- **Setup Toolchain CLI & MCP (`CGO_ENABLED=0`):**
+  - `gitmap sslfix` (`ssl-fix`) / `gitmap_sslfix`: Enterprise CA export, `.pfx`/`.pem` bundle, `.npmrc` injection, port cleanup, TLS verify.
+  - `gitmap report` / `gitmap_report`: Multi-format `ReportDocument` renderer (Terminal, MD, JSON, JSONL, YAML, HTML) + `error-chain`.
+  - `gitmap jira` / `gitmap_jira` (`jira` Split-DB): OAuth 2.0 PKCE, REST v2/v3, ADF parser, `.ai-memory/jira/` export.
+  - `gitmap gradle` / `gitmap_gradle`: Wrapper/build diagnostics, fixer, Maven `pom.xml` to Groovy/Kotlin DSL converter.
+  - `gitmap nexus` / `gitmap_nexus` (`nexus` Split-DB): Nexus v3 REST client, `--offline` SQLite cache, secret masking, `.npmrc`/`pip.ini` generation.
+  - `gitmap sonar` / `gitmap_sonar`: Static AST/line scanner (`S1186`/`S1192`/`S106`), Quality Gate, `sonar-project.properties`, Cobertura `coverage.xml`.
+  - `gitmap testast` (`test-ast`, `vtest`) / `gitmap_testast`: AST test discovery, VTest runner, Playwright/Vitest codegen.
+  - `gitmap nosleep` (`os nosleep`) & `gitmap mic` (`os mic`) / `gitmap_cloudstrike` (`nosleep`/`mic`), `gitmap webform <export-py|replay|recording-report>`, `gitmap errors chain`, `gitmap bug score`, and `gitmap cloudstrike --requests --commands --gamebar-logs`.
+
+31. **Setup Parity & Repo-Cache Go Ports (`gitmap inbox`, `templates py`, `read-ai`, `cbm`, `pull deploy`):**
+- **Branch & Pull Automation:** `gitmap create-branch-from-master <branch>` (alias `cbm`, `branch create-from-master`) creates a clean branch from fast-forward synced `master`/`main` while preserving `.ai-memory` and syncing `.gitignore`. `gitmap pull deploy [<repo>]` pulls fast-forward updates, runs local deployment/build scripts, and syncs skills.
+- **Multi-Agent Chat Transfer & `.ai-memory` Read (`gitmap <devin|agy|copilot|opencode>` & `gitmap read-ai`):** Supports `read`, `rename`, `files`, `export` (`export-chat`), `export-all-chat`, `import`, and `import-all-chat` (`.zip` with SHA-256 `manifest.json` + Zip-Slip protection, `.json`, `.jsonl`, directory), plus MCP `gitmap_chat_session`.
+- **Sequential Python Starter (`gitmap templates py` / `gitmap py init`):** Scans `--dir` for `<NN>-*`, increments `max(NN)+1`, normalizes kebab-case slug, and scaffolds a full Split-DB / Playwright / LF / `<=15`L-fn Python project with `run.ps1`, `run.sh`, `config/config.seed.json`, and AST-enforced `tests/test_smoke.py`.
+- **Inbox Automation `22`/`23` (`gitmap inbox <gmail|outlook>` & MCP `gitmap_inbox`):** Staged `DRAFT` -> `APPROVED` -> `APPLIED` plans (`plan`, `approve-plan`, `apply-plan`), `150`-day WAL retention purge, `profiles`, SemVer `seed-config`, `audit-onboarding`, `labels`/`categories`/`rules`/`overlay`/`cleanup`/`export-sample`/`analyze-sample`/`history`/`undo`/`report`, `--incognito` zero-cookie unsubscribe launcher, and Outlook live `[role='switch']` IMAP toggle.
+- **Notepad++ DarkMode & WebView2 (`gitmap notepad theme-add`):** Installs `style-dark.css`, `NppMarkdownPanel.ini`, `markdown._preinstalled_DM.udl.xml`, WebView2 data directory, `darkTabUseTheme="yes"`, `npcShow="hide"`, `rightWidth="520"`, `--clean-scratch`, and `--all-instances`.
+- **Jira Multi-Auth, CloudStrike & WebForm Recorder:** `gitmap jira` supports `--email`+`--api-token`/`--basic`, `--cookie`, `--pat`, OAuth 2.0 PKCE, auto-failover with `lastStrategy`, comma/URL batching, `--only-parent`, and `--file`; `gitmap cloudstrike --no-color` toggles ANSI on bordered `REQUEST` panels; `gitmap webform list|sequences` inspects saved blueprints and detected repetitive sequences.
+
+32. **Plan 568 Terminal Examples (Multi-IDE Skills, Embedded CG, Containers, Generic Recorder, cPanel, Mind-Map, Presentations, Jira, Conflicts, VMware & Bug API):**
+```bash
+# Multi-IDE skill deployment (host Antigravity + isolated instances + Cursor/Devin/Copilot/OpenCode/JetBrains)
+gitmap skills deploy --targets all --global --dry-run --json
+gitmap skills deploy --targets all --global --workspace
+gitmap skills expose gitmap all
+
+# Self-contained Coding Guidelines & static checks
+gitmap cg check --json
+gitmap cg test --path . --json
+gitmap cg diff
+gitmap cg upgrade --dry-run
+
+# Embedded UI & GitLab self-update
+gitmap update --dry-run --json
+gitmap self-update --dry-run --json
+
+# Containers & Podman/Docker + Beyond Compare
+gitmap install podman --init-machine
+gitmap install bc --configure-git
+gitmap container status
+gitmap container doctor
+
+# Generic Per-Project Recorder, Datasets, Loops & Chaining
+gitmap webform project ls
+gitmap webform record --project acme --url https://example.com
+gitmap webform replay --project acme --dataset data.csv
+gitmap webform chain run --entry acme#login
+
+# cPanel Automation & Upload (memory-only cookies)
+gitmap cpanel help
+gitmap cpanel upload --zip app.zip --remote-dir public_html --dry-run
+gitmap cpanel deploy-wp --domain example.com --dry-run
+
+# Mind-Map & Presentations + PDF Export
+gitmap present create --title "Demo Deck" --theme tokyo-night
+gitmap present serve --port 8095
+gitmap present export-static --deck demo --out ./dist-deck
+gitmap present export-pdf --deck demo --out ./demo.pdf
+
+# Jira Write, Comments, Download & PR/MR Bridge
+gitmap jira create --project PROJ --dry-run
+gitmap jira comment list PROJ-123
+gitmap jira download PROJ-123
+gitmap jira pr ls
+
+# Conflict Engine (8 Branch Checks, 11 Solvers, Split-DB Snapshot Vault) & Pull Freshness
+gitmap conflict predict --base main
+gitmap conflict compare main
+gitmap resolve snapshots
+gitmap pull check-latest
+
+# VMware Disk/Network, Error Remediation & Repo-Cache Parity
+gitmap vmware hdd status
+gitmap vmware net status
+gitmap errors --last 5
+gitmap backup verify-live
+gitmap md extract --input spec.pdf --out ./spec.md
+
+# Universal Bug Recorder & bug-reporting-api Sync
+gitmap bug auth --status
+gitmap bug auth whoami --json
+gitmap bug auth switch --mode personal|fleet
+gitmap bug auth policy --require-personal=true|false
+gitmap bug provision-gitmap --dry-run
+gitmap bug fleet-cred export --recipient-pub <node.pub> --out gitmap-bug-fleet.gmenc
+gitmap bug fleet-cred import --in gitmap-bug-fleet.gmenc
+gitmap bug push --company acme --product web --zip --dry-run
+gitmap bug pull --company acme --product web
+gitmap bug resolved --company acme --product web
+gitmap bug sync --company acme --product web --dry-run
+gitmap bug mark-resolved --id 42 --status resolved --released-in v2.29.0
+
+# Zero-Secret RSA-4096 Credential Vault & Multi-Machine Remote Errors (Plan 571)
+# TOTAL BAN on passing plaintext passwords, emails, or cpsess tokens via AI/MCP/CLI argv.
+# Use profileRef only from AI/MCP; enroll secrets via masked TTY (`gitmap cred set`).
+gitmap cred list --json
+gitmap cred set <profileRef>
+gitmap cred export-system --json
+gitmap cred export --out system-vault.gmenc
+gitmap cred import --in system-vault.gmenc
+gitmap errors push --unsynced --json
+gitmap errors pull --limit 20 --json
+gitmap errors investigate <errorUuid> --json
+gitmap errors remote-stats --json
+gitmap errors remote-resolve <errorUuid> --note "fixed"
+
+# Parallel Multi-Query Batch AUM Search (Plan 573)
+# Replaces chained `gitmap aum search ...; echo "---TRACK---"; gitmap aum search ...` calls.
+# Runs concurrently in one process with single-flight directory walk caching and ---LABEL--- grouping.
+gitmap aum batch "BE::caliper-pitch-t110@BE" "SCRIPTS_TRACK::caliper-pitch-t110@scripts" "SRC_TRACK::caliper-pitch-t110@src" "EXISTING_ENUMS::class VisionTool@BE" "EXISTING_ENUMS::ToolCodeType@BE" "EXISTING_ENUMS::ToolCodeType@src"
+gitmap msearch --pattern "caliper-pitch-t110" --dirs "BE,scripts,src" --json
+# MCP tool: gitmap_aum_batch (accepts queries JSON array or newline/semicolon-separated specs, or pattern + dirs)
+
+# Standalone Multi-Instance Orchestration & Loop Runtime (Plan 582)
+# Pure-Go direct CDP + SQLite + transcript harvester (zero AGM runtime dependency).
+gitmap orchestrate ls --project gitmap --json
+gitmap orchestrate instances --json
+gitmap orchestrate send --instance exec-i --new-chat --wait --prompt "Audit cli/cmdloop"
+gitmap orchestrate relay --from-instance plan-i --to-instance exec-i --stage-role execute --new-chat --wait
+gitmap orchestrate chain --prompt "Audit" --stage "scan:p1:Scan repo" --stage "fix:e1:{{prev_output}}"
+gitmap orchestrate run --plan-instance p1 --execute-instance e1 --verify-instance v1 --blueprint --replan-on-fail --prompt "Ship feature"
+gitmap orchestrate pause|stop|cancel|resume|watch --session <id>
+gitmap loop ls --json
+gitmap loop instances --json
+gitmap loop run|step|resume|watch <workflowId> [--detach] [--auto-launch] [--from-start]
+gitmap loop start <workflowId> --wait|--detach
+gitmap loop retry <workflowId> --from-start
+# MCP tools: 41 gitmap_loop_* + 16 gitmap_orch_* (57 total); see gitmap-loop-and-orchestration skill.
+```

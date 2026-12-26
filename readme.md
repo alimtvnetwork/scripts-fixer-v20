@@ -16,7 +16,7 @@
 [![AI Models](https://img.shields.io/badge/AI%20Models-90-ef4444?logo=huggingface&logoColor=white)](scripts/43-install-llama-cpp/models-list.md)
 [![Changelog](https://img.shields.io/badge/Changelog-Latest-ec4899)](changelog.md)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows)
-[![Maintained](https://img.shields.io/badge/Maintained-Yes-22c55e)](https://github.com/alimtvnetwork/scripts-fixer-v20)
+[![Maintained](https://img.shields.io/badge/Maintained-Yes-22c55e)](https://github.com/karim-california/scripts-fixer-v20)
 
 *One command to set up your entire dev environment. No manual installs. No guesswork.*
 
@@ -29,38 +29,38 @@
 ### 🪟 Windows · PowerShell
 
 ```powershell
-irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex
 ```
 
 ### 🪟 Windows · PowerShell · skip latest-version probe
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1))) -NoUpgrade
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1))) -NoUpgrade
 ```
 
 ### 🐧 macOS · Linux · Bash
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.sh | bash
 ```
 
 ### 🐧 macOS · Linux · Bash · skip latest-version probe
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.sh | bash -s -- --skip-latest-probe
+curl -fsSL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.sh | bash -s -- --skip-latest-probe
 ```
 
 If PowerShell blocks scripts, use a process-only bypass for the current shell first:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex
 ```
 
 Or run the root installer inside a bypassed PowerShell process:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex"
 ```
 
 After installation, use `./run.ps1 -d` on Windows or `bash scripts-linux/run.sh --list` on Unix / macOS for the toolkit menu.
@@ -1860,12 +1860,12 @@ Console:
 
 ```powershell
 # Run the root bootstrap installer from this repo
-irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex
 
 # Run elevated when a script needs HKCR / Program Files access
 Start-Process powershell -Verb RunAs -ArgumentList @(
     '-NoProfile','-ExecutionPolicy','Bypass','-Command',
-    'irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex'
+    'irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex'
 )
 ```
 
@@ -1873,7 +1873,7 @@ Start-Process powershell -Verb RunAs -ArgumentList @(
 
 ```bash
 # Run the root bootstrap installer from this repo
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.sh | bash
 
 # Run with sudo only when a script needs root access
 sudo bash scripts-linux/run.sh install <keyword>
@@ -1889,7 +1889,7 @@ To open the full toolkit menu instead, use `./run.ps1 -d` on Windows or `bash sc
 ### Manual clone
 
 ```powershell
-git clone https://github.com/alimtvnetwork/scripts-fixer-v20.git scripts-fixer
+git clone https://github.com/karim-california/scripts-fixer-v20.git scripts-fixer
 cd scripts-fixer
 ```
 
@@ -1937,7 +1937,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
 For a single command without changing the current shell policy:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex"
 ```
 
 To make local scripts permanent for your user (still no admin):
@@ -2061,7 +2061,7 @@ A modular collection of **46 PowerShell scripts** that automate everything from 
 
 GitMap is a tiny CLI that prints a tree-view + branch/commit summary for any
 git repo. Script 35 wraps the upstream
-[`alimtvnetwork/gitmap-v28`](https://github.com/alimtvnetwork/gitmap-v28)
+[`karim-california/gitmap-v28`](https://github.com/karim-california/gitmap-v28)
 installer so it plugs into the toolkit's logging, devDir, and verification
 pipeline.
 
@@ -2069,18 +2069,18 @@ pipeline.
 
 ```powershell
 # Windows · PowerShell  (default install dir)
-irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex
 
 # Windows · PowerShell  (pass -InstallDir through irm | iex)
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1))) -InstallDir 'D:\tools\gitmap'
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1))) -InstallDir 'D:\tools\gitmap'
 ```
 
 ```bash
 # macOS · Linux · Bash  (default install dir = ~/.local/bin)
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh
 
 # macOS · Linux · Bash  (pass --dir through curl | sh)
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh -s -- --dir /opt/gitmap
+curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh -s -- --dir /opt/gitmap
 ```
 
 > The toolkit runner (`run.ps1` / `run.sh`) auto-resolves the install dir from
@@ -2129,7 +2129,7 @@ GITMAP_TAG=dev ./run.sh 35         # env-var alternative
 ==================== install-gitmap ====================
 [35] gitmap install directory: C:\dev-tool\GitMap
 [35] Using gitmap release tag: main
-[35] Resolved install URL: https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1
+[35] Resolved install URL: https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1
 [35] Preflight OK -- required commands present, installUrl validated (raw.githubusercontent.com).
 [35] Downloading gitmap installer from GitHub...
 [35] Running gitmap installer...
@@ -2150,9 +2150,9 @@ UNIX equivalent:
 
 ```text
 [35] gitmap release tag: main
-[35] resolved install URL: https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh
+[35] resolved install URL: https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh
 [35] Starting gitmap installer
-[35] Invoking: curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh
+[35] Invoking: curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh
 [35] Verifying 'gitmap --version' works in current session...
 [OK] [35] Verified: gitmap --version -> 3.181
 [35] gitmap binary path: /home/alim/.local/bin/gitmap
@@ -2169,8 +2169,8 @@ UNIX equivalent:
 ### Expected output — failure (404 / missing ref)
 
 ```text
-[35] Resolved install URL: https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/nope/install.ps1
-[XX] [Write-FileError] path=https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/nope/install.ps1
+[35] Resolved install URL: https://raw.githubusercontent.com/karim-california/gitmap-v28/nope/install.ps1
+[XX] [Write-FileError] path=https://raw.githubusercontent.com/karim-california/gitmap-v28/nope/install.ps1
      reason=Remote installer failed: The remote server returned an error: (404) Not Found.
             | hint: HTTP 404 -- installUrl points to a missing release/script.
                     Check 'installUrl' and 'releaseTag' in config.json.
@@ -2183,7 +2183,7 @@ UNIX equivalent:
 
 - Script readme: [`scripts/35-install-gitmap/readme.md`](scripts/35-install-gitmap/)
 - Linux runner: [`scripts-linux/35-install-gitmap/run.sh`](scripts-linux/35-install-gitmap/run.sh)
-- Upstream repo: <https://github.com/alimtvnetwork/gitmap-v28>
+- Upstream repo: <https://github.com/karim-california/gitmap-v28>
 
 ---
 

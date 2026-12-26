@@ -27,7 +27,7 @@ This note records what was created and shipped on 2026-10-29. Paths below are re
 
 ## Push denied
 
-These local commits are still unpushed because GitHub denied `alimtvnetwork`:
+These local commits are still unpushed because GitHub denied `karim-california`:
 
 - `alim.karim.profile` (19 commits)
 - `kubernetes-training-v1` (19 commits)

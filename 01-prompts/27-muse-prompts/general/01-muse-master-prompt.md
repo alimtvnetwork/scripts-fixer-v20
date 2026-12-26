@@ -34,14 +34,14 @@ SEVENZIP_INSTALL_LINUX          = sudo apt-get update && sudo apt-get install -y
 SEVENZIP_INSTALL_WINDOWS        = winget install --id 7zip.7zip -e --source winget
 MUSE_APPROVED_DOMAINS_COUNT     = 28
 MUSE_DIRECT_PROTOCOLS_COUNT     = 8
-GIST_PYTHON_PROMPT              = https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37
-GIST_WORDPRESS_PROMPT           = https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d
-GIST_ELEMENTOR_PROMPT           = https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8
-GIST_FOUNDATION_PROMPT          = https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da
-GIST_MEMORY_PROMPT              = https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316
-GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4
-GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35
-GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb
+GIST_PYTHON_PROMPT              = https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37
+GIST_WORDPRESS_PROMPT           = https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d
+GIST_ELEMENTOR_PROMPT           = https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8
+GIST_FOUNDATION_PROMPT          = https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da
+GIST_MEMORY_PROMPT              = https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316
+GIST_MUSE_GENERAL_PROMPT        = https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4
+GIST_MUSE_PRIVATE_PROMPT        = https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35
+GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb
 DEPLOY_SPEC_CANONICAL_PATH      = 01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md
 AGM_TEST_ORCHESTRATION_SKILL    = .agents/skills/agm-test-and-deploy-orchestration/skill.md
 WORKSPACE_ROOT             = ~/workspace/repos/
@@ -55,7 +55,7 @@ COMMIT_STYLE               = atomic-push
 > - **GitLab GitMap Deployment Script Runner Primary (Install + Publish):** Installs GitMap FIRST on every fresh node via `rup-gitlab/deploy-gitmap` (`install.sh` / `install.ps1`, with automatic `r-files/gitmap` fallback and SHA-256 verification) BEFORE GitHub login or cloning, eliminating source-build chicken-and-egg blockers. When releasing GitMap updates, publish via `03-ai-scripts/78-gitmap-gitlab-deploy.py` (`scripts/deploy-gitlab.{ps1,sh}`).
 > - **Complete Muse Approved Websites (28), Direct Network Protocols (8) & Button Approvals (Step 2.5):** Embeds all 28 approved domains (`approved_websites.json`), all 8 direct network protocols (`buttons.json`), all 5 OAuth/permission approval labels, and verified `gitmap muse` commands (`sync-permissions`, `harvest-websites`, `approve`, `onboard`, `doctor`) directly in both Private and General onboarding prompts.
 > - **Trailing Consolidated E2E & Deploy Orchestration (`agm-test-and-deploy-orchestration`):** When operating inside AGM-governed task queues, enqueue separate test manifests via `agm test enqueue --stdin` -> `agm test` so E2E/testing/deploy runs **once at the end** (`[AGM-CONSOLIDATED-E2E-TEST-AND-DEPLOY]` -> `agm test run --consolidated --force --parallel`), never mid-queue, and skip standalone LF-check loops.
-> - **Gist Synchronization & Fixed Handles:** Replaced broken `<your-github-user>` placeholders with live `alimtvnetwork` Gist URLs and aligned `74-publish-muse-gists.py` + `72-update-gist-prompts.py` to update existing Gists (`e75dbfc1ff43a8c8f88195f68e96a5f4`, `4d6e347794cedca220f78c1ad5a7dc35`, `029a817118a07a7ff270eb1d8b20a6eb`).
+> - **Gist Synchronization & Fixed Handles:** Replaced broken `<your-github-user>` placeholders with live `karim-california` Gist URLs and aligned `74-publish-muse-gists.py` + `72-update-gist-prompts.py` to update existing Gists (`e75dbfc1ff43a8c8f88195f68e96a5f4`, `4d6e347794cedca220f78c1ad5a7dc35`, `029a817118a07a7ff270eb1d8b20a6eb`).
 > - **`gitmap ea` Conflict Resolution & Clean Machine Invariant:** Embedded `gitmap ea` (`gitmap execute-all`) at task completion and on git divergence; enforce zero residual scratch/temp files on host.
 > - **Accurate CLI Auth & Version Checks:** Both `gitmap version` and `gitmap --version` are supported on current builds (`v6.707.0+`); use `gitmap login status` (subcommand, not `--status`), `gitmap token list`, `gh auth status`, `ssh -T git@github.com`, `glab auth status`, and `ssh -T git@gitlab.com`.
 > - **SSH Key Creation via GitMap First & HOME Fix:** Run `gitmap ssh create "<operator>-muse<sequence>-<tag>"` directly first (default `~/.ssh/id_rsa`, fallback `ssh-keygen`), copy to `/root/.ssh` when running as root, test `ssh -i ~/.ssh/id_rsa -T git@github.com` & `git@gitlab.com`, and share public keys immediately as downloadable files.
@@ -233,7 +233,7 @@ If any step fails, halt immediately, surface the diagnostic context under CODE R
      ```
 
      **GitLab Deployment Engine — Mechanism, Operation & Gist Reference:**
-     - **Authoritative Gist Reference:** [`https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
+     - **Authoritative Gist Reference:** [`https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb`](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
      - **Canonical Local Spec Path:** [`01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md`](../../32-universal-deploy/01-universal-binary-deployment-prompt.md)
      - **How It Works:**
        1. *Zero-Credential Public Distribution:* Unauthenticated universal installers (`irm ... | iex` / `curl ... | bash`) returning verified `HTTP 200 OK` (no Cloudflare sign-in blocks).
@@ -978,19 +978,19 @@ Muse operators can inspect, deploy, and update canonical prompt gists via GitHub
 
 | Domain / Purpose | Gist ID | Public URL | Visibility | Local Source File |
 |---|---|---|---|---|
-| **Muse Onboarding (General)** | `e75dbfc1ff43a8c8f88195f68e96a5f4` | `https://gist.github.com/alimtvnetwork/e75dbfc1ff43a8c8f88195f68e96a5f4` | `public` | `01-prompts/27-muse-prompts/general/01-muse-master-prompt.md` |
-| **Muse Onboarding (Private)** | `4d6e347794cedca220f78c1ad5a7dc35` | `https://gist.github.com/alimtvnetwork/4d6e347794cedca220f78c1ad5a7dc35` | `secret` | `01-prompts/27-muse-prompts/private/01-muse-master-prompt.md` |
-| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb` | `secret` | `01-prompts/35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md` |
-| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37` | `secret` | `01-prompts/35-universal-single-file-prompts/01-universal-python-task-automation-prompt.md` |
-| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d` | `secret` | `01-prompts/35-universal-single-file-prompts/02-universal-wordpress-elementor-modification-prompt.md` |
-| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8` | `secret` | `01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md` |
-| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da` | `public` | `01-prompts/35-universal-single-file-prompts/00-universal-common-foundation-prompt.md` |
-| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/alimtvnetwork/faa0881913e4029b36951828418f5316` | `public` | `01-prompts/35-universal-single-file-prompts/07-universal-ai-memory-folder-structure-prompt.md` |
+| **Muse Onboarding (General)** | `e75dbfc1ff43a8c8f88195f68e96a5f4` | `https://gist.github.com/karim-california/e75dbfc1ff43a8c8f88195f68e96a5f4` | `public` | `01-prompts/27-muse-prompts/general/01-muse-master-prompt.md` |
+| **Muse Onboarding (Private)** | `4d6e347794cedca220f78c1ad5a7dc35` | `https://gist.github.com/karim-california/4d6e347794cedca220f78c1ad5a7dc35` | `secret` | `01-prompts/27-muse-prompts/private/01-muse-master-prompt.md` |
+| **Universal Binary Deployment** | `029a817118a07a7ff270eb1d8b20a6eb` | `https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb` | `secret` | `01-prompts/35-universal-single-file-prompts/03-universal-binary-deployment-prompt.md` |
+| **Python Universal Prompt** | `fd0953a5f2bfbbc91ae6e3666c5f7c37` | `https://gist.github.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37` | `secret` | `01-prompts/35-universal-single-file-prompts/01-universal-python-task-automation-prompt.md` |
+| **WordPress Universal Prompt** | `11900295ef222d921bd646923fbcff3d` | `https://gist.github.com/karim-california/11900295ef222d921bd646923fbcff3d` | `secret` | `01-prompts/35-universal-single-file-prompts/02-universal-wordpress-elementor-modification-prompt.md` |
+| **Elementor Universal Prompt** | `9ee32e9568d0afc4ee4c49c86bedb9e8` | `https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8` | `secret` | `01-prompts/35-universal-single-file-prompts/elementor-modify-pixel-perfect-loop.md` |
+| **Common Foundation Prompt** | `9fe8c6fb25ab0e409a22e9c2624915da` | `https://gist.github.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da` | `public` | `01-prompts/35-universal-single-file-prompts/00-universal-common-foundation-prompt.md` |
+| **AI Memory Digest Prompt** | `faa0881913e4029b36951828418f5316` | `https://gist.github.com/karim-california/faa0881913e4029b36951828418f5316` | `public` | `01-prompts/35-universal-single-file-prompts/07-universal-ai-memory-folder-structure-prompt.md` |
 
 To inspect or deploy updated Gists cleanly (updating existing Gist IDs):
 ```bash
 gh gist view <gist-id>
-curl -fsSL https://gist.githubusercontent.com/alimtvnetwork/<gist-id>/raw
+curl -fsSL https://gist.githubusercontent.com/karim-california/<gist-id>/raw
 
 # Synchronize all canonical prompts to their existing Gists:
 python 03-ai-scripts/74-publish-muse-gists.py

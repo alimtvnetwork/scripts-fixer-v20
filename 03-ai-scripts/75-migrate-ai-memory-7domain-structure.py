@@ -461,7 +461,7 @@ def update_master_indexes(ai_mem: Path, is_dry_run: bool):
     root_readme = """# Autonomous AI Memory Core (.ai-memory)
 
 > **Version:** 5.0.0 (7-Domain Lean Architecture)
-> **Source of Truth Anchor:** GitHub (`alimtvnetwork/coding-guidelines-v24`)
+> **Source of Truth Anchor:** GitHub (`karim-california/coding-guidelines-v24`)
 > **Target:** Master entrypoint, architectural taxonomy, and directory router for all autonomous agents.
 
 ---

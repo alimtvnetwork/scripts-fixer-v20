@@ -59,7 +59,7 @@ while [ $# -gt 0 ]; do
           sha=$(cd "$ROOT/.." 2>/dev/null && git rev-parse --short HEAD 2>/dev/null || echo "no-git")
           [ -z "$sha" ] && sha="no-git"
         fi
-        printf '\n  scripts-fixer v%s  (%s)\n  https://github.com/alimtvnetwork/scripts-fixer-v20\n\n' "$ver" "$sha"
+        printf '\n  scripts-fixer v%s  (%s)\n  https://github.com/karim-california/scripts-fixer-v20\n\n' "$ver" "$sha"
         exit 0
         ;;
     # ---- top-level shortcuts for machine identity & IP inspection ----
@@ -498,7 +498,7 @@ Examples:
   Ratings legend: 9-10 exceptional | 7-8 strong | 5-6 competent | <5 weak
 
 Remote installers (SHA256-pinned, mirror of Windows remote.<key>):
-  install coding-guidelines    Coding Guidelines v24 -- alimtvnetwork/coding-guidelines-v24
+  install coding-guidelines    Coding Guidelines v24 -- karim-california/coding-guidelines-v24
   install clean-code           Same as 'install coding-guidelines'
   install cg | cc | code-guide Aliases of 'install coding-guidelines'
                                  Body is downloaded, sha256-verified BEFORE
@@ -1105,7 +1105,7 @@ EOF
       exit $?
     fi
     printf "\n\033[33m  [ NOTE ] GitMap CLI is not installed.\033[0m\n"
-    printf "  Install via: curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.sh | sh\n"
+    printf "  Install via: curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.sh | sh\n"
     printf "  Or run:      ./run.sh install gitmap\n\n"
     exit 1
     ;;

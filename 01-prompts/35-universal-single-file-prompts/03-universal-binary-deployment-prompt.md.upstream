@@ -1,7 +1,7 @@
 # Universal Binary Deployment & Public Distribution Engine — Master Standalone Execution Prompt
 
 > **Official Authoritative References & Deployment Resources:**
-> - **Official GitHub Gist:** [https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb)
+> - **Official GitHub Gist:** [https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb](https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb)
 > - **GitLab CLI (glab) Manual:** [https://docs.gitlab.com/ee/editor_extensions/gitlab_cli/](https://docs.gitlab.com/ee/editor_extensions/gitlab_cli/)
 > - **GitLab Projects REST API:** [https://docs.gitlab.com/ee/api/projects.html](https://docs.gitlab.com/ee/api/projects.html)
 > - **GitLab Repository Storage Limits & Best Practices:** [https://docs.gitlab.com/ee/user/admin_area/settings/account_and_limit_settings.html](https://docs.gitlab.com/ee/user/admin_area/settings/account_and_limit_settings.html)

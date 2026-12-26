@@ -197,15 +197,15 @@ Clean git trees are required before any code inspection or editing:
      - Linux/macOS:
        ```bash
        # Discover working tag via git ls-remote:
-       git ls-remote --tags https://github.com/alimtvnetwork/gitmap-v28.git
+       git ls-remote --tags https://github.com/karim-california/gitmap-v28.git
        # Pinned install v6.98.1:
-       curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
+       curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
        # Inspect ~/.bashrc, comment out any non-comment broken lines added by installer, and verify:
        source ~/.bashrc
        ```
      - Windows PowerShell:
        ```powershell
-       irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex
+       irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex
        ```
    - If already installed, update to latest:
      ```bash
@@ -317,7 +317,7 @@ set -euo pipefail
 WORKSPACE_DIR="$HOME/workspace/repos"
 mkdir -p "$WORKSPACE_DIR"
 if ! command -v gitmap &>/dev/null; then
-  curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash
 else
   gitmap update || true
 fi
@@ -337,7 +337,7 @@ echo "Setup complete! Workspace ready at: $WORKSPACE_DIR"
 $WorkspaceDir = Join-Path $HOME "workspace\repos"
 if (-not (Test-Path $WorkspaceDir)) { New-Item -ItemType Directory -Path $WorkspaceDir -Force | Out-Null }
 if (-not (Get-Command gitmap -ErrorAction SilentlyContinue)) {
-    irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex
 } else { gitmap update }
 if (Get-Command gh -ErrorAction SilentlyContinue) { gh auth status }
 $repoInput = Read-Host "Enter repository Git URLs to clone (space-separated, or Enter to skip)"

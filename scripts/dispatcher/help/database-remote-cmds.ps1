@@ -24,7 +24,7 @@ function Show-HelpRemoteInstallers {
     Write-Host "      All aliases on each row are EQUIVALENT -- pick whichever you remember." -ForegroundColor $ThemeMuted
     Write-Host ""
 
-    Write-HelpKeywordLine "install clean-code" "Coding Guidelines v24 -- alimtvnetwork/coding-guidelines-v24"
+    Write-HelpKeywordLine "install clean-code" "Coding Guidelines v24 -- karim-california/coding-guidelines-v24"
     Write-HelpKeywordLine "install code-guide  (= cg, cc)" "Same as 'install clean-code' (4 aliases total)"
     Write-HelpKeywordLine "install coding-guidelines" "Same as 'install clean-code' (long alias)"
     Write-HelpKeywordLine "install starship    (= ss)" "Starship cross-shell prompt -- local wrapper (winget/scoop/cargo)"

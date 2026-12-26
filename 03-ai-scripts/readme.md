@@ -1122,7 +1122,7 @@ Autonomously discovers and deletes stored GitHub Actions artifacts via the GitHu
 
 #### What It Does
 
-- Queries the GitHub Actions API for uploaded artifacts across repositories (`alimtvnetwork/coding-guidelines-v24`, `alimtvnetwork/gitmap-v28`).
+- Queries the GitHub Actions API for uploaded artifacts across repositories (`karim-california/coding-guidelines-v24`, `karim-california/gitmap-v28`).
 - Concurrently purges old artifacts using thread pools to avoid quota exhaustion.
 - Enforces zero artifact retention policies without breaking commit statuses.
 
@@ -1133,7 +1133,7 @@ Autonomously discovers and deletes stored GitHub Actions artifacts via the GitHu
 python 03-ai-scripts/34-purge-github-actions-artifacts.py
 
 # Purge artifacts for a specific repository
-python 03-ai-scripts/34-purge-github-actions-artifacts.py --repo alimtvnetwork/coding-guidelines-v24
+python 03-ai-scripts/34-purge-github-actions-artifacts.py --repo karim-california/coding-guidelines-v24
 ```
 
 </details>

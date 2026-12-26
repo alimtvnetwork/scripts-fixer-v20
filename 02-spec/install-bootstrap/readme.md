@@ -7,13 +7,13 @@
 
 **Part of the Dev Tools Setup Scripts toolkit**
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/alimtvnetwork/gitmap-v6#requirements)
-[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/alimtvnetwork/gitmap-v6#requirements)
-[![Spec](https://img.shields.io/badge/Spec-Toolkit-8b5cf6)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/scripts/registry.json)
-[![License](https://img.shields.io/badge/License-MIT-eab308)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/Version-v0.70.0-f97316)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/scripts/version.json)
-[![Changelog](https://img.shields.io/badge/Changelog-Latest-ec4899)](https://github.com/alimtvnetwork/gitmap-v6/blob/main/changelog.md)
-[![Repo](https://img.shields.io/badge/Repo-gitmap--v6-22c55e?logo=github&logoColor=white)](https://github.com/alimtvnetwork/gitmap-v6)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/karim-california/gitmap-v6#requirements)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/karim-california/gitmap-v6#requirements)
+[![Spec](https://img.shields.io/badge/Spec-Toolkit-8b5cf6)](https://github.com/karim-california/gitmap-v6/blob/main/scripts/registry.json)
+[![License](https://img.shields.io/badge/License-MIT-eab308)](https://github.com/karim-california/gitmap-v6/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/Version-v0.70.0-f97316)](https://github.com/karim-california/gitmap-v6/blob/main/scripts/version.json)
+[![Changelog](https://img.shields.io/badge/Changelog-Latest-ec4899)](https://github.com/karim-california/gitmap-v6/blob/main/changelog.md)
+[![Repo](https://img.shields.io/badge/Repo-gitmap--v6-22c55e?logo=github&logoColor=white)](https://github.com/karim-california/gitmap-v6)
 
 *Mandatory spec header — see [02-spec/00-spec-writing-guide](../00-spec-writing-guide/readme.md).*
 
@@ -48,7 +48,7 @@ github.com/<owner>/scripts-fixer-v20      <-- not yet created
 Each major generation lives in its own repo. A user who runs:
 
 ```
-irm https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/main/install.ps1 | iex
 ```
 
 should not be locked into v5. The bootstrap must discover that v7 exists and
@@ -65,7 +65,7 @@ inside the script -- we do not need to inspect `$MyInvocation`):
 
 | Value      | Example                  | Source                         |
 |------------|--------------------------|--------------------------------|
-| `owner`    | `alimtvnetwork`          | `$repo` URL                    |
+| `owner`    | `karim-california`          | `$repo` URL                    |
 | `baseName` | `scripts-fixer`          | repo name minus `-vN` suffix   |
 | `current`  | `7`                      | trailing integer of repo name  |
 
@@ -415,7 +415,7 @@ Every step logs with a tag and exact paths:
   [CD]     Stepping out to parent  : D:\
   [CLEAN]  Removing existing folder: C:\Users\Administrator\scripts-fixer
   [OK]     Folder removed.
-  [GIT]    Cloning from : https://github.com/alimtvnetwork/gitmap-v6.git
+  [GIT]    Cloning from : https://github.com/karim-california/gitmap-v6.git
   [GIT]    Cloning into : C:\Users\Administrator\scripts-fixer
   [OK]     Cloned successfully into C:\Users\Administrator\scripts-fixer
   [CD]     Entering              : C:\Users\Administrator\scripts-fixer
@@ -426,7 +426,7 @@ On lock fallback:
 ```
   [INFO] Direct removal failed -- will use TEMP staging fallback.
   [TEMP] Staging clone path  : C:\Users\X\AppData\Local\Temp\scripts-fixer-bootstrap-20260419-143022
-  [GIT]  Cloning from : https://github.com/alimtvnetwork/gitmap-v6.git
+  [GIT]  Cloning from : https://github.com/karim-california/gitmap-v6.git
   [GIT]  Cloning into : <temp path>
   [OK]   Temp clone complete.
   [COPY] From : <temp path>

@@ -143,8 +143,8 @@ def main() -> None:
         print("  • To enable automated Gist publishing, grant 'gist' scope at: https://github.com/settings/tokens")
         print("  • Or supply a token with gist scope: $env:GH_TOKEN=\"<token_with_gist>\"; gitmap py 03-ai-scripts/74-publish-muse-gists.py")
         print("\n[FALLBACK] Raw repository links for Muse prompts:")
-        print("  • General Prompt: https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/01-prompts/27-muse-prompts/general/01-muse-master-prompt.md")
-        print("  • Private Prompt: https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/01-prompts/27-muse-prompts/private/01-muse-master-prompt.md")
+        print("  • General Prompt: https://raw.githubusercontent.com/karim-california/gitmap-v28/main/01-prompts/27-muse-prompts/general/01-muse-master-prompt.md")
+        print("  • Private Prompt: https://raw.githubusercontent.com/karim-california/gitmap-v28/main/01-prompts/27-muse-prompts/private/01-muse-master-prompt.md")
         return
 
     repo_root = Path(__file__).resolve().parent.parent

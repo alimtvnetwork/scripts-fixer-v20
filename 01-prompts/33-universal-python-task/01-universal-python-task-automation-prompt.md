@@ -6,7 +6,7 @@
 > **Execution Invariant:** Every task is executed via a structured, modular Python script inside a task-scoped folder (or external `--profile-dir` data root) with non-swallowed `Result[T]` stack traces
 > **Browser & UI Invariant:** Every browser UI automation MUST use **Playwright (`sync_playwright`, NEVER Selenium/WebDriver or brittle raw-WebSocket CDP)** and load pages, `includeFlow` chains, ordered XPaths, `overlayAvoidTexts`, wait budgets, and DOM verifications strictly from `config/xpath-flows.json` (and `config/wizard-field-rules.json`)
 > **Prerequisite Foundation Gist:**
-> https://gist.githubusercontent.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
+> https://gist.githubusercontent.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
 
 ```text
 N = 400 (Total self-loop steps budget — default: 400)

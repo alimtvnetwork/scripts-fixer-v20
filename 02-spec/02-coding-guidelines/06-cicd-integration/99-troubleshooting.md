@@ -55,7 +55,7 @@ setup step:
 - uses: actions/setup-python@v5
   with:
     python-version: '3.11'
-- uses: alimtvnetwork/coding-guidelines-v24/linters-cicd@v3.11.0
+- uses: karim-california/coding-guidelines-v24/linters-cicd@v3.11.0
 ```
 
 ### Fix — self-hosted runners

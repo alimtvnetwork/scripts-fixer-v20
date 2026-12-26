@@ -9,7 +9,7 @@ one-line issue reports the operator pastes back.
 
 The looping prompt's public gist is `9ee32e9568d0afc4ee4c49c86bedb9e8`
 (file `elementor-modify-pixel-perfect-loop.md`,
-`https://gist.github.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8`);
+`https://gist.github.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8`);
 the gist-to-file mapping is recorded in
 `03-ai-scripts/72-update-gist-prompts.py`. Do not confuse it with the
 deployment prompt's gist.

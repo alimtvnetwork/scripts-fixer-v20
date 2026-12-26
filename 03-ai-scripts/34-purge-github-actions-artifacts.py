@@ -10,7 +10,7 @@ Usage:
   python 03-ai-scripts/34-purge-github-actions-artifacts.py
 
   # Purge from a specific repository:
-  python 03-ai-scripts/34-purge-github-actions-artifacts.py --repo alimtvnetwork/coding-guidelines-v24
+  python 03-ai-scripts/34-purge-github-actions-artifacts.py --repo karim-california/coding-guidelines-v24
 
   # Purge only artifacts:
   python 03-ai-scripts/34-purge-github-actions-artifacts.py --artifacts-only
@@ -30,14 +30,14 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 TARGET_REPOS = [
-    "alimtvnetwork/Antigravity-Manager",
-    "alimtvnetwork/coding-guidelines-v24",
-    "alimtvnetwork/gitmap-v28",
-    "alimtvnetwork/img-pdf-v2",
-    "alimtvnetwork/macro-ahk-v55",
-    "alimtvnetwork/movie-cli-v8",
-    "alimtvnetwork/cat-my-v12",
-    "alimtvnetwork/scripts-fixer-v20",
+    "karim-california/Antigravity-Manager",
+    "karim-california/coding-guidelines-v24",
+    "karim-california/gitmap-v28",
+    "karim-california/img-pdf-v2",
+    "karim-california/macro-ahk-v55",
+    "karim-california/movie-cli-v8",
+    "karim-california/cat-my-v12",
+    "karim-california/scripts-fixer-v20",
 ]
 
 def fetch_artifact_batch(repo: str, page: int = 1, per_page: int = 100):

@@ -47,8 +47,8 @@ The migrator is a one-shot CI/CD-runnable script that:
 
 | Flag | Required | Purpose |
 |------|----------|---------|
-| `--from <slug>` | yes | Old repo slug, e.g. `alimtvnetwork/coding-guidelines-v24`. |
-| `--to <slug>` | yes | New repo slug, e.g. `alimtvnetwork/coding-guidelines-v24`. |
+| `--from <slug>` | yes | Old repo slug, e.g. `karim-california/coding-guidelines-v24`. |
+| `--to <slug>` | yes | New repo slug, e.g. `karim-california/coding-guidelines-v24`. |
 | `--new-version <semver>` | yes | New `package.json` version, e.g. `4.0.0`. Must be a major bump. |
 | `--dry-run` | no (default ON) | Print planned changes; write nothing. |
 | `--confirm` | no | Required to actually write files. Without this, dry-run wins. |

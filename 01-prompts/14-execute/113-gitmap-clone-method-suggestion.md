@@ -31,7 +31,7 @@ H = 2   (Hands / parallel operations per agent)
 
 ### 2.2. Token Decomposition & Hyphen-Aware Matching
 - Split query and repository identifiers by hyphens (`-`), underscores (`_`), and slashes (`/`).
-- Prefix match: `gitmap-` matches `alimtvnetwork/gitmap-v28`.
+- Prefix match: `gitmap-` matches `karim-california/gitmap-v28`.
 - Stem match: strip version suffixes (`-v[0-9]+`) to compare base stems.
 - Edit distance: Levenshtein tolerance $\le 3$ for minor spelling errors.
 - Score suggestions with confidence levels ($95\%$ prefix, $90\%$ base stem, $80\%$ edit distance).

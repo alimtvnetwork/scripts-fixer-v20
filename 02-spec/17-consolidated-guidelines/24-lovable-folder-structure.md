@@ -103,7 +103,7 @@ This section **mirrors** the operational rules stored in `.ai-memory/learned/rea
 |------|-------|
 | **Never** sync `01-app`, `02-app-issues`, `03-general`, `03-tasks`, or `12-consolidated-guidelines` from upstream sibling repos | All maintained locally |
 | **Skip** from spec audits: `21-app`, `22-app-issues`, `23-app-db`, `24-app-ui-design-system` are intentional stubs | Never write 97/99 files for them; never demote to `_drafts/`; exclude from corpus averages |
-| Repo identity: `alimtvnetwork/coding-guidelines-v24` | Install scripts live at repo root (`install.ps1` / `install.sh`) |
+| Repo identity: `karim-california/coding-guidelines-v24` | Install scripts live at repo root (`install.ps1` / `install.sh`) |
 
 ### X.3 Naming Rules
 

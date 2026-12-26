@@ -282,7 +282,7 @@ def build_release_notes_file(next_version, scope):
         print(f"[*] Reusing release notes at {notes_path.relative_to(REPO_ROOT)}")
         return notes_path
 
-    repo_slug = "alimtvnetwork/gitmap-v28"
+    repo_slug = "karim-california/gitmap-v28"
     content = f"""# GitMap {v_string}
 
 ## What's Changed in {v_string}

@@ -7,11 +7,11 @@
 
 **Part of the Dev Tools Setup Scripts toolkit**
 
-[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/alimtvnetwork/git-compact#requirements)
-[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/alimtvnetwork/git-compact#requirements)
-[![Script](https://img.shields.io/badge/Script-71-8b5cf6)](https://github.com/alimtvnetwork/git-compact)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?logo=powershell&logoColor=white)](https://github.com/karim-california/git-compact#requirements)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows&logoColor=white)](https://github.com/karim-california/git-compact#requirements)
+[![Script](https://img.shields.io/badge/Script-71-8b5cf6)](https://github.com/karim-california/git-compact)
 [![License](https://img.shields.io/badge/License-MIT-eab308)](../../LICENSE)
-[![Repo](https://img.shields.io/badge/Repo-git--compact-22c55e?logo=github&logoColor=white)](https://github.com/alimtvnetwork/git-compact)
+[![Repo](https://img.shields.io/badge/Repo-git--compact-22c55e?logo=github&logoColor=white)](https://github.com/karim-california/git-compact)
 
 *Mandatory spec header — see [02-spec/00-spec-writing-guide](../00-spec-writing-guide/readme.md).*
 
@@ -35,12 +35,12 @@ Implementation folder for **Script 71 — Install git-compact**. The full design
 
 ```powershell
 # Windows
-irm https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/karim-california/git-compact/main/install.ps1 | iex
 ```
 
 ```bash
 # UNIX (macOS / Linux)
-curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/git-compact/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/karim-california/git-compact/main/install.sh | sh
 ```
 
 Pin a different ref (branch / tag / commit) with `-Tag` / `--tag`:

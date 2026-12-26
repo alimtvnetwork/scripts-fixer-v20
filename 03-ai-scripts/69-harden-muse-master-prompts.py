@@ -45,7 +45,7 @@ def harden_01_muse_master() -> None:
 
     # 2. Update Checklist
     content = content.replace(
-        "- [ ] `/goal` **Step 1: Install or Update GitMap & Prerequisite Check:** Verify/install GitMap (Linux/macOS curl, Windows PowerShell irm `irm https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install.ps1 | iex`), update gitmap (`gitmap update`), source build fallback (`cd ~/workspace/repos/gitmap-v28 && git pull --ff-only && cd cli && go build -o ~/.local/bin/gitmap .` requiring Go 1.26+), check `gh --version`, and REPORT gitmap version.",
+        "- [ ] `/goal` **Step 1: Install or Update GitMap & Prerequisite Check:** Verify/install GitMap (Linux/macOS curl, Windows PowerShell irm `irm https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install.ps1 | iex`), update gitmap (`gitmap update`), source build fallback (`cd ~/workspace/repos/gitmap-v28 && git pull --ff-only && cd cli && go build -o ~/.local/bin/gitmap .` requiring Go 1.26+), check `gh --version`, and REPORT gitmap version.",
         "- [ ] `/goal` **Step 1: Install or Update GitMap & Prerequisite Check:** Pinned install (`install-quick.sh --dir ~/.local/bin --version v6.98.1` discovering tags via `git ls-remote --tags` to avoid 403 on releases/latest), verify ~/.bashrc and comment broken lines, update gitmap (`gitmap update`), check `gh --version`, and REPORT `gitmap version` (never `gitmap --version`)."
     )
     content = content.replace(
@@ -64,17 +64,17 @@ def harden_01_muse_master() -> None:
     # 3. Step 1 Body
     old_step1_install = """   - **Linux / macOS:**
      ```bash
-     eval "$(curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh)"
+     eval "$(curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh)"
      ```
-     *Alternative:* `curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash`"""
+     *Alternative:* `curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash`"""
 
     new_step1_install = """   - **Linux / macOS (Pinned Install — Avoid 403 on releases/latest):**
      ```bash
      # Unauthenticated GitHub API rate-limits with 403 on releases/latest. Do not rely on 'latest'.
      # Discover working tag via git ls-remote:
-     git ls-remote --tags https://github.com/alimtvnetwork/gitmap-v28.git
+     git ls-remote --tags https://github.com/karim-california/gitmap-v28.git
      # Pinned installation (v6.98.1):
-     curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
+     curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
      ```
    - **Installer ~/.bashrc Side-Effect Remediation:**
      ```bash
@@ -173,7 +173,7 @@ def harden_01_muse_master() -> None:
         # Test default:
         ssh -T git@github.com
         ```
-        Verification success string: `Hi alimtvnetwork! You've successfully authenticated`."""
+        Verification success string: `Hi karim-california! You've successfully authenticated`."""
     content = content.replace(old_step2_ssh, new_step2_ssh)
 
     # 5. Step 3 Clone Flags & alim-seo-writing Handling
@@ -183,13 +183,13 @@ def harden_01_muse_master() -> None:
    Clone missing repositories using `gitmap clone <url> --ssh --no-vscode-sync --target-dir ~/workspace/repos`:"""
     content = content.replace(old_step3_clone, new_step3_clone)
 
-    old_table_alim = "| 4 | `alim-seo-writing` | `https://github.com/alimtvnetwork/alim-seo-writing.git` | SEO articles, Medium publishing, infographics |"
-    new_table_alim = "| 4 | `alim-seo-writing` | `https://github.com/alimtvnetwork/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |"
+    old_table_alim = "| 4 | `alim-seo-writing` | `https://github.com/karim-california/alim-seo-writing.git` | SEO articles, Medium publishing, infographics |"
+    new_table_alim = "| 4 | `alim-seo-writing` | `https://github.com/karim-california/alim-seo-writing.git` | SEO articles, Medium publishing, infographics (*max 3 retries*) |"
     content = content.replace(old_table_alim, new_table_alim)
 
     if "**Do Not Get Stuck on One Repo (`alim-seo-writing` Disconnect Invariant):**" not in content:
-        target_after_table = "| 8 | `repo-secrets` | `https://github.com/alimtvnetwork/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |\n\n3. **Dedicated Side Chats (5 Seeded from Repo Cache):**"
-        replacement_after_table = """| 8 | `repo-secrets` | `https://github.com/alimtvnetwork/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
+        target_after_table = "| 8 | `repo-secrets` | `https://github.com/karim-california/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |\n\n3. **Dedicated Side Chats (5 Seeded from Repo Cache):**"
+        replacement_after_table = """| 8 | `repo-secrets` | `https://github.com/karim-california/repo-secrets.git` | **Vault repo:** Credentials, RSA-encrypted keys (`gitmap rs`) |
 
    > [!IMPORTANT]
    > **Do Not Get Stuck on One Repo (`alim-seo-writing` Disconnect Invariant):**
@@ -250,16 +250,16 @@ def harden_02_muse_generic() -> None:
    - If missing, install immediately:
      - Linux/macOS:
        ```bash
-       curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash
+       curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash
        ```"""
     new_step1 = """   - Verify with `gitmap version` (NOT `gitmap --version`, which is an unknown command).
    - If missing, install pinned version (avoid unauthenticated GitHub API 403 on releases/latest):
      - Linux/macOS:
        ```bash
        # Discover working tag via git ls-remote:
-       git ls-remote --tags https://github.com/alimtvnetwork/gitmap-v28.git
+       git ls-remote --tags https://github.com/karim-california/gitmap-v28.git
        # Pinned install v6.98.1:
-       curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
+       curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1
        # Inspect ~/.bashrc, comment out any non-comment broken lines added by installer, and verify:
        source ~/.bashrc
        ```"""
@@ -333,7 +333,7 @@ def harden_04_muse_universal() -> None:
     if "install-quick.sh --dir ~/.local/bin --version v6.98.1" not in content:
         content = content.replace(
             "Check if `gitmap` is installed (`gitmap version`).",
-            "Check if `gitmap` is installed via pinned install (`curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1` discovering tags via `git ls-remote --tags`). Inspect ~/.bashrc and comment out broken lines, then verify `gitmap version` (never `gitmap --version`)."
+            "Check if `gitmap` is installed via pinned install (`curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1` discovering tags via `git ls-remote --tags`). Inspect ~/.bashrc and comment out broken lines, then verify `gitmap version` (never `gitmap --version`)."
         )
 
     # Step 2
@@ -403,15 +403,15 @@ def harden_24_muse_master() -> None:
    - If NOT authenticated → prompt for missing email, sequence, operator (never guess), then run `gitmap ssh create \"<email>-muse<sequence>-<operator>\"` first (no `ssh-keygen` first, no `-y` flag; positional text is comment, default path is `~/.ssh/id_rsa`).
    - SSH HOME mismatch: If running as root, copy keys to `/root/.ssh` (`chmod 700 /root/.ssh && chmod 600 /root/.ssh/*`) and test explicit first (`ssh -i ~/.ssh/id_rsa -T git@github.com`).
    - Deliver public key as a downloadable file at `~/.ssh/id_rsa.pub` (never paste raw key into chat text to prevent corruption) and designate as **Authentication Key** in GitHub.
-   - **STOP here until it passes.** Verification success: `Hi alimtvnetwork! You've successfully authenticated`.
+   - **STOP here until it passes.** Verification success: `Hi karim-california! You've successfully authenticated`.
 4. **GitMap Verification:** Verify with `gitmap version` (NOT `gitmap --version`, which is an unknown command)."""
     content = content.replace(old_p1_auth, new_p1_auth)
 
     # Phase 2 GitMap Build & Pinned install
     content = content.replace("`gitmap --version`", "`gitmap version`")
     content = content.replace(
-        "`git clone https://github.com/alimtvnetwork/gitmap-v28.git`",
-        "`curl -fsSL https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1` (pinned install to avoid 403 on releases/latest; check ~/.bashrc and comment broken lines; source ~/.bashrc)"
+        "`git clone https://github.com/karim-california/gitmap-v28.git`",
+        "`curl -fsSL https://raw.githubusercontent.com/karim-california/gitmap-v28/main/install-quick.sh | bash -s -- --dir ~/.local/bin --version v6.98.1` (pinned install to avoid 403 on releases/latest; check ~/.bashrc and comment broken lines; source ~/.bashrc)"
     )
 
     with open(path, "w", encoding="utf-8") as f:

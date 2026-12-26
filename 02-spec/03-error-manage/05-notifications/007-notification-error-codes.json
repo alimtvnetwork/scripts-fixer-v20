@@ -1,0 +1,167 @@
+{
+  "$schema": "../03-error-code-registry/07-schemas/error-codes-index.schema.json",
+  "Title": "Notifications & Multi-Channel Rule Engine Error Codes",
+  "Description": "Complete registry index for the standalone Notifications Split-DB, Rule Engine, Toast Deck, Modal Integration, and Multi-Channel Dispatch subsystem (18300-18349).",
+  "Version": "1.0.0",
+  "Generated": "2026-11-29",
+  "Source": "02-spec/03-error-manage/05-notifications/readme.md",
+  "Project": "NOTIF",
+  "Range": {
+    "Min": 18300,
+    "Max": 18349
+  },
+  "ExitCodes": [
+    {
+      "Code": 0,
+      "Constant": "EXIT_NOTIF_OK",
+      "Description": "Command completed cleanly with valid notification output."
+    },
+    {
+      "Code": 1,
+      "Constant": "EXIT_NOTIF_RUNTIME_ERROR",
+      "Description": "Runtime Split-DB, dispatch channel, or lookup failure (NOTIF-18301..18310)."
+    },
+    {
+      "Code": 2,
+      "Constant": "EXIT_NOTIF_USAGE_ERROR",
+      "Description": "CLI flag validation failure, unknown enum, or bare clear without scope (NOTIF-18300 / E1000)."
+    }
+  ],
+  "Categories": [
+    {
+      "Name": "ValidationAndLookup",
+      "Range": {
+        "Min": 18300,
+        "Max": 18301
+      },
+      "Source": "02-spec/03-error-manage/05-notifications/005-cross-stack-notification-adapters-and-cli.md",
+      "Codes": [
+        {
+          "Code": 18300,
+          "Constant": "ERR_NOTIF_INVALID_FILTER",
+          "Description": "Invalid category, severity, boolean flag, or bare clear missing --category/--all scope.",
+          "Retryable": false,
+          "Http": 400,
+          "Exit": 2
+        },
+        {
+          "Code": 18301,
+          "Constant": "ERR_NOTIF_NOT_FOUND",
+          "Description": "Requested notification entry ID or external UUID does not exist in target category Split-DB.",
+          "Retryable": false,
+          "Http": 404,
+          "Exit": 1
+        }
+      ]
+    },
+    {
+      "Name": "DatabaseAndRules",
+      "Range": {
+        "Min": 18302,
+        "Max": 18303
+      },
+      "Source": "02-spec/03-error-manage/05-notifications/003-notification-tree-split-db-and-rules.md",
+      "Codes": [
+        {
+          "Code": 18302,
+          "Constant": "ERR_NOTIF_DB_BUSY",
+          "Description": "SQLite WAL lock contention or busy timeout writing notification-rules.db or category DB.",
+          "Retryable": true,
+          "Http": 503,
+          "Exit": 1
+        },
+        {
+          "Code": 18303,
+          "Constant": "ERR_NOTIF_RULE_NOT_FOUND",
+          "Description": "Requested notification rule key does not exist in notification-rules.db.",
+          "Retryable": false,
+          "Http": 404,
+          "Exit": 1
+        }
+      ]
+    },
+    {
+      "Name": "MultiChannelDispatch",
+      "Range": {
+        "Min": 18304,
+        "Max": 18308
+      },
+      "Source": "02-spec/03-error-manage/05-notifications/005-cross-stack-notification-adapters-and-cli.md",
+      "Codes": [
+        {
+          "Code": 18304,
+          "Constant": "ERR_NOTIF_CLIPBOARD_FAILED",
+          "Description": "Clipboard copy failed from Notification Center, Detail modal, or CLI --clip mode.",
+          "Retryable": true,
+          "Http": 500,
+          "Exit": 1
+        },
+        {
+          "Code": 18305,
+          "Constant": "ERR_NOTIF_DESKTOP_DISPATCH_FAILED",
+          "Description": "Native OS desktop toast emit failed (recorded via record_ignored_with_vars).",
+          "Retryable": true,
+          "Http": 502,
+          "Exit": 1
+        },
+        {
+          "Code": 18306,
+          "Constant": "ERR_NOTIF_TELEGRAM_DISPATCH_FAILED",
+          "Description": "Telegram Bot API fanout failed across one or more allowed chat targets.",
+          "Retryable": true,
+          "Http": 502,
+          "Exit": 1
+        },
+        {
+          "Code": 18307,
+          "Constant": "ERR_NOTIF_EMAIL_SMTP_FAILED",
+          "Description": "SMTP TLS/STARTTLS handshake or account failover failed during email delivery.",
+          "Retryable": true,
+          "Http": 502,
+          "Exit": 1
+        },
+        {
+          "Code": 18308,
+          "Constant": "ERR_NOTIF_AUDIO_CUE_FAILED",
+          "Description": "Audio cue playback failed due to unsupported codec or blocked media context.",
+          "Retryable": false,
+          "Http": 500,
+          "Exit": 1
+        }
+      ]
+    },
+    {
+      "Name": "EscalationAndSuppression",
+      "Range": {
+        "Min": 18309,
+        "Max": 18310
+      },
+      "Source": "02-spec/03-error-manage/05-notifications/004-notification-center-and-error-modal-integration.md",
+      "Codes": [
+        {
+          "Code": 18309,
+          "Constant": "ERR_NOTIF_IDE_DISPATCH_FAILED",
+          "Description": "Escalated Send to IDE or Auto-IDE dispatch failed across active IDE targets.",
+          "Retryable": true,
+          "Http": 502,
+          "Exit": 1
+        },
+        {
+          "Code": 18310,
+          "Constant": "ERR_NOTIF_COOLDOWN_SUPPRESSED",
+          "Description": "Notification dispatch suppressed by active rule cooldown window or Auto-IDE loop guard.",
+          "Retryable": false,
+          "Http": 429,
+          "Exit": 1
+        }
+      ]
+    }
+  ],
+  "Stats": {
+    "TotalCodes": 11,
+    "TotalCategories": 4,
+    "RetryableCodes": 6,
+    "RangeUtilization": "11/50 (22.0%)",
+    "EcosystemRemapStatus": "complete"
+  }
+}

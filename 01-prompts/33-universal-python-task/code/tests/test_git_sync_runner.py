@@ -27,14 +27,14 @@ class TestGitSyncRunner(unittest.TestCase):
 
     def test_url_to_ssh(self) -> None:
         """Verify HTTPS URL to SSH conversion."""
-        https_url = "https://github.com/alimtvnetwork/gitmap"
+        https_url = "https://github.com/karim-california/gitmap"
         ssh_url = url_to_ssh(https_url)
-        self.assertEqual(ssh_url, "git@github.com:alimtvnetwork/gitmap.git")
+        self.assertEqual(ssh_url, "git@github.com:karim-california/gitmap.git")
 
     def test_extract_repo_name(self) -> None:
         """Verify slug name extraction."""
-        self.assertEqual(extract_repo_name("https://github.com/alimtvnetwork/my-repo.git"), "my-repo")
-        self.assertEqual(extract_repo_name("git@github.com:alimtvnetwork/second-repo.git"), "second-repo")
+        self.assertEqual(extract_repo_name("https://github.com/karim-california/my-repo.git"), "my-repo")
+        self.assertEqual(extract_repo_name("git@github.com:karim-california/second-repo.git"), "second-repo")
 
     def test_parse_text_lines(self) -> None:
         """Verify parsing raw text manifest lines."""

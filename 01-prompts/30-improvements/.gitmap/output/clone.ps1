@@ -15,7 +15,7 @@ Set-Location $TargetDir
 
 # ── Repository data ───────────────────────────────────────────
 $repos = @(
-    @{ Name = "repo-cache"; Branch = "main"; URL = "https://github.com/alimtvnetwork/repo-cache"; Path = "..\repo-cache" }
+    @{ Name = "repo-cache"; Branch = "main"; URL = "https://github.com/karim-california/repo-cache"; Path = "..\repo-cache" }
 )
 
 # ── Banner ────────────────────────────────────────────────────

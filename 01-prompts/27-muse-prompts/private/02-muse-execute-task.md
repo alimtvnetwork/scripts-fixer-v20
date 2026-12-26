@@ -14,14 +14,14 @@ PHASE_2_BUDGET = 150     (Steps 101 .. 250: Intermediate Archival, Sanitization,
 PHASE_3_BUDGET = 150     (Steps 251 .. 400: Tree Swarm Parallel Execution, Dynamic Join Capacity Saturation, Targeted Quality Linting, Fleet Sync, Atomic Push)
 WAVES = ceil(subtasks / (A x H))
 
-GITMAP_REPO_URL            = https://github.com/alimtvnetwork/gitmap-v28.git
-CODING_GUIDELINES_REPO_URL = https://github.com/alimtvnetwork/coding-guidelines-v24.git
-REPO_CACHE_URL             = https://github.com/alimtvnetwork/repo-cache.git
-REPO_SECRETS_URL           = https://github.com/alimtvnetwork/repo-secrets.git
+GITMAP_REPO_URL            = https://github.com/karim-california/gitmap-v28.git
+CODING_GUIDELINES_REPO_URL = https://github.com/karim-california/coding-guidelines-v24.git
+REPO_CACHE_URL             = https://github.com/karim-california/repo-cache.git
+REPO_SECRETS_URL           = https://github.com/karim-california/repo-secrets.git
 GITMAP_GITLAB_INSTALLER_LINUX   = curl -fsSL https://gitlab.com/rup-gitlab/deploy-gitmap/-/raw/main/install.sh | bash
 GITMAP_GITLAB_INSTALLER_WINDOWS = irm https://gitlab.com/rup-gitlab/deploy-gitmap/-/raw/main/install.ps1 | iex
 GITMAP_GITLAB_DEPLOY_RUNNER_PY  = python 03-ai-scripts/78-gitmap-gitlab-deploy.py
-GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/alimtvnetwork/029a817118a07a7ff270eb1d8b20a6eb
+GIST_UNIVERSAL_DEPLOY_PROMPT    = https://gist.github.com/karim-california/029a817118a07a7ff270eb1d8b20a6eb
 DEPLOY_SPEC_CANONICAL_PATH      = 01-prompts/32-universal-deploy/01-universal-binary-deployment-prompt.md
 AGM_TEST_ORCHESTRATION_SKILL    = .agents/skills/agm-test-and-deploy-orchestration/skill.md
 WORKSPACE_ROOT             = ~/workspace/repos/
@@ -32,7 +32,7 @@ COMMIT_STYLE               = atomic-push
 > [!IMPORTANT]
 > **Prompt Version:** 6.6.0 (V6 Engine — Sequenced Task Execution)
 > **Variant:** Muse task execution prompt — **private version**, for MD ALIM UL KARIM.
-> **Operator Context:** GitHub account `alimtvnetwork`, display timezone GMT+8 (AM/PM format), standing rules active. (Note: Total ban on Gmail and unapproved personal email addresses).
+> **Operator Context:** GitHub account `karim-california`, display timezone GMT+8 (AM/PM format), standing rules active. (Note: Total ban on Gmail and unapproved personal email addresses).
 > **How to Run:** Paste this prompt into an onboarded Muse chat directly after your task instructions. Onboarding is performed once via `01-muse-master-prompt.md`. This prompt drives execution for every task that follows.
 >
 > [!IMPORTANT]

@@ -49,7 +49,7 @@ invocation context. Detection is a 4-step ladder; the first match wins.
 
 | # | Source | Example produces |
 |---|--------|------------------|
-| 1 | URL captured from `$MyInvocation.MyCommand.Definition` (PowerShell) or the script's own location resolved via `BASH_SOURCE` / `$0` (sh). When invoked via `irm \| iex`, PowerShell exposes the source URL inside `$MyInvocation`. | `https://raw.githubusercontent.com/alimtvnetwork/coding-guidelines-v24/main/install.ps1` |
+| 1 | URL captured from `$MyInvocation.MyCommand.Definition` (PowerShell) or the script's own location resolved via `BASH_SOURCE` / `$0` (sh). When invoked via `irm \| iex`, PowerShell exposes the source URL inside `$MyInvocation`. | `https://raw.githubusercontent.com/karim-california/coding-guidelines-v24/main/install.ps1` |
 | 2 | Environment variables — `INSTALL_PROBE_OWNER`, `INSTALL_PROBE_BASE`, `INSTALL_PROBE_VERSION`. Used for local dev or CI. | — |
 | 3 | Constants embedded at the top of the script: `$ProbeOwner`, `$ProbeBase`, `$ProbeVersion`. Maintainer fills these when forking. | — |
 | 4 | Hard fail-open — if nothing resolves, log `"version probe disabled (no self-identity)"` and skip the probe. **Never block the local install.** | — |
@@ -165,7 +165,7 @@ can recognize the probe phase in support logs:
 
 ```
 ▸ Detecting installer identity...
-✓ Identity: alimtvnetwork/coding-guidelines-v24  (probing v6..v25)
+✓ Identity: karim-california/coding-guidelines-v24  (probing v6..v25)
 ▸ Probing 20 candidate versions in parallel (timeout 2s)...
 ✓ Newer version found: v19 (was v5). Handing off to v19 installer...
 ─────────────────────────────────────────
@@ -176,7 +176,7 @@ Or, when nothing newer is found:
 
 ```
 ▸ Detecting installer identity...
-✓ Identity: alimtvnetwork/coding-guidelines-v24  (probing v20..v39)
+✓ Identity: karim-california/coding-guidelines-v24  (probing v20..v39)
 ▸ Probing 20 candidate versions in parallel (timeout 2s)...
 ✓ Already on latest (v19). Continuing local install...
 ```
@@ -295,7 +295,7 @@ function Invoke-LatestVersionProbe {
 
 # Maintainer-supplied fallback constants (used when URL parse fails)
 
-$script:ProbeOwner   = "alimtvnetwork"
+$script:ProbeOwner   = "karim-california"
 $script:ProbeBase    = "coding-guidelines"
 $script:ProbeVersion = 19
 
@@ -313,7 +313,7 @@ Invoke-LatestVersionProbe
 
 # ── Version probe ─────────────────────────────────────────────────
 
-PROBE_OWNER_FALLBACK="alimtvnetwork"
+PROBE_OWNER_FALLBACK="karim-california"
 PROBE_BASE_FALLBACK="coding-guidelines"
 PROBE_VERSION_FALLBACK=19
 

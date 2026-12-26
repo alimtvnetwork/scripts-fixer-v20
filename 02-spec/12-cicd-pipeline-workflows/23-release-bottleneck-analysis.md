@@ -51,7 +51,7 @@ Analysis of execution telemetry, step durations, and resource consumption identi
 
 ### Phase 2: Structural Pipeline Acceleration
 1. **Pre-Built Container Image for Linux:**
-   - Publish a Docker container (`ghcr.io/alimtvnetwork/antigravity-builder:latest`) with WebKit2GTK and Rust pre-installed. Linux CI jobs start instantly with 0 seconds spent on `apt-get install`.
+   - Publish a Docker container (`ghcr.io/karim-california/antigravity-builder:latest`) with WebKit2GTK and Rust pre-installed. Linux CI jobs start instantly with 0 seconds spent on `apt-get install`.
 2. **Smart Concurrency Groups:**
    - Keep `cancel-in-progress: true` scoped per PR head ref to immediately terminate stale in-flight jobs when a developer pushes new commits.
 3. **Local Fast Validation with `run.ps1`:**

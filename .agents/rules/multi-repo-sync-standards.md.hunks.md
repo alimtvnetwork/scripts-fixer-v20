@@ -1,0 +1,18 @@
+# AI Merge Hunk Packet: `multi-repo-sync-standards.md`
+
+Preserve target-specific lines and incorporate upstream GitMap rules.
+
+## Upstream Lines Absent Locally
+```diff
++ 1. **GitMap Root-of-All SSOT (`karim-california/gitmap-v28`):** `gitmap` is the single upstream authoritative source for canonical prompts (`01-prompts/`), shared engineering specs (`02-spec/01-*`..`20-*`), `.ai-memory/avoid/` (`00`–`06`), `.ai-memory/templates/` (`<!-- gitmap-local -->` shared headers), `.ai-memory/coding-guidelines.md`, `.ai-memory/folder-structure.md`, and 1:1 mirrored skills (`.agents/skills/` and `.cursor/skills/`). Legacy `coding-guidelines-v24` distribution roots are retired.
++ 2. **Pre-Flight Safety Protocol:** Always pull the latest base branch via GitMap (`gitmap pull`, fallback `git pull origin <base_branch> --no-rebase`) before mirroring assets.
++ 3. **Spec 21 Exclusion (TOTAL BAN):** NEVER synchronize, copy, or touch `02-spec/21-*` through `02-spec/25-*` (private application domain specs, issues, db, and UI designs). Only shared specifications `02-spec/01-*` through `02-spec/20-*` are synchronized.
++ 4. **Additive-Only AI Scripts:** Brand-new AI scripts (`03-ai-scripts/`, `.agents/scripts/`) that do not exist in the target repository are copied cleanly. Existing scripts modified by the target repository must NEVER be overwritten.
++ 5. **Bump Script Protection (IMMUTABLE):** NEVER overwrite version bump scripts or manifests (`bump*`, `bump_versions.py`, `bump-version.mjs`, `version.json`). Each repository maintains custom SemVer targets and release logic.
++ 6. **Memory, Plans & Swarm Ledger Protection (TOTAL ISOLATION):** NEVER modify, overwrite, or delete target-owned `.ai-memory/learned/`, `.ai-memory/plans/`, `.ai-memory/rca/`, `.ai-memory/ambiguity/`, or `.ai-memory/temp-agents/` (live Tier-1/Tier-2 SQLite swarm ledgers). Preserve repo-local content below `<!-- gitmap-local -->` in `what-to-read.md` and `strictly-avoid.md`.
++ 7. **Screenshot `.gitkeep` Sample Isolation:** NEVER copy `gitmap`'s repository-specific screenshot/media files (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.svg`, `.mp4` inside `.ai-memory/screenshots/`, `assets/screenshots/`, or `*/screenshots/`) to other repositories. Instead, provision `.ai-memory/screenshots/.gitkeep` and `assets/screenshots/.gitkeep` sample placeholders when empty while leaving target-owned screenshots untouched.
++ 8. **Zero Secrets Leakage:** NEVER synchronize `.env` files, tokens, or credentials across repositories. Secrets reside strictly in `repo-secrets` via `gitmap rs`.
++ 9. **Atomic Commit via GitMap Chore Verb:** Always commit synchronization updates via `gitmap cpc "sync - update prompts, skills, and shared specs"`. TOTAL BAN on raw `git commit`, `git add -A`, or misusing `gitmap cpf` for sync chores.
++ 10. **SSOT Dual-File Separation & Zero `syncManifest` Bloat (MANDATORY):** Every repository MUST maintain a compact `version.json` (`<= 2 KB`: `version`, `name`, `releaseDate`, `description`) and an identity-only `coding-guideline.json` (`name`, `source: "gitmap"`, `repoUrl: "https://github.com/karim-california/gitmap-v28"`, `status`, `version`, `installedAt`). File-level sync telemetry resides in Split-DB (`CgSyncSplitDB`) — NEVER bloat `version.json` or `coding-guideline.json` with `syncManifest` hash dictionaries.
++ 11. **Native GitMap Command Synchronization:** Fleet synchronization operations MUST use native GitMap commands (`gitmap pull`, `gitmap cg sync --all`, `gitmap cg status --all`, `gitmap cg conflicts`, `gitmap cg resolve`, `gitmap cpc`, `gitmap push`), with `03-ai-scripts/76-sync-shared-from-gitmap.py` reserved for non-destructive text-merge alignment across local sibling checkouts.
+```

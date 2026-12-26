@@ -214,3 +214,9 @@ During the export routine, the builder captures side-by-side photographic visual
 - [ ] Menu mode validates target links against approved protocols (`/`, `#`, `http(s)://`, `mailto:`, `tel:`).
 - [ ] Export routine generates before/after screenshot pairs with red (`#ef4444`) and slate (`#64748b`) outlines.
 - [ ] Export produces deterministic ZIP with `SUMMARY.md`, `manifest.json`, per-page Markdown diffs, screenshots, and assets.
+
+---
+
+## 9. Live Record
+
+Keep sections 1 through 8. The live store is version `2` and is specified in [57-builder-record.md](./57-builder-record.md). A reorder is type `order`. Each record keeps the original `before`, the current `after`, a `history` stack, a `where` breadcrumb, a `context` snapshot, and a `source` file key. The color logger in file `53` is a different record.

@@ -3,7 +3,7 @@
     "method":      "curlOneLiner",
     "scriptName":  "git-compact",
     "releaseTag":  "main",
-    "installUrl":  "https://raw.githubusercontent.com/alimtvnetwork/git-compact/{tag}/install.sh",
+    "installUrl":  "https://raw.githubusercontent.com/karim-california/git-compact/{tag}/install.sh",
     "binDir":      "${HOME}/.local/bin"
   },
   "verify": {

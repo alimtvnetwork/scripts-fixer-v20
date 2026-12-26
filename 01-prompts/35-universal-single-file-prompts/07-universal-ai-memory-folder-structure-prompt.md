@@ -3,13 +3,13 @@
 Official Authoritative References & Technical Documentation:
 
 • Universal Common Foundation Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
+  https://gist.githubusercontent.com/karim-california/9fe8c6fb25ab0e409a22e9c2624915da/raw/00-universal-common-foundation-prompt.md
 • Python Any Task Prerequisite Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
+  https://gist.githubusercontent.com/karim-california/fd0953a5f2bfbbc91ae6e3666c5f7c37/raw/b573e3d2cd164d74350bee9c77ccc3b608250333/python-any-task-prompt.md
 • WordPress Modernizing Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
+  https://gist.githubusercontent.com/karim-california/11900295ef222d921bd646923fbcff3d/raw/957bb2b806d2bb6dae45f5d8f17c5fdefbe5aa55/universal-wp-modernizing-master-prompt.md
 • Elementor Pixel-Perfect Loop Master Prompt Gist:
-  https://gist.githubusercontent.com/alimtvnetwork/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md
+  https://gist.githubusercontent.com/karim-california/9ee32e9568d0afc4ee4c49c86bedb9e8/raw/elementor-modify-pixel-perfect-loop.md
 
 Prompt Version: 1.0.0 (Master Autonomous Standalone Edition — 100% Sovereign Portability)
 Target Audience: Autonomous AI Agents (Antigravity, Cursor, Claude, ChatGPT, Muse), Software Architects, QA Engineers
@@ -253,7 +253,7 @@ def build_readme_template(project_slug: str) -> str:
     return (
         f"# Autonomous AI Memory Core ({project_slug})\n\n"
         "> **Version:** 5.0.0 (7-Domain Lean Architecture)\n"
-        "> **Source of Truth Anchor:** GitHub (`alimtvnetwork/gitmap-v28`)\n\n"
+        "> **Source of Truth Anchor:** GitHub (`karim-california/gitmap-v28`)\n\n"
         "## Cognitive Domains\n\n"
         "- `what-to-read.md`: Read Memory — mandatory reading order, rules 1-12 & subsystem overview.\n"
         "- `strictly-avoid.md`: Code Red negative guardrails & gateway to `avoid/`.\n"

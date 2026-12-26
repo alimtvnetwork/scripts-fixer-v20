@@ -226,7 +226,7 @@ if ($hasCommand) {
         Write-Host ("  Branch  : {0}" -f $branch)                -ForegroundColor $ThemeSecondary
         Write-Host ("  Root    : {0}" -f $RootDir)               -ForegroundColor $ThemeMuted
         Write-Host ""
-        Write-Host "  Readme  : https://github.com/alimtvnetwork/gitmap-v6/blob/main/readme.md" -ForegroundColor $ThemeAccent
+        Write-Host "  Readme  : https://github.com/karim-california/gitmap-v6/blob/main/readme.md" -ForegroundColor $ThemeAccent
         Write-Host ""
         Write-Host "  Disclaimer: This project is provided AS IS, no warranty." -ForegroundColor DarkYellow
         Write-Host "  Made for fun to save time on OS setup. You are responsible" -ForegroundColor DarkYellow

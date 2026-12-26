@@ -2,7 +2,7 @@
 
 **Version:** 5.0.0 (7-Domain Lean Architecture)
 **Updated:** 2026-12-01
-**Source of Truth Anchor:** GitHub (`alimtvnetwork/gitmap-v28`) (`gitmap` Root SSOT)
+**Source of Truth Anchor:** GitHub (`karim-california/gitmap-v28`) (`gitmap` Root SSOT)
 
 ---
 

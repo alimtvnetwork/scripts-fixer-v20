@@ -855,8 +855,8 @@ un script now silently strips Windows carriage returns (\\r) from every shell sc
 
 ### Install Prompt Architect v1.23.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.23.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.23.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.23.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.23.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.23.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.23.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.23.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.23.0"`
 
 ### Fixed
 - **Markdown Case Conflict Resolution**: Removed duplicated uppercase `changelog.md` and `readme.md` from the Git index which were causing endless Git modifications on Windows due to case-insensitivity collisions with `changelog.md` and `readme.md`.
@@ -872,8 +872,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.22.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.22.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.22.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.22.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.22.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.22.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.22.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.22.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.22.0"`
 
 ### Fixed
 - **Root Cause Analysis (RCA) - CRLF Syntax Errors on Linux**: Resolved carriage return (`\r`) syntax errors in `scripts/run.sh` and all sub-scripts by converting all 479 shell script files to strict Unix LF line endings.
@@ -887,8 +887,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.21.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.21.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.21.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.21.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.21.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.21.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.21.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.21.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.21.0"`
 
 ### Added
 - **Ubuntu Dynamic VS Code Settings & Extension Sync**: `scripts/os/ubuntu/dep-vscode-settings.sh` parses `extensions.json` to deploy `settings.json`, `keybindings.json`, and all project extensions across `ubuntu+vscode` and `ubuntu+small-dev`.
@@ -906,8 +906,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.20.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.20.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.20.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.20.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.20.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.20.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.20.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.20.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.20.0"`
 
 ### Added
 - **Ubuntu Dynamic VS Code Settings Sync**: `scripts/os/ubuntu/dep-vscode-settings.sh` parses `extensions.json` to deploy `settings.json`, `keybindings.json`, and all project extensions across `ubuntu+vscode` and `ubuntu+small-dev`.
@@ -925,8 +925,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.19.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.19.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.19.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.19.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.19.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.19.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.19.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.19.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.19.0"`
 
 ### Added
 - **Dynamic Extension Sync for Ubuntu**: `scripts/os/ubuntu/dep-vscode-settings.sh` parses `scripts/11-vscode-settings-sync/extensions.json` to automatically install all enabled extensions and language servers for Go, Rust, Python, PHP, TypeScript, YAML, and Git.
@@ -944,8 +944,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.18.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.18.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.18.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.18.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.18.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.18.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.18.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.18.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.18.0"`
 
 ### Added
 - **VS Code Settings Visibility & Combo Shortcuts**: `scripts/run.sh` now features the complete `Combo Shortcuts` section in main help, exposing `vscode+settings`, `vscode+s`, `vms`, `vscode-settings`, `bcompare`, `ollama`, `clean`, and `fastfetch`.
@@ -964,8 +964,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.17.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.17.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.17.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.17.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.17.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.17.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.17.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.17.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.17.0"`
 
 ### Added
 - **Ubuntu VS Code Settings Sync**: `scripts/os/ubuntu/dep-vscode-settings.sh` synchronizes `settings.json`, `keybindings.json`, and installs curated extensions (Go, Rust Analyzer, Python, Intelephense, Prettier, GitLens) directly during `ubuntu+vscode` and `ubuntu+small-dev` installations.
@@ -983,8 +983,8 @@ To pin your repository to this exact version, run the following one-liner:
 
 ### Install Prompt Architect v1.16.0
 To pin your repository to this exact version, run the following one-liner:
-**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.16.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.16.0"`
-**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/alimtvnetwork/scripts-fixer-v20/v1.16.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.16.0"`
+**Unix/Bash:** `curl -sL https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.16.0/install.sh | bash -s -- ".ai-memory/prompts" "v1.16.0"`
+**PowerShell:** `Invoke-WebRequest -Uri https://raw.githubusercontent.com/karim-california/scripts-fixer-v20/v1.16.0/install.ps1 -OutFile install.ps1; .\install.ps1 -TargetDir ".ai-memory/prompts" -Version "v1.16.0"`
 
 ### Added
 - **Under-the-Hood Profile Hierarchy Trees**: `scripts/shared/profile_tree.py` dynamically resolves both Windows and Ubuntu profiles (`ubuntu-basic`, `ubuntu+vscode`, `ubuntu+small-dev`, `ubuntu+dev`, `minimal`, `base`, `dev`, `small-dev`, etc.) into ASCII tree diagrams with step-by-step breakdowns.
@@ -1007,7 +1007,7 @@ To pin your repository to this exact version, run the following one-liner:
 - **Script 71 -- install git-compact** (Windows + Linux/macOS): `scripts/71-install-git-compact/` (run.ps1, config, log-messages, manifest, helpers) and `scripts-linux/71-install-git-compact/` (run.sh, config, log-messages, manifest, readme). Commands: `install` (default), `check`, `repair` (Linux), `uninstall`, plus full `--help` / `-Help` text, `-Tag` / `--tag` ref pinning, triple-path logging, `.installed/` tracking, and ASCII status glyphs. Spec at `02-spec/71-install-git-compact/readme.md`.
 
 ### Changed
-- **GitMap (script 35) now points at `alimtvnetwork/gitmap-v28`** instead of `gitmap-v23`, across Windows config/run/log-messages/readme, Linux config/run.sh, the spec, and the root readme. Ref pinning behaviour is unchanged.
+- **GitMap (script 35) now points at `karim-california/gitmap-v28`** instead of `gitmap-v23`, across Windows config/run/log-messages/readme, Linux config/run.sh, the spec, and the root readme. Ref pinning behaviour is unchanged.
 - `registry.yaml` and both generated registries include id `71`.
 
 ## [v1.3.0] -- 2026-06-25
@@ -1583,7 +1583,7 @@ Audited the root `readme.md` against the live GitHub render and the spec writing
 - Internal anchors `#what-it-does` and `#databases-18-29` resolve to existing headings.
 
 **Surfaced (not fixed — needs maintainer decision):**
-The repository at `https://github.com/alimtvnetwork/gitmap-v6` currently hosts a **different project** (a Go CLI named "GitMap") with its own `README.md`. This Lovable workspace's `readme.md` (Dev Tools Setup Scripts) has not been pushed to that repo — there is no `readme.md` (lowercase) at `gitmap-v6/main`, only the Go project's `README.md` (uppercase). Either:
+The repository at `https://github.com/karim-california/gitmap-v6` currently hosts a **different project** (a Go CLI named "GitMap") with its own `README.md`. This Lovable workspace's `readme.md` (Dev Tools Setup Scripts) has not been pushed to that repo — there is no `readme.md` (lowercase) at `gitmap-v6/main`, only the Go project's `README.md` (uppercase). Either:
 1. This Lovable project should push to a different repo slug (and all badge links + clone URLs need updating again), or
 2. The intent is to *replace* the Go project's README — in which case the file should also be renamed `readme.md` → `README.md` to match GitHub's case-sensitive default README discovery.
 
@@ -1611,7 +1611,7 @@ Every readme under `02-spec/` (65 files) and `scripts/NN-*/` (52 new stub files)
 
 ### Fixed: CI badge placeholders replaced with canonical repo slug
 
-All `OWNER/REPO` placeholders in script 53 test harness documentation have been replaced with the canonical slug `alimtvnetwork/gitmap-v6`. The badge and workflow links now point to the correct repository. No remaining placeholder instances exist in the project.
+All `OWNER/REPO` placeholders in script 53 test harness documentation have been replaced with the canonical slug `karim-california/gitmap-v6`. The badge and workflow links now point to the correct repository. No remaining placeholder instances exist in the project.
 
 **Verification:**
 - Badge SVG URL resolves (returns "no status" until first workflow run -- expected).
@@ -1681,7 +1681,7 @@ A new GitHub Actions workflow (`.github/workflows/test-script-53.yml`) runs the 
 A status badge has been added to the top of `scripts/53-script-fixer-context-menu/tests/readme.md`:
 
 ```markdown
-[![Test Script 53](https://github.com/alimtvnetwork/gitmap-v6/actions/workflows/test-script-53.yml/badge.svg?branch=main)](https://github.com/alimtvnetwork/gitmap-v6/actions/workflows/test-script-53.yml)
+[![Test Script 53](https://github.com/karim-california/gitmap-v6/actions/workflows/test-script-53.yml/badge.svg?branch=main)](https://github.com/karim-california/gitmap-v6/actions/workflows/test-script-53.yml)
 ```
 
 #### Workflow design notes

@@ -1,0 +1,9 @@
+{
+  "validation": {
+    "missing_flag": "Required flag {flag} was not supplied.",
+    "unsafe_path": "Path {path} escapes allowed workspace boundaries."
+  },
+  "io": {
+    "catalog_missing": "Catalog file {name} does not exist."
+  }
+}

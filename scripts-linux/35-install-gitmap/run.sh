@@ -41,7 +41,7 @@ esac
 
 URL_TEMPLATE="$CONFIG_URL_TEMPLATE"
 if [ -z "$URL_TEMPLATE" ]; then
-  URL_TEMPLATE="https://raw.githubusercontent.com/alimtvnetwork/gitmap-v28/{tag}/install.sh"
+  URL_TEMPLATE="https://raw.githubusercontent.com/karim-california/gitmap-v28/{tag}/install.sh"
 fi
 
 INSTALL_URL="${URL_TEMPLATE//\{tag\}/$EFFECTIVE_TAG}"

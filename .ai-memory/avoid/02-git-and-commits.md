@@ -186,17 +186,17 @@ Allowed work:
 🔴 **NEVER attempt to push code or update remotes to third-party, organizational, or legacy personal namespaces (`aukgit`, `garrytan`, `Evatix`) without verifying write collaborator access.**
 
 Forbidden:
-- ❌ Pushing directly to `git@github.com:aukgit/<repo>.git` or `https://github.com/aukgit/<repo>` when authenticated as `alimtvnetwork`.
-- ❌ Retaining `aukgit` or non-owned organizations as the `origin` remote on developer machines when the global SSH key belongs to `alimtvnetwork`.
+- ❌ Pushing directly to `git@github.com:aukgit/<repo>.git` or `https://github.com/aukgit/<repo>` when authenticated as `karim-california`.
+- ❌ Retaining `aukgit` or non-owned organizations as the `origin` remote on developer machines when the global SSH key belongs to `karim-california`.
 
 Allowed work:
 - ✅ Verify identity and collaborator rights before configuring `origin`.
-- ✅ Fork third-party or legacy repositories into the active `alimtvnetwork` namespace:
+- ✅ Fork third-party or legacy repositories into the active `karim-california` namespace:
   `gh repo fork <upstream>/<repo> --clone=false`
-- ✅ Configure `origin` to `git@github.com:alimtvnetwork/<repo>.git`.
+- ✅ Configure `origin` to `git@github.com:karim-california/<repo>.git`.
 - ✅ Retain the original source repository as `upstream` (`git remote add upstream <upstream-url>`) if synchronization is needed.
 
-**Why:** The fleet SSH identity across all machines is permanently bound to `alimtvnetwork`. Pushing to non-owned or legacy namespaces causes permission errors (`ERROR: Permission to <owner>/<repo>.git denied to alimtvnetwork`), blocking automated CI/CD runners, GitHub Desktop sync, and task completion.
+**Why:** The fleet SSH identity across all machines is permanently bound to `karim-california`. Pushing to non-owned or legacy namespaces causes permission errors (`ERROR: Permission to <owner>/<repo>.git denied to karim-california`), blocking automated CI/CD runners, GitHub Desktop sync, and task completion.
 
 
 ---

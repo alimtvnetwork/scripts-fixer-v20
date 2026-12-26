@@ -10,9 +10,9 @@ This is a standalone file. Follow every rule below without consulting any other 
 
 **Before reading the rules below**, read the [AI Instruction Manual & Overview](../02-coding-guidelines/01-cross-language/readme.md) to understand how to review code, interpret files, and maintain repository hygiene (e.g. updating `.gitignore`).
 
-Canonical locations (all three must exist and match, byte-for-byte, via `scripts/sync-guidelines.mjs`, anchored to `gitmap` `alimtvnetwork/gitmap-v28` as Root SSOT):
+Canonical locations (all three must exist and match, byte-for-byte, via `scripts/sync-guidelines.mjs`, anchored to `gitmap` `karim-california/gitmap-v28` as Root SSOT):
 
-1. `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` (canonical source of truth in `gitmap` `alimtvnetwork/gitmap-v28`).
+1. `02-spec/17-consolidated-guidelines/34-compiled-simple-coding-guidelines.md` (canonical source of truth in `gitmap` `karim-california/gitmap-v28`).
 2. `.ai-memory/coding-guidelines.md` (mirror for Lovable agent search).
 3. `.cursorrules` (mirror for Cursor and other IDE agents).
 
@@ -32,7 +32,7 @@ Before declaring any coding or refactoring task complete, every autonomous AI ag
 - [ ] **7. Universal UNIX LF Line Endings:** Total ban on CRLF (`\r\n`); 0 occurrences of `\r\n` across all files.
 - [ ] **8. YAML Skill Frontmatter Contract (RCA-32):** Line 1 `---`, valid kebab-case name, description, closing `---`, validator exit code 0.
 - [ ] **9. Dedicated Semantic Commit Verbs:** `cpf`, `cbf`, `cfr`, `cpc`, `cpr`. Total ban on raw `git commit` or `git add -A`.
-- [ ] **10. Mandatory Upstream Push:** "No Push = Not Done". Push to tracking remotes (GitHub alimtvnetwork source of truth).
+- [ ] **10. Mandatory Upstream Push:** "No Push = Not Done". Push to tracking remotes (GitHub karim-california source of truth).
 
 ---
 
